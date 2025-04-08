@@ -14,16 +14,18 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
   return (
     <div
       className={cn(
-        "relative aspect-square rounded-xl cursor-pointer shadow-lg flex items-center justify-center transition-all duration-300 transform",
+        "relative aspect-square rounded-xl cursor-pointer shadow-md flex items-center justify-center transition-all duration-300 transform",
         color,
-        isHovered ? "scale-105 shadow-xl brightness-110" : "",
-        isSelected ? "ring-4 ring-white pulse" : ""
+        isHovered ? "scale-105 shadow-lg brightness-110" : "",
+        isSelected ? "ring-2 ring-white pulse" : ""
       )}
       style={{
-        filter: isHovered ? "drop-shadow(0 0 10px rgba(255, 255, 255, 0.5))" : "none",
+        width: '120px', // Fixed width to match the mockup
+        height: '120px', // Fixed height to match the mockup
+        filter: isHovered ? "drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))" : "none",
         boxShadow: isSelected 
-          ? "0 0 15px rgba(255, 255, 255, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.3)" 
-          : "0 6px 10px rgba(0, 0, 0, 0.2)"
+          ? "0 0 10px rgba(255, 255, 255, 0.6), inset 0 0 5px rgba(255, 255, 255, 0.2)" 
+          : "0 3px 6px rgba(0, 0, 0, 0.15)"
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -36,7 +38,7 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
         )}
         
         {/* Number display */}
-        <span className="text-white text-4xl md:text-5xl font-bold drop-shadow-lg">
+        <span className="text-white text-4xl font-bold drop-shadow-md">
           {value}
         </span>
       </div>

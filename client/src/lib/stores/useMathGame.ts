@@ -57,8 +57,28 @@ export const useMathGame = create<MathGameState>((set, get) => ({
     // Generate incorrect answers (3 incorrect choices for a total of 4)
     const incorrectAnswers = generateIncorrectAnswers(problem.correctAnswer, 3);
     
-    // Combine and shuffle all answers
-    const allAnswers = shuffleArray([problem.correctAnswer, ...incorrectAnswers]);
+    // Create a set to ensure uniqueness
+    const uniqueAnswersSet = new Set<number>([problem.correctAnswer, ...incorrectAnswers]);
+    
+    // If we lost any answers due to duplicates, generate replacements
+    while (uniqueAnswersSet.size < 4) {
+      // Generate a new random answer until we find one not already in the set
+      let newAnswer: number;
+      const variation = currentRound <= 4 ? 
+        Math.floor(Math.random() * 5) + 1 : // For addition/subtraction, vary by 1-5
+        Math.floor(Math.random() * 10) + 1; // For multiplication/division, vary by 1-10
+        
+      // Randomly add or subtract the variation
+      newAnswer = problem.correctAnswer + (Math.random() > 0.5 ? variation : -variation);
+      
+      // Ensure the answer is valid (between 0-100)
+      if (newAnswer >= 0 && newAnswer <= 100) {
+        uniqueAnswersSet.add(newAnswer);
+      }
+    }
+    
+    // Convert set to array and shuffle
+    const allAnswers = shuffleArray(Array.from(uniqueAnswersSet));
     
     set({ problem, answers: allAnswers });
   },

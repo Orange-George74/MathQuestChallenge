@@ -15,8 +15,8 @@ function App() {
   }, [initializeAudio]);
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#aa7c59] p-4" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")' }}>
-      <div className="container mx-auto py-2">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#aa7c59]" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")' }}>
+      <div className="container mx-auto p-4">
         <div className="flex justify-between items-center mb-4">
           <div>
             <h1 className="text-4xl font-bold text-blue-800 font-nunito">
@@ -30,13 +30,13 @@ function App() {
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
                 <line x1="23" y1="9" x2="17" y2="15"></line>
                 <line x1="17" y1="9" x2="23" y2="15"></line>
               </svg>
             ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               </svg>
@@ -49,7 +49,7 @@ function App() {
             <GameOver />
           ) : (
             <>
-              <div className="flex-grow flex flex-col gap-4">
+              <div className="flex-grow flex flex-col gap-4 max-w-2xl mx-auto">
                 {gamePhase === 'ready' ? (
                   <div className="bg-white/90 rounded-xl p-6 shadow-lg mb-4">
                     <h2 className="text-2xl font-bold text-blue-800 mb-4 text-center">
@@ -89,7 +89,7 @@ function App() {
                 )}
               </div>
               
-              <div className="md:w-72 w-full bg-white/90 rounded-xl shadow-lg p-4">
+              <div className="md:w-64 w-full bg-white/90 rounded-xl shadow-lg p-4">
                 <h2 className="text-xl font-bold text-center text-blue-800 mb-4">
                   Your Last 10 Games
                 </h2>

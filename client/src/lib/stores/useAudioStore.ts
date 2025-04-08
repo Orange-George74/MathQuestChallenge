@@ -55,11 +55,12 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
     const { isMuted, backgroundMusic, hitSound, successSound } = get();
     const newMutedState = !isMuted;
     
-    // Update all audio elements
+    // Thoroughly handle audio states for complete muting
     if (backgroundMusic) {
-      backgroundMusic.muted = newMutedState;
       if (newMutedState) {
+        // When muting, we pause all audio completely
         backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
       } else {
         // Try to resume background music if unmuting
         backgroundMusic.play().catch(error => {
@@ -68,9 +69,22 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
       }
     }
     
-    // Apply muted state to all sound effects
-    if (hitSound) hitSound.muted = newMutedState;
-    if (successSound) successSound.muted = newMutedState;
+    // Make sure all sound effects are silenced if muted
+    if (hitSound) {
+      hitSound.muted = newMutedState;
+      if (newMutedState) {
+        hitSound.pause();
+        hitSound.currentTime = 0;
+      }
+    }
+    
+    if (successSound) {
+      successSound.muted = newMutedState;
+      if (newMutedState) {
+        successSound.pause();
+        successSound.currentTime = 0;
+      }
+    }
     
     // Update state after changing the audio elements
     set({ isMuted: newMutedState });
@@ -96,6 +110,7 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
   playHitSound: () => {
     const { hitSound, isMuted } = get();
     
+    // Only play sounds if not in muted state
     if (hitSound && !isMuted) {
       hitSound.currentTime = 0;
       hitSound.play().catch(error => {
@@ -107,6 +122,7 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
   playSuccessSound: () => {
     const { successSound, isMuted } = get();
     
+    // Only play sounds if not in muted state  
     if (successSound && !isMuted) {
       successSound.currentTime = 0;
       successSound.play().catch(error => {

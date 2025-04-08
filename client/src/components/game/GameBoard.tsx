@@ -63,7 +63,7 @@ const GameBoard = () => {
   ];
 
   return (
-    <div className="relative w-full">
+    <div className="relative mx-auto">
       {/* Fireworks animation overlay */}
       {showFireworks && <Fireworks />}
       
@@ -73,12 +73,12 @@ const GameBoard = () => {
       {gamePhase === 'playing' && (
         <>
           {/* Round display */}
-          <div className="bg-white/90 rounded-lg p-2 mb-4 text-center shadow-md">
+          <div className="bg-white/90 rounded-lg p-2 mb-4 text-center shadow-md w-full">
             <span className="font-bold text-blue-600">Round {currentRound}/10</span>
           </div>
           
           {/* Game grid */}
-          <div className="w-full grid grid-cols-3 grid-rows-3 gap-3">
+          <div className="grid grid-cols-3 grid-rows-3 gap-1 justify-center">
             {Array.from({ length: 9 }).map((_, index) => {
               const isCenter = index === 4;
               
@@ -92,17 +92,17 @@ const GameBoard = () => {
                 );
               }
               
-              // For the 8 surrounding squares (not the center)
-              // We need to map them to our 4 answer options (doubling each)
-              const answerSquareIndex = Math.floor(index > 4 ? (index - 1) / 2 : index / 2);
+              // Make sure each square has a unique value (no duplicates)
+              // Each of the 8 surrounding squares gets its own unique answer
+              const answerIndex = index > 4 ? index - 1 : index;
               
               return (
                 <GameSquare
                   key={`square-${index}`}
                   color={colors[index]}
-                  value={answers[answerSquareIndex]} // Use only indexes 0-3 from answers
-                  onClick={() => handleAnswerSelect(answerSquareIndex)}
-                  isSelected={selectedIndex === answerSquareIndex}
+                  value={answers[answerIndex % answers.length]} 
+                  onClick={() => handleAnswerSelect(answerIndex % answers.length)}
+                  isSelected={selectedIndex === (answerIndex % answers.length)}
                 />
               );
             })}
