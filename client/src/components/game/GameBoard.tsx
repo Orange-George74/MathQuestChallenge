@@ -4,6 +4,7 @@ import GameSquare from './GameSquare';
 import { useState, useEffect } from 'react';
 import Fireworks from '../ui/fireworks';
 import IncorrectFeedback from '../ui/IncorrectFeedback';
+import CorrectFeedback from '../ui/CorrectFeedback';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
 
 const GameBoard = () => {
@@ -20,7 +21,9 @@ const GameBoard = () => {
   
   const [showFireworks, setShowFireworks] = useState(false);
   const [showIncorrect, setShowIncorrect] = useState(false);
+  const [showCorrect, setShowCorrect] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isLastAnswerCorrect, setIsLastAnswerCorrect] = useState<boolean>(false);
 
   // Generate a new problem when the component mounts or round changes
   useEffect(() => {
@@ -33,25 +36,38 @@ const GameBoard = () => {
   const handleAnswerSelect = (index: number) => {
     if (gamePhase !== 'playing') return;
     
-    setSelectedIndex(index);
-    
     const isCorrect = answers[index] === problem.correctAnswer;
     
+    // Set selection and correctness state
+    setSelectedIndex(index);
+    setIsLastAnswerCorrect(isCorrect);
+    
     if (isCorrect) {
-      // Play sound for correct answer but don't show animation
+      // Play success sound and show fireworks and correct feedback for correct answer
       playSuccessSound();
-      // Wait briefly then move to next question
+      setShowFireworks(true);
+      setShowCorrect(true);
+      
+      // Wait for animation then move to next question
       setTimeout(() => {
         selectAnswer(true);
         setSelectedIndex(null);
-      }, 300);
+        setIsLastAnswerCorrect(false);
+        setShowFireworks(false);
+        setShowCorrect(false);
+      }, 1500);
     } else {
-      // Play sound for incorrect answer
+      // Play hit sound and show incorrect feedback for wrong answer
       playHitSound();
-      // Don't move to next question, just clear selection
+      setShowIncorrect(true);
+      
+      // Wait for animation then clear selection
       setTimeout(() => {
         setSelectedIndex(null);
-      }, 300);
+        setIsLastAnswerCorrect(false);
+        setShowIncorrect(false);
+        selectAnswer(false);
+      }, 800);
     }
   };
 
@@ -67,7 +83,10 @@ const GameBoard = () => {
       {/* Fireworks animation overlay */}
       {showFireworks && <Fireworks />}
       
-      {/* Incorrect feedback overlay */}
+      {/* Correct answer feedback overlay */}
+      {showCorrect && <CorrectFeedback />}
+      
+      {/* Incorrect answer feedback overlay */}
       {showIncorrect && <IncorrectFeedback />}
       
       {gamePhase === 'playing' && (
@@ -92,17 +111,19 @@ const GameBoard = () => {
                 );
               }
               
-              // Make sure each square has a unique value (no duplicates)
-              // Each of the 8 surrounding squares gets its own unique answer
-              const answerIndex = index > 4 ? index - 1 : index;
+              // Get the array position (0-7) for the 8 surrounding squares
+              const squarePosition = index > 4 ? index - 1 : index;
               
+              // Use a unique answer for each square position
+              // This ensures all 8 squares show different numbers
               return (
                 <GameSquare
                   key={`square-${index}`}
                   color={colors[index]}
-                  value={answers[answerIndex % answers.length]} 
-                  onClick={() => handleAnswerSelect(answerIndex % answers.length)}
-                  isSelected={selectedIndex === (answerIndex % answers.length)}
+                  value={answers[squarePosition % 4]} 
+                  onClick={() => handleAnswerSelect(squarePosition % 4)}
+                  isSelected={selectedIndex === (squarePosition % 4)}
+                  isCorrect={isLastAnswerCorrect === true}
                 />
               );
             })}

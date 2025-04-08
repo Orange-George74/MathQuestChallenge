@@ -6,9 +6,10 @@ interface GameSquareProps {
   value: number;
   onClick: () => void;
   isSelected?: boolean;
+  isCorrect?: boolean; // Add to differentiate between correct/incorrect animations
 }
 
-const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelected = false }) => {
+const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelected = false, isCorrect }) => {
   const [isHovered, setIsHovered] = useState(false);
   
   return (
@@ -17,14 +18,16 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
         "relative aspect-square rounded-xl cursor-pointer shadow-md flex items-center justify-center transition-all duration-300 transform",
         color,
         isHovered ? "scale-105 shadow-lg brightness-110" : "",
-        isSelected ? "ring-2 ring-white pulse" : ""
+        isSelected ? (isCorrect ? "ring-2 ring-green-300" : "ring-2 ring-red-500") : ""
       )}
       style={{
-        width: '120px', // Fixed width to match the mockup
-        height: '120px', // Fixed height to match the mockup
+        width: '132px', // 10% larger than the original 120px
+        height: '132px', // 10% larger than the original 120px
         filter: isHovered ? "drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))" : "none",
         boxShadow: isSelected 
-          ? "0 0 10px rgba(255, 255, 255, 0.6), inset 0 0 5px rgba(255, 255, 255, 0.2)" 
+          ? (isCorrect 
+              ? "0 0 15px rgba(72, 255, 72, 0.7), inset 0 0 10px rgba(72, 255, 72, 0.4)" 
+              : "0 0 15px rgba(255, 72, 72, 0.7), inset 0 0 10px rgba(255, 72, 72, 0.4)")
           : "0 3px 6px rgba(0, 0, 0, 0.15)"
       }}
       onMouseEnter={() => setIsHovered(true)}
@@ -32,9 +35,15 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
       onClick={onClick}
     >
       <div className="relative flex items-center justify-center w-full h-full">
-        {/* Pulsing animation when selected */}
+        {/* Different animation based on correct/incorrect */}
         {isSelected && (
-          <div className="absolute inset-0 rounded-xl bg-white opacity-20 animate-ping" />
+          isCorrect ? (
+            // Green pulse animation for correct answers
+            <div className="absolute inset-0 rounded-xl bg-green-400 opacity-20 animate-ping" />
+          ) : (
+            // Red shake animation for incorrect answers
+            <div className="absolute inset-0 rounded-xl bg-red-500 opacity-30 animate-pulse" />
+          )
         )}
         
         {/* Number display */}

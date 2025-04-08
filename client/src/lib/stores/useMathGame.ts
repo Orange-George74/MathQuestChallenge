@@ -3,6 +3,13 @@ import { generateMathProblem, generateIncorrectAnswers, shuffleArray, type MathP
 
 export type GamePhase = 'ready' | 'playing' | 'ended';
 
+export interface GameResult {
+  id: number;
+  correct: number;
+  incorrect: number;
+  title: string;
+}
+
 interface MathGameState {
   gamePhase: GamePhase;
   currentRound: number;
@@ -10,12 +17,15 @@ interface MathGameState {
   answers: number[];
   correct: number;
   incorrect: number;
+  gameHistory: GameResult[];
+  currentGameId: number;
   
   // Actions
   startGame: () => void;
   restartGame: () => void;
   generateNewProblem: () => void;
   selectAnswer: (isCorrect: boolean) => void;
+  getGameTitle: (correct: number, incorrect: number) => string;
 }
 
 export const useMathGame = create<MathGameState>((set, get) => ({
@@ -25,6 +35,17 @@ export const useMathGame = create<MathGameState>((set, get) => ({
   answers: [],
   correct: 0,
   incorrect: 0,
+  gameHistory: [],
+  currentGameId: 1,
+  
+  getGameTitle: (correct: number, incorrect: number) => {
+    // Award titles based on performance
+    if (correct === 10 && incorrect === 0) return "Math Champion";
+    if (correct === 10 && (incorrect === 1 || incorrect === 2)) return "Math Master";
+    if (correct === 10 && (incorrect === 3 || incorrect === 4)) return "Math Explorer";
+    if (correct === 10 && incorrect === 5) return "Math Apprentice";
+    return "Little Math Ant";
+  },
   
   startGame: () => {
     set({
@@ -84,18 +105,38 @@ export const useMathGame = create<MathGameState>((set, get) => ({
   },
   
   selectAnswer: (isCorrect: boolean) => {
-    const { currentRound, correct, incorrect } = get();
+    const { currentRound, correct, incorrect, gameHistory, currentGameId } = get();
     
     if (isCorrect) {
       // Update correct count
-      set({ correct: correct + 1 });
+      const newCorrect = correct + 1;
+      set({ correct: newCorrect });
       
       // Move to next round or end game only if answer was correct
       if (currentRound < 10) {
         set({ currentRound: currentRound + 1 });
         get().generateNewProblem();
       } else {
-        set({ gamePhase: 'ended' });
+        // Game is completed - save result to history
+        const title = get().getGameTitle(newCorrect, incorrect);
+        
+        // Create game result record
+        const gameResult: GameResult = {
+          id: currentGameId,
+          correct: newCorrect,
+          incorrect: incorrect,
+          title
+        };
+        
+        // Add to game history (keep most recent 10)
+        const updatedHistory = [gameResult, ...gameHistory].slice(0, 10);
+        
+        // Update state with history and end game
+        set({ 
+          gamePhase: 'ended',
+          gameHistory: updatedHistory,
+          currentGameId: currentGameId + 1
+        });
       }
     } else {
       // Only update incorrect count, but stay on same problem
