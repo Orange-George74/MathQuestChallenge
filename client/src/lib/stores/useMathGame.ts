@@ -54,8 +54,8 @@ export const useMathGame = create<MathGameState>((set, get) => ({
     // Generate a new problem based on current round
     const problem = generateMathProblem(currentRound);
     
-    // Generate incorrect answers
-    const incorrectAnswers = generateIncorrectAnswers(problem.correctAnswer, 7);
+    // Generate incorrect answers (3 incorrect choices for a total of 4)
+    const incorrectAnswers = generateIncorrectAnswers(problem.correctAnswer, 3);
     
     // Combine and shuffle all answers
     const allAnswers = shuffleArray([problem.correctAnswer, ...incorrectAnswers]);
@@ -66,19 +66,21 @@ export const useMathGame = create<MathGameState>((set, get) => ({
   selectAnswer: (isCorrect: boolean) => {
     const { currentRound, correct, incorrect } = get();
     
-    // Update score
     if (isCorrect) {
+      // Update correct count
       set({ correct: correct + 1 });
+      
+      // Move to next round or end game only if answer was correct
+      if (currentRound < 10) {
+        set({ currentRound: currentRound + 1 });
+        get().generateNewProblem();
+      } else {
+        set({ gamePhase: 'ended' });
+      }
     } else {
+      // Only update incorrect count, but stay on same problem
       set({ incorrect: incorrect + 1 });
-    }
-    
-    // Move to next round or end game
-    if (currentRound < 10) {
-      set({ currentRound: currentRound + 1 });
-      get().generateNewProblem();
-    } else {
-      set({ gamePhase: 'ended' });
+      // No round change, no new problem generation
     }
   }
 }));

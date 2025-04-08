@@ -18,9 +18,12 @@ function App() {
     <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#e0cba8] p-4">
       <div className="w-full max-w-6xl">
         <header className="flex justify-center items-center mb-6">
-          <h1 className="text-4xl md:text-5xl font-bold text-blue-800 font-nunito">
-            MathQuest: The Colorful Challenge
-          </h1>
+          <div>
+            <h1 className="text-4xl md:text-5xl font-bold text-blue-800 font-nunito">
+              MathQuest: The Colorful Challenge
+            </h1>
+            <p className="text-center text-orange-500 font-bold mt-2">Orange Web3 Classroom</p>
+          </div>
           <button
             onClick={toggleMute}
             className="ml-4 p-2 rounded-full bg-purple-200 hover:bg-purple-300 transition-colors"

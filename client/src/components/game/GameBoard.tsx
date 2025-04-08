@@ -38,23 +38,20 @@ const GameBoard = () => {
     const isCorrect = answers[index] === problem.correctAnswer;
     
     if (isCorrect) {
-      // Show fireworks for correct answer
+      // Play sound for correct answer but don't show animation
       playSuccessSound();
-      setShowFireworks(true);
+      // Wait briefly then move to next question
       setTimeout(() => {
-        setShowFireworks(false);
         selectAnswer(true);
         setSelectedIndex(null);
-      }, 2000);
+      }, 300);
     } else {
-      // Show incorrect feedback
+      // Play sound for incorrect answer
       playHitSound();
-      setShowIncorrect(true);
+      // Don't move to next question, just clear selection
       setTimeout(() => {
-        setShowIncorrect(false);
-        selectAnswer(false);
         setSelectedIndex(null);
-      }, 1000);
+      }, 300);
     }
   };
 

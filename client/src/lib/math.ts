@@ -14,145 +14,119 @@ export const getRandomNumber = (min: number, max: number): number => {
 
 // Generate a math problem based on round number
 export const generateMathProblem = (round: number): MathProblem => {
-  // Define difficulty based on round number
-  let difficulty: Difficulty;
+  // Always ensure answers are between 0-100 and are whole numbers
   
-  if (round <= 3) {
-    difficulty = 'easy'; // Addition and subtraction
-  } else if (round <= 7) {
-    difficulty = 'medium'; // Multiplication and division
-  } else if (round <= 9) {
-    difficulty = 'hard'; // Combined operations (2 operations)
-  } else {
-    difficulty = 'veryHard'; // Complex problems with 3 operations and parentheses
-  }
-  
-  // Generate problem based on difficulty
-  if (difficulty === 'easy') {
-    return generateEasyProblem();
-  } else if (difficulty === 'medium') {
-    return generateMediumProblem();
-  } else if (difficulty === 'hard') {
-    return generateHardProblem();
-  } else {
-    return generateVeryHardProblem();
+  // Round 1-2: Addition
+  if (round <= 2) {
+    return generateAdditionProblem();
+  } 
+  // Round 3-4: Subtraction
+  else if (round <= 4) {
+    return generateSubtractionProblem();
+  } 
+  // Round 5-6: Multiplication
+  else if (round <= 6) {
+    return generateMultiplicationProblem();
+  } 
+  // Round 7-8: Division
+  else if (round <= 8) {
+    return generateDivisionProblem();
+  } 
+  // Round 9-10: Combination of + or - with × (no parentheses)
+  else {
+    return generateCombinationProblem();
   }
 };
 
-// Generate easy math problem (addition, subtraction)
-const generateEasyProblem = (): MathProblem => {
-  const isAddition = Math.random() > 0.5;
-  let num1, num2, answer, operation;
-  
-  if (isAddition) {
-    num1 = getRandomNumber(1, 20);
-    num2 = getRandomNumber(1, 20);
-    answer = num1 + num2;
-    operation = '+';
-  } else {
-    // Ensure the result is positive for subtraction
-    num1 = getRandomNumber(5, 20);
-    num2 = getRandomNumber(1, num1);
-    answer = num1 - num2;
-    operation = '-';
-  }
+// Generate addition problem (for rounds 1-2)
+const generateAdditionProblem = (): MathProblem => {
+  // Generate two numbers that add up to a value between 0-100
+  const answer = getRandomNumber(10, 100);
+  const num1 = getRandomNumber(1, answer - 1);
+  const num2 = answer - num1;
   
   return {
-    text: `${num1} ${operation} ${num2}`,
+    text: `${num1} + ${num2}`,
     correctAnswer: answer
   };
 };
 
-// Generate medium math problem (multiplication, division)
-const generateMediumProblem = (): MathProblem => {
-  const isMultiplication = Math.random() > 0.5;
-  let num1, num2, answer, operation;
+// Generate subtraction problem (for rounds 3-4)
+const generateSubtractionProblem = (): MathProblem => {
+  // Generate two numbers with a positive difference
+  const num1 = getRandomNumber(10, 100);
+  const num2 = getRandomNumber(1, num1);
+  const answer = num1 - num2;
   
-  if (isMultiplication) {
-    num1 = getRandomNumber(2, 12);
+  return {
+    text: `${num1} - ${num2}`,
+    correctAnswer: answer
+  };
+};
+
+// Generate multiplication problem (for rounds 5-6)
+const generateMultiplicationProblem = (): MathProblem => {
+  // Generate two numbers that multiply to a value between 0-100
+  let num1, num2, answer;
+  
+  // Find factors that multiply to <=100
+  do {
+    num1 = getRandomNumber(2, 10);
     num2 = getRandomNumber(2, 10);
     answer = num1 * num2;
-    operation = '×';
-  } else {
-    // Ensure clean division (no remainders)
+  } while (answer > 100);
+  
+  return {
+    text: `${num1} × ${num2}`,
+    correctAnswer: answer
+  };
+};
+
+// Generate division problem (for rounds 7-8)
+const generateDivisionProblem = (): MathProblem => {
+  // Generate two numbers with a whole number quotient between 0-100
+  const num2 = getRandomNumber(2, 10);  // divisor
+  const answer = getRandomNumber(1, 10); // quotient (result)
+  const num1 = num2 * answer;  // dividend
+  
+  return {
+    text: `${num1} ÷ ${num2}`,
+    correctAnswer: answer
+  };
+};
+
+// Generate combination problem (for rounds 9-10)
+const generateCombinationProblem = (): MathProblem => {
+  // Create combination problems with + or - and × (no parentheses)
+  // Without parentheses, multiplication is performed first
+  
+  // Decide if we use + or -
+  const isAddition = Math.random() > 0.5;
+  const operation = isAddition ? '+' : '-';
+  
+  let num1, num2, num3, answer;
+  
+  // Generate numbers that result in a whole number between 0-100
+  do {
+    // First, generate multiplication part (num2 × num3)
     num2 = getRandomNumber(2, 10);
-    const multiplier = getRandomNumber(1, 10);
-    num1 = num2 * multiplier;
-    answer = num1 / num2;
-    operation = '÷';
-  }
-  
-  return {
-    text: `${num1} ${operation} ${num2}`,
-    correctAnswer: answer
-  };
-};
-
-// Generate hard math problem (two operations)
-const generateHardProblem = (): MathProblem => {
-  // Choose two operations
-  const operations = ['+', '-', '×', '÷'];
-  const operation1 = operations[getRandomNumber(0, 3)];
-  const operation2 = operations[getRandomNumber(0, 3)];
-  
-  // Generate numbers based on operations
-  let num1 = getRandomNumber(2, 10);
-  let num2 = getRandomNumber(2, 10);
-  let num3 = getRandomNumber(2, 10);
-  
-  // Adjust numbers for division to ensure clean division
-  if (operation1 === '÷' || operation2 === '÷') {
-    if (operation1 === '÷') {
-      const multiplier = getRandomNumber(1, 5);
-      num1 = num2 * multiplier;
+    num3 = getRandomNumber(2, 10);
+    const multiplicationResult = num2 * num3;
+    
+    // Then, determine num1 to get final result between 0-100
+    if (isAddition) {
+      // For addition, product + num1 should be <=100
+      answer = getRandomNumber(multiplicationResult, 100);
+      num1 = answer - multiplicationResult;
+    } else {
+      // For subtraction, num1 - product should be >=0 and <=100
+      num1 = getRandomNumber(multiplicationResult, multiplicationResult + 100);
+      answer = num1 - multiplicationResult;
     }
-    if (operation2 === '÷') {
-      const multiplier = getRandomNumber(1, 5);
-      num2 = num3 * multiplier;
-    }
-  }
-  
-  // Calculate answer
-  let answer = calculateMultiOperation(num1, num2, num3, operation1, operation2);
+  } while (answer < 0 || answer > 100 || !Number.isInteger(answer));
   
   return {
-    text: `${num1} ${operation1} ${num2} ${operation2} ${num3}`,
-    correctAnswer: answer
-  };
-};
-
-// Generate very hard math problem (three operations with parentheses)
-const generateVeryHardProblem = (): MathProblem => {
-  // Choose operations
-  const operations = ['+', '-', '×', '÷'];
-  const operation1 = operations[getRandomNumber(0, 3)];
-  const operation2 = operations[getRandomNumber(0, 1)]; // Limit to + and - for easier understanding
-  
-  // Generate numbers
-  let num1 = getRandomNumber(2, 10);
-  let num2 = getRandomNumber(2, 10);
-  let num3 = getRandomNumber(2, 5);
-  
-  // Adjust numbers for division to ensure clean division
-  if (operation1 === '÷') {
-    const multiplier = getRandomNumber(1, 5);
-    num1 = num2 * multiplier;
-  }
-  
-  // Calculate the result inside parentheses
-  let parenResult: number;
-  if (operation1 === '+') parenResult = num1 + num2;
-  else if (operation1 === '-') parenResult = num1 - num2;
-  else if (operation1 === '×') parenResult = num1 * num2;
-  else parenResult = num1 / num2;
-  
-  // Calculate final answer
-  let answer: number;
-  if (operation2 === '+') answer = parenResult + num3;
-  else answer = parenResult - num3;
-  
-  return {
-    text: `(${num1} ${operation1} ${num2}) ${operation2} ${num3}`,
+    text: `${num1} ${operation} ${num2} × ${num3}`,
     correctAnswer: answer
   };
 };

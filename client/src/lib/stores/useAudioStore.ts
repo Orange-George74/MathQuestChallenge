@@ -52,20 +52,13 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
   },
   
   toggleMute: () => {
-    const { isMuted, backgroundMusic } = get();
+    const { isMuted } = get();
     const newMutedState = !isMuted;
     
     set({ isMuted: newMutedState });
     
-    if (backgroundMusic) {
-      if (newMutedState) {
-        backgroundMusic.pause();
-      } else {
-        backgroundMusic.play().catch(error => {
-          console.log("Background music play prevented:", error);
-        });
-      }
-    }
+    // We just set the state - the individual play functions will check this state
+    console.log("Audio muted:", newMutedState);
   },
   
   playBackgroundMusic: () => {
