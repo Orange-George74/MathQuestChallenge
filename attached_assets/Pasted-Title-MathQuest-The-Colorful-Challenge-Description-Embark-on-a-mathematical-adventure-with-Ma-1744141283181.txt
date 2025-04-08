@@ -1,0 +1,45 @@
+Title: MathQuest: The Colorful Challenge
+
+Description:
+Embark on a mathematical adventure with MathQuest: The Colorful Challenge, a game designed to make learning math fun for kids! The game features a vibrant 3x3 grid of colorful squares, resembling a chessboard, where each square holds a number. At the center of the grid, a square displays a math problem that changes with each round, increasing in difficulty as you progress.
+
+Gameplay:
+
+
+Math Problems: Each round presents a new math problem in the center square. Problems start simple with addition and subtraction in the first three rounds, escalate to multiplication and division in rounds 5 through 7, and then combine two operations in rounds 8 and 9. The final round, number 10, challenges players with a problem involving three operations and parentheses.
+
+Choosing the Answer: Surrounding the central problem, the other squares display potential answers. Only one is correct, while the others are close but incorrect, with one or two being significantly off. As players hover over a square with their mouse, it changes color slightly and moves up a bit for better visibility.
+
+Feedback: Clicking on a square submits the player's answer. If correct, a 2-second animation of fireworks celebrates the success. If incorrect, a brief comic sign saying "No, try again!" appears, encouraging the player to keep trying.
+
+Scoring: On the right side of the screen, a scoreboard tracks correct and incorrect attempts throughout the game, which consists of 10 rounds.
+
+Visual Enhancements:
+
+
+Use vibrant, contrasting colors for the squares to make them stand out, ensuring the game is visually appealing and engaging.
+
+Incorporate animations for the color changes and movements when the mouse hovers over them, adding an interactive element to the gameplay.
+
+Consider adding a slight glow or shadow effect to make the squares pop more on the screen, enhancing the overall visual experience.
+
+Add simple music to the game that is possible to mute and maybe also some sound effects. 
+End of Game:
+
+
+Levels and Titles: At the end of the 10 rounds, players receive a level based on their score and a fun title. The categories and titles are as follows:
+
+Math Champion (Highest Score): Celebrated with a golden crown and trophy image.
+
+Math Master (High Score): Awarded a silver medal and a wizard hat image.
+
+Math Explorer (Average Score): Receives a bronze compass and map image.
+
+Math Apprentice (Below Average Score): Given a colorful apprentice badge and a book image.
+
+Little Math Ant (Lowest Score): Playfully dubbed with a cute ant image and a magnifying glass.
+
+
+
+Each category comes with a unique, cute image to represent the player's achievement.
+
