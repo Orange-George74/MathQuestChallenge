@@ -52,10 +52,9 @@ const Fireworks = () => {
   const createFireworks = () => {
     const newParticles: FireworkParticle[] = [];
     
-    // Create 3 firework bursts at different positions
-    createFireworkBurst(newParticles, Math.random() * 50 + 25, Math.random() * 50 + 25);
-    createFireworkBurst(newParticles, Math.random() * 50 + 50, Math.random() * 50 + 50);
-    createFireworkBurst(newParticles, Math.random() * 50 + 25, Math.random() * 50 + 75);
+    // Create 2 firework bursts at different positions
+    createFireworkBurst(newParticles, Math.random() * 40 + 30, Math.random() * 40 + 30);
+    createFireworkBurst(newParticles, Math.random() * 40 + 40, Math.random() * 40 + 60);
     
     setParticles(prevParticles => [...prevParticles, ...newParticles]);
   };
@@ -67,8 +66,8 @@ const Fireworks = () => {
       '#64FFDA', '#69F0AE', '#B2FF59', '#EEFF41'
     ];
     
-    // Create 50 particles per burst
-    for (let i = 0; i < 50; i++) {
+    // Create 30 particles per burst
+    for (let i = 0; i < 30; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = Math.random() * 1.5 + 0.5;
       

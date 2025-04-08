@@ -4,17 +4,20 @@ const Scoreboard = () => {
   const { correct, incorrect, currentRound, gamePhase } = useMathGame();
   
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4 max-w-[500px] w-full mx-auto mt-4">
-      <h2 className="text-lg font-bold text-blue-700 text-center mb-2">Scoreboard</h2>
-      <div className="grid grid-cols-2 gap-6">
-        <div className="bg-green-100 text-center p-3 rounded-lg shadow-md">
-          <p className="text-sm font-medium text-green-800">Correct</p>
-          <p className="text-3xl font-bold text-green-700">{correct}</p>
-        </div>
-        
-        <div className="bg-red-100 text-center p-3 rounded-lg shadow-md">
-          <p className="text-sm font-medium text-red-800">Incorrect</p>
-          <p className="text-3xl font-bold text-red-700">{incorrect}</p>
+    <div className="bg-white/90 rounded-xl shadow-lg overflow-hidden">
+      <div className="bg-blue-600 p-2">
+        <h2 className="text-lg font-bold text-white text-center">Scoreboard</h2>
+      </div>
+      <div className="p-3">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="bg-green-100 text-center p-2 rounded-lg">
+            <div className="text-sm text-green-800 font-medium">Correct</div>
+            <div className="text-3xl font-bold text-green-700">{correct}</div>
+          </div>
+          <div className="bg-red-100 text-center p-2 rounded-lg">
+            <div className="text-sm text-red-800 font-medium">Incorrect</div>
+            <div className="text-3xl font-bold text-red-700">{incorrect}</div>
+          </div>
         </div>
       </div>
     </div>

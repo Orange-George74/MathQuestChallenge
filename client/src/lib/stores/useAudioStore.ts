@@ -52,22 +52,28 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
   },
   
   toggleMute: () => {
-    const { isMuted, backgroundMusic } = get();
+    const { isMuted, backgroundMusic, hitSound, successSound } = get();
     const newMutedState = !isMuted;
     
-    set({ isMuted: newMutedState });
-    
-    // Immediately affect background music that might be playing
+    // Update all audio elements
     if (backgroundMusic) {
+      backgroundMusic.muted = newMutedState;
       if (newMutedState) {
         backgroundMusic.pause();
       } else {
-        // Try to resume background music
+        // Try to resume background music if unmuting
         backgroundMusic.play().catch(error => {
           console.log("Background music play prevented:", error);
         });
       }
     }
+    
+    // Apply muted state to all sound effects
+    if (hitSound) hitSound.muted = newMutedState;
+    if (successSound) successSound.muted = newMutedState;
+    
+    // Update state after changing the audio elements
+    set({ isMuted: newMutedState });
     
     console.log("Audio muted:", newMutedState);
   },

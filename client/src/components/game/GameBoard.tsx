@@ -62,60 +62,53 @@ const GameBoard = () => {
     'bg-pink-500', 'bg-cyan-500', 'bg-indigo-600'
   ];
 
-  if (gamePhase === 'ready') {
-    return (
-      <div className="relative w-full max-w-[500px] mx-auto bg-white rounded-2xl shadow-xl p-4 flex flex-col justify-center items-center">
-        <h2 className="text-3xl font-bold text-blue-800 mb-6">Ready to start your math adventure?</h2>
-        <p className="text-xl text-gray-600 text-center">
-          Press the START GAME button below to begin!
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <div className="relative w-full max-w-[500px] mx-auto">
+    <div className="relative w-full">
       {/* Fireworks animation overlay */}
       {showFireworks && <Fireworks />}
       
       {/* Incorrect feedback overlay */}
       {showIncorrect && <IncorrectFeedback />}
       
-      {/* Round display */}
-      <div className="bg-white rounded-lg p-2 mb-4 text-center shadow-md">
-        <span className="font-bold text-blue-600">Round {currentRound}/10</span>
-      </div>
-      
-      {/* Game grid */}
-      <div className="w-full grid grid-cols-3 grid-rows-3 gap-4">
-        {Array.from({ length: 9 }).map((_, index) => {
-          const isCenter = index === 4;
+      {gamePhase === 'playing' && (
+        <>
+          {/* Round display */}
+          <div className="bg-white/90 rounded-lg p-2 mb-4 text-center shadow-md">
+            <span className="font-bold text-blue-600">Round {currentRound}/10</span>
+          </div>
           
-          if (isCenter) {
-            return (
-              <MathProblem
-                key={`problem-${index}`}
-                problem={problem.text}
-                round={currentRound}
-              />
-            );
-          }
-          
-          // For the 8 surrounding squares (not the center)
-          // We need to map them to our 4 answer options (doubling each)
-          const answerSquareIndex = Math.floor(index > 4 ? (index - 1) / 2 : index / 2);
-          
-          return (
-            <GameSquare
-              key={`square-${index}`}
-              color={colors[index]}
-              value={answers[answerSquareIndex]} // Use only indexes 0-3 from answers
-              onClick={() => handleAnswerSelect(answerSquareIndex)}
-              isSelected={selectedIndex === answerSquareIndex}
-            />
-          );
-        })}
-      </div>
+          {/* Game grid */}
+          <div className="w-full grid grid-cols-3 grid-rows-3 gap-3">
+            {Array.from({ length: 9 }).map((_, index) => {
+              const isCenter = index === 4;
+              
+              if (isCenter) {
+                return (
+                  <MathProblem
+                    key={`problem-${index}`}
+                    problem={problem.text}
+                    round={currentRound}
+                  />
+                );
+              }
+              
+              // For the 8 surrounding squares (not the center)
+              // We need to map them to our 4 answer options (doubling each)
+              const answerSquareIndex = Math.floor(index > 4 ? (index - 1) / 2 : index / 2);
+              
+              return (
+                <GameSquare
+                  key={`square-${index}`}
+                  color={colors[index]}
+                  value={answers[answerSquareIndex]} // Use only indexes 0-3 from answers
+                  onClick={() => handleAnswerSelect(answerSquareIndex)}
+                  isSelected={selectedIndex === answerSquareIndex}
+                />
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 };
