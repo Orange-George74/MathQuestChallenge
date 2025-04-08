@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useMathGame } from '@/lib/stores/useMathGame';
 import MathProblem from './MathProblem';
 import GameSquare from './GameSquare';
-import Fireworks from '../ui/fireworks';
 import IncorrectFeedback from '../ui/IncorrectFeedback';
 import CorrectFeedback from '../ui/CorrectFeedback';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
@@ -19,7 +18,6 @@ const GameBoard = () => {
   
   const { playSuccessSound, playHitSound } = useAudioStore();
   
-  const [showFireworks, setShowFireworks] = useState(false);
   const [showIncorrect, setShowIncorrect] = useState(false);
   const [showCorrect, setShowCorrect] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -43,9 +41,9 @@ const GameBoard = () => {
     setIsLastAnswerCorrect(isCorrect);
     
     if (isCorrect) {
-      // Play success sound and show fireworks and correct feedback for correct answer
+      // Play success sound and show correct feedback for correct answer
       playSuccessSound();
-      setShowFireworks(true);
+      // No more fireworks animation
       setShowCorrect(true);
       
       // Wait for animation then move to next question
@@ -53,9 +51,8 @@ const GameBoard = () => {
         selectAnswer(true);
         setSelectedIndex(null);
         setIsLastAnswerCorrect(false);
-        setShowFireworks(false);
         setShowCorrect(false);
-      }, 1500);
+      }, 1000);
     } else {
       // Play hit sound and show incorrect feedback for wrong answer
       playHitSound();
@@ -108,9 +105,6 @@ const GameBoard = () => {
 
   return (
     <div className="relative mx-auto">
-      {/* Fireworks animation overlay */}
-      {showFireworks && <Fireworks />}
-      
       {/* Correct answer feedback overlay */}
       {showCorrect && <CorrectFeedback />}
       

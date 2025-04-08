@@ -8,7 +8,7 @@ const GameHistory: React.FC = () => {
   return (
     <div className="bg-white rounded-lg shadow-lg p-6">
       <h2 className="text-2xl font-bold text-center text-blue-800 mb-4">
-        Game Scoreboard
+        Your Score
       </h2>
       
       <div className="border-b-2 border-gray-200 pb-2 mb-2">
