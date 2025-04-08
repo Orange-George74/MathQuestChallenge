@@ -60,9 +60,9 @@ const GameBoard = () => {
 
   // Define the colors for the squares
   const colors = [
-    'bg-pink-500', 'bg-blue-500', 'bg-green-500',
-    'bg-yellow-500', '', 'bg-purple-500',
-    'bg-teal-500', 'bg-orange-500', 'bg-indigo-500'
+    'bg-red-500', 'bg-amber-500', 'bg-yellow-300',
+    'bg-green-500', '', 'bg-purple-600',
+    'bg-pink-500', 'bg-cyan-500', 'bg-indigo-600'
   ];
 
   if (gamePhase === 'ready') {
@@ -77,7 +77,7 @@ const GameBoard = () => {
   }
 
   return (
-    <div className="relative w-full aspect-square max-w-2xl mx-auto">
+    <div className="relative w-full max-w-[500px] mx-auto">
       {/* Fireworks animation overlay */}
       {showFireworks && <Fireworks />}
       
@@ -85,7 +85,7 @@ const GameBoard = () => {
       {showIncorrect && <IncorrectFeedback />}
       
       {/* Game grid */}
-      <div className="w-full h-full grid grid-cols-3 grid-rows-3 gap-4">
+      <div className="w-full grid grid-cols-3 grid-rows-3 gap-4">
         {Array.from({ length: 9 }).map((_, index) => {
           const isCenter = index === 4;
           

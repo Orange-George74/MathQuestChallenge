@@ -15,15 +15,15 @@ function App() {
   }, [initializeAudio]);
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-b from-purple-100 to-blue-100 p-4">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#e0cba8] p-4">
       <div className="w-full max-w-6xl">
-        <header className="flex justify-between items-center mb-6">
-          <h1 className="text-4xl md:text-5xl font-bold text-purple-700 font-nunito">
+        <header className="flex justify-center items-center mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold text-blue-800 font-nunito">
             MathQuest: The Colorful Challenge
           </h1>
           <button
             onClick={toggleMute}
-            className="p-2 rounded-full bg-purple-200 hover:bg-purple-300 transition-colors"
+            className="ml-4 p-2 rounded-full bg-purple-200 hover:bg-purple-300 transition-colors"
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
@@ -46,10 +46,8 @@ function App() {
             <GameOver />
           ) : (
             <>
-              <div className="flex-grow">
+              <div className="flex-grow flex flex-col gap-6">
                 <GameBoard />
-              </div>
-              <div className="w-full md:w-64">
                 <Scoreboard />
                 {gamePhase === 'ready' && (
                   <div className="mt-6 bg-white p-6 rounded-lg shadow-lg">
@@ -66,6 +64,29 @@ function App() {
                     </button>
                   </div>
                 )}
+              </div>
+              <div className="w-full md:w-80">
+                <div className="bg-white rounded-lg shadow-lg p-6">
+                  <h2 className="text-2xl font-bold text-center text-blue-800 mb-4">
+                    Your Last 10 Games
+                  </h2>
+                  
+                  <div className="border-b-2 border-gray-200 pb-2 mb-2">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="font-bold text-gray-700">Game</div>
+                      <div className="font-bold text-gray-700 text-right">Score (C/I)</div>
+                    </div>
+                  </div>
+                  
+                  {Array.from({ length: 10 }).map((_, index) => (
+                    <div key={`empty-${index}`} className="border-b border-gray-200 py-2">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-gray-300">-</div>
+                        <div className="text-gray-300 text-right">-</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </>
           )}
