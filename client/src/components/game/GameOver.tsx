@@ -31,23 +31,23 @@ const GameOver = () => {
     };
   }, []);
 
-  // Calculate score and determine level
-  const totalQuestions = correct + incorrect;
-  const score = totalQuestions > 0 ? Math.round((correct / totalQuestions) * 100) : 0;
+  // Calculate new score system: 100 points for 10/0, 90 for 10/1, etc.
+  const scorePoints = Math.max(10, 100 - (incorrect * 10));
   
   let level = '';
   let description = '';
   
-  if (score >= 90) {
+  // Determine level based on total score points
+  if (scorePoints >= 90) {
     level = 'Math Champion';
     description = 'Outstanding! You have a brilliant math mind!';
-  } else if (score >= 75) {
+  } else if (scorePoints >= 70) {
     level = 'Math Master';
     description = 'Excellent work! You have great math skills!';
-  } else if (score >= 60) {
+  } else if (scorePoints >= 50) {
     level = 'Math Explorer';
     description = 'Good job! You\'re making progress on your math journey!';
-  } else if (score >= 40) {
+  } else if (scorePoints >= 30) {
     level = 'Math Apprentice';
     description = 'Keep practicing! You\'re on your way to becoming a math master!';
   } else {
@@ -95,9 +95,9 @@ const GameOver = () => {
             <div className="flex items-center justify-center">
               <div className="relative">
                 <p className="text-4xl font-bold text-purple-800">
-                  {score}%
+                  {scorePoints}
                 </p>
-                {score > 80 && (
+                {scorePoints >= 90 && (
                   <div className="absolute -top-3 -right-3 text-xl">✨</div>
                 )}
               </div>

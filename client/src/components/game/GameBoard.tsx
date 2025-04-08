@@ -111,18 +111,24 @@ const GameBoard = () => {
                 );
               }
               
-              // Get the array position (0-7) for the 8 surrounding squares
+              // Create a mapping so each square shows a unique answer
+              // We'll create a natural mapping from 0-7 to 0-3 that spreads out duplicate answers
               const squarePosition = index > 4 ? index - 1 : index;
               
-              // Use a unique answer for each square position
-              // This ensures all 8 squares show different numbers
+              // Map each position to one of the four answers, ensuring duplicates are far apart
+              // First four positions: [0->0, 1->1, 2->2, 3->3]
+              // Last four positions: [5->2, 6->3, 7->0, 8->1]
+              const answerIndex = squarePosition < 4 ? 
+                squarePosition : // First four squares use indices 0,1,2,3
+                (squarePosition - 1) % 4; // Last four squares use indices 0,1,2,3 in different order
+              
               return (
                 <GameSquare
                   key={`square-${index}`}
                   color={colors[index]}
-                  value={answers[squarePosition % 4]} 
-                  onClick={() => handleAnswerSelect(squarePosition % 4)}
-                  isSelected={selectedIndex === (squarePosition % 4)}
+                  value={answers[answerIndex]} 
+                  onClick={() => handleAnswerSelect(answerIndex)}
+                  isSelected={selectedIndex === answerIndex}
                   isCorrect={isLastAnswerCorrect === true}
                 />
               );

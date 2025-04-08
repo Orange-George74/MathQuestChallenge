@@ -8,6 +8,7 @@ export interface GameResult {
   correct: number;
   incorrect: number;
   title: string;
+  score: number; // New field for the 0-100 points scale
 }
 
 interface MathGameState {
@@ -120,12 +121,18 @@ export const useMathGame = create<MathGameState>((set, get) => ({
         // Game is completed - save result to history
         const title = get().getGameTitle(newCorrect, incorrect);
         
+        // Calculate score based on correct/incorrect ratio
+        // 100 points for 10/0, 90 for 10/1, etc. down to 10 points
+        const incorrectTotal = incorrect;
+        const scorePoints = Math.max(10, 100 - (incorrectTotal * 10));
+        
         // Create game result record
         const gameResult: GameResult = {
           id: currentGameId,
           correct: newCorrect,
           incorrect: incorrect,
-          title
+          title,
+          score: scorePoints
         };
         
         // Add to game history (keep most recent 10)
