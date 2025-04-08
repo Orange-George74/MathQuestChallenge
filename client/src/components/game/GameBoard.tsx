@@ -1,7 +1,7 @@
+import React, { useState, useEffect, useMemo } from 'react';
 import { useMathGame } from '@/lib/stores/useMathGame';
 import MathProblem from './MathProblem';
 import GameSquare from './GameSquare';
-import { useState, useEffect } from 'react';
 import Fireworks from '../ui/fireworks';
 import IncorrectFeedback from '../ui/IncorrectFeedback';
 import CorrectFeedback from '../ui/CorrectFeedback';
@@ -78,6 +78,34 @@ const GameBoard = () => {
     'bg-pink-500', 'bg-cyan-500', 'bg-indigo-600'
   ];
 
+  // Create an expanded array of answers to ensure no duplicates appear in the UI
+  // We need 8 unique values for the 8 squares around the center
+  const expandedAnswers = useMemo(() => {
+    // First, add the 4 existing answers (including the correct one)
+    const result = [...answers];
+    
+    // Make sure we have enough unique answers for all 8 positions
+    // Generate 4 more unique values that are different from our answers
+    while (result.length < 8) {
+      const variation = Math.floor(Math.random() * 5) + 1;
+      const baseValue = answers[result.length % 4]; // Use each answer as a base
+      
+      // Generate a new value with some variation
+      let newValue = baseValue + (Math.random() > 0.5 ? variation : -variation);
+      
+      // Make sure it's a valid positive number
+      newValue = Math.max(0, newValue);
+      
+      // Only add if it's not already in our array
+      if (!result.includes(newValue)) {
+        result.push(newValue);
+      }
+    }
+    
+    // Shuffle the expanded array to distribute values randomly
+    return result.sort(() => Math.random() - 0.5);
+  }, [answers]);
+
   return (
     <div className="relative mx-auto">
       {/* Fireworks animation overlay */}
@@ -111,24 +139,34 @@ const GameBoard = () => {
                 );
               }
               
-              // Create a mapping so each square shows a unique answer
-              // We'll create a natural mapping from 0-7 to 0-3 that spreads out duplicate answers
+              // Get the position in the expandedAnswers array (0-7)
+              // For positions 0-3 and 5-8 (skipping the center at 4)
               const squarePosition = index > 4 ? index - 1 : index;
               
-              // Map each position to one of the four answers, ensuring duplicates are far apart
-              // First four positions: [0->0, 1->1, 2->2, 3->3]
-              // Last four positions: [5->2, 6->3, 7->0, 8->1]
-              const answerIndex = squarePosition < 4 ? 
-                squarePosition : // First four squares use indices 0,1,2,3
-                (squarePosition - 1) % 4; // Last four squares use indices 0,1,2,3 in different order
+              // Map to original answers array for click handling
+              // We need to find if this expanded answer matches one of the original ones
+              const expandedValue = expandedAnswers[squarePosition];
+              
+              // Find the index in the original answers array, defaulting to 0 if not found
+              let originalIndex = answers.findIndex(a => a === expandedValue);
+              if (originalIndex === -1) {
+                // If we can't find it in the original answers (it's one of our new unique values),
+                // we'll just use a random valid index since clicking on these should be wrong anyway
+                originalIndex = Math.floor(Math.random() * answers.length);
+                
+                // Make sure it's not accidentally the correct answer
+                if (answers[originalIndex] === problem.correctAnswer) {
+                  originalIndex = (originalIndex + 1) % answers.length;
+                }
+              }
               
               return (
                 <GameSquare
                   key={`square-${index}`}
                   color={colors[index]}
-                  value={answers[answerIndex]} 
-                  onClick={() => handleAnswerSelect(answerIndex)}
-                  isSelected={selectedIndex === answerIndex}
+                  value={expandedValue} 
+                  onClick={() => handleAnswerSelect(originalIndex)}
+                  isSelected={selectedIndex === originalIndex && answers[originalIndex] === expandedValue}
                   isCorrect={isLastAnswerCorrect === true}
                 />
               );
