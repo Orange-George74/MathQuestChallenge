@@ -50,19 +50,24 @@ function App() {
                 <GameBoard />
                 <Scoreboard />
                 {gamePhase === 'ready' && (
-                  <div className="mt-6 bg-white p-6 rounded-lg shadow-lg">
-                    <h2 className="text-xl font-bold text-purple-700 mb-4">How to Play</h2>
-                    <p className="text-gray-700 mb-4">
-                      Solve the math problem in the center by clicking on the correct answer.
-                      Complete 10 rounds to see your final score!
-                    </p>
-                    <button
-                      onClick={startGame}
-                      className="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-lg shadow-md hover:from-purple-700 hover:to-indigo-700 transition-all transform hover:scale-105"
-                    >
-                      Start Game
-                    </button>
-                  </div>
+                  <>
+                    <div className="mt-6 bg-white p-6 rounded-lg shadow-lg">
+                      <h2 className="text-xl font-bold text-blue-800 mb-4">How to Play</h2>
+                      <p className="text-gray-700 mb-4">
+                        Solve the math problem in the center by clicking on the correct answer.
+                        Complete 10 rounds to see your final score!
+                      </p>
+                    </div>
+                    
+                    <div className="mt-6">
+                      <button
+                        onClick={startGame}
+                        className="w-full py-4 px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
+                      >
+                        START GAME
+                      </button>
+                    </div>
+                  </>
                 )}
               </div>
               <div className="w-full md:w-80">

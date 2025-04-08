@@ -67,10 +67,10 @@ const GameBoard = () => {
 
   if (gamePhase === 'ready') {
     return (
-      <div className="relative w-full aspect-square max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-4 flex flex-col justify-center items-center">
-        <h2 className="text-3xl font-bold text-purple-700 mb-6">Ready to start your math adventure?</h2>
+      <div className="relative w-full max-w-[500px] mx-auto bg-white rounded-2xl shadow-xl p-4 flex flex-col justify-center items-center">
+        <h2 className="text-3xl font-bold text-blue-800 mb-6">Ready to start your math adventure?</h2>
         <p className="text-xl text-gray-600 text-center">
-          Press the Start Game button to begin!
+          Press the START GAME button below to begin!
         </p>
       </div>
     );
