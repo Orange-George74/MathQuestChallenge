@@ -58,7 +58,7 @@ const GameBoard = () => {
   // Define the colors for the squares
   const colors = [
     'bg-red-500', 'bg-amber-500', 'bg-yellow-300',
-    'bg-green-500', '', 'bg-purple-600',
+    'bg-green-500', 'bg-blue-600', 'bg-purple-600',
     'bg-pink-500', 'bg-cyan-500', 'bg-indigo-600'
   ];
 
@@ -81,6 +81,11 @@ const GameBoard = () => {
       {/* Incorrect feedback overlay */}
       {showIncorrect && <IncorrectFeedback />}
       
+      {/* Round display */}
+      <div className="bg-white rounded-lg p-2 mb-4 text-center shadow-md">
+        <span className="font-bold text-blue-600">Round {currentRound}/10</span>
+      </div>
+      
       {/* Game grid */}
       <div className="w-full grid grid-cols-3 grid-rows-3 gap-4">
         {Array.from({ length: 9 }).map((_, index) => {
@@ -96,16 +101,17 @@ const GameBoard = () => {
             );
           }
           
-          // Calculate actual answer index (0-7) by skipping the center square
-          const answerIndex = index > 4 ? index - 1 : index;
+          // For the 8 surrounding squares (not the center)
+          // We need to map them to our 4 answer options (doubling each)
+          const answerSquareIndex = Math.floor(index > 4 ? (index - 1) / 2 : index / 2);
           
           return (
             <GameSquare
               key={`square-${index}`}
               color={colors[index]}
-              value={answers[answerIndex]}
-              onClick={() => handleAnswerSelect(answerIndex)}
-              isSelected={selectedIndex === answerIndex}
+              value={answers[answerSquareIndex]} // Use only indexes 0-3 from answers
+              onClick={() => handleAnswerSelect(answerSquareIndex)}
+              isSelected={selectedIndex === answerSquareIndex}
             />
           );
         })}

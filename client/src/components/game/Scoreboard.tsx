@@ -4,30 +4,19 @@ const Scoreboard = () => {
   const { correct, incorrect, currentRound, gamePhase } = useMathGame();
   
   return (
-    <div className="bg-white rounded-lg shadow-lg px-6 py-3 max-w-[500px] mx-auto mt-4">
-      <div className="flex justify-between items-center">
-        <div className="flex items-center gap-4">
-          <div>
-            <p className="text-base font-medium text-gray-700">Correct: {correct}</p>
-          </div>
-          
-          <div>
-            <p className="text-base font-medium text-gray-700">Round: {currentRound}/10</p>
-          </div>
+    <div className="bg-white rounded-lg shadow-lg p-4 max-w-[500px] w-full mx-auto mt-4">
+      <h2 className="text-lg font-bold text-blue-700 text-center mb-2">Scoreboard</h2>
+      <div className="grid grid-cols-2 gap-6">
+        <div className="bg-green-100 text-center p-3 rounded-lg shadow-md">
+          <p className="text-sm font-medium text-green-800">Correct</p>
+          <p className="text-3xl font-bold text-green-700">{correct}</p>
         </div>
         
-        <div>
-          <p className="text-base font-medium text-gray-700">Incorrect: {incorrect}</p>
+        <div className="bg-red-100 text-center p-3 rounded-lg shadow-md">
+          <p className="text-sm font-medium text-red-800">Incorrect</p>
+          <p className="text-3xl font-bold text-red-700">{incorrect}</p>
         </div>
       </div>
-      
-      {gamePhase === 'playing' && (
-        <div className="mt-2 hidden">
-          <p className="text-sm text-gray-500">
-            Choose the correct answer from the squares surrounding the math problem.
-          </p>
-        </div>
-      )}
     </div>
   );
 };

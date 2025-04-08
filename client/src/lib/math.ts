@@ -40,10 +40,10 @@ export const generateMathProblem = (round: number): MathProblem => {
 
 // Generate addition problem (for rounds 1-2)
 const generateAdditionProblem = (): MathProblem => {
-  // Generate two numbers that add up to a value between 0-100
-  const answer = getRandomNumber(10, 100);
-  const num1 = getRandomNumber(1, answer - 1);
-  const num2 = answer - num1;
+  // Make sure only one number has two digits at most
+  const num1 = getRandomNumber(2, 9); // Single digit
+  const num2 = getRandomNumber(10, 25); // Two digits but small
+  const answer = num1 + num2;
   
   return {
     text: `${num1} + ${num2}`,
@@ -53,9 +53,9 @@ const generateAdditionProblem = (): MathProblem => {
 
 // Generate subtraction problem (for rounds 3-4)
 const generateSubtractionProblem = (): MathProblem => {
-  // Generate two numbers with a positive difference
-  const num1 = getRandomNumber(10, 100);
-  const num2 = getRandomNumber(1, num1);
+  // Make sure we have a two-digit number minus a single digit
+  const num1 = getRandomNumber(15, 25); // Two digits but small
+  const num2 = getRandomNumber(5, 9); // Single digit
   const answer = num1 - num2;
   
   return {
@@ -66,15 +66,10 @@ const generateSubtractionProblem = (): MathProblem => {
 
 // Generate multiplication problem (for rounds 5-6)
 const generateMultiplicationProblem = (): MathProblem => {
-  // Generate two numbers that multiply to a value between 0-100
-  let num1, num2, answer;
-  
-  // Find factors that multiply to <=100
-  do {
-    num1 = getRandomNumber(2, 10);
-    num2 = getRandomNumber(2, 10);
-    answer = num1 * num2;
-  } while (answer > 100);
+  // Keep both numbers single digit to make it simpler for children
+  const num1 = getRandomNumber(2, 9);
+  const num2 = getRandomNumber(2, 9);
+  const answer = num1 * num2;
   
   return {
     text: `${num1} × ${num2}`,
@@ -84,9 +79,9 @@ const generateMultiplicationProblem = (): MathProblem => {
 
 // Generate division problem (for rounds 7-8)
 const generateDivisionProblem = (): MathProblem => {
-  // Generate two numbers with a whole number quotient between 0-100
-  const num2 = getRandomNumber(2, 10);  // divisor
-  const answer = getRandomNumber(1, 10); // quotient (result)
+  // Make division easy with single-digit divisor and single-digit quotient
+  const num2 = getRandomNumber(2, 5);  // divisor (small)
+  const answer = getRandomNumber(2, 9); // quotient (result)
   const num1 = num2 * answer;  // dividend
   
   return {
@@ -97,33 +92,30 @@ const generateDivisionProblem = (): MathProblem => {
 
 // Generate combination problem (for rounds 9-10)
 const generateCombinationProblem = (): MathProblem => {
-  // Create combination problems with + or - and × (no parentheses)
-  // Without parentheses, multiplication is performed first
+  // Create simple combination problems with + or - and × 
+  // Keep numbers small to make it child-friendly
   
   // Decide if we use + or -
   const isAddition = Math.random() > 0.5;
   const operation = isAddition ? '+' : '-';
   
-  let num1, num2, num3, answer;
+  // Keep multiplication part simple with small numbers
+  const num2 = getRandomNumber(2, 5);
+  const num3 = getRandomNumber(2, 5);
+  const multiplicationResult = num2 * num3;
   
-  // Generate numbers that result in a whole number between 0-100
-  do {
-    // First, generate multiplication part (num2 × num3)
-    num2 = getRandomNumber(2, 10);
-    num3 = getRandomNumber(2, 10);
-    const multiplicationResult = num2 * num3;
-    
-    // Then, determine num1 to get final result between 0-100
-    if (isAddition) {
-      // For addition, product + num1 should be <=100
-      answer = getRandomNumber(multiplicationResult, 100);
-      num1 = answer - multiplicationResult;
-    } else {
-      // For subtraction, num1 - product should be >=0 and <=100
-      num1 = getRandomNumber(multiplicationResult, multiplicationResult + 100);
-      answer = num1 - multiplicationResult;
-    }
-  } while (answer < 0 || answer > 100 || !Number.isInteger(answer));
+  let num1, answer;
+  
+  if (isAddition) {
+    // For addition: num1 + (num2 × num3)
+    num1 = getRandomNumber(5, 15);
+    answer = num1 + multiplicationResult;
+  } else {
+    // For subtraction: num1 - (num2 × num3)
+    // Make sure num1 is large enough
+    num1 = multiplicationResult + getRandomNumber(5, 15);
+    answer = num1 - multiplicationResult;
+  }
   
   return {
     text: `${num1} ${operation} ${num2} × ${num3}`,
