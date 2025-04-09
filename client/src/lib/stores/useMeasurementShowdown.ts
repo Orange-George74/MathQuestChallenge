@@ -97,74 +97,172 @@ interface MeasurementShowdownState {
   getGameTitle: (correct: number, incorrect: number) => string;
 }
 
-// Helper function to convert between units
+// Helper function to convert between units with robust error handling
 const convertMeasurement = (value: number, fromUnit: string, toUnit: string, unitsTable: Array<[string, number]>): number => {
-  // Find the conversion factors
-  const fromFactor = unitsTable.find(unit => unit[0] === fromUnit)?.[1] || 1;
-  const toFactor = unitsTable.find(unit => unit[0] === toUnit)?.[1] || 1;
-  
-  // Convert to the common unit, then to the target unit
-  const baseValue = value * fromFactor;
-  const convertedValue = baseValue / toFactor;
-  
-  return Math.round(convertedValue * 100) / 100; // Round to 2 decimal places
+  try {
+    // Validate input parameters
+    if (typeof value !== 'number' || isNaN(value)) {
+      throw new Error(`Invalid value: ${value}`);
+    }
+    
+    if (!fromUnit || typeof fromUnit !== 'string') {
+      throw new Error(`Invalid fromUnit: ${fromUnit}`);
+    }
+    
+    if (!toUnit || typeof toUnit !== 'string') {
+      throw new Error(`Invalid toUnit: ${toUnit}`);
+    }
+    
+    if (!unitsTable || !Array.isArray(unitsTable) || unitsTable.length === 0) {
+      throw new Error('Invalid units table');
+    }
+    
+    // Find the conversion factors with validation
+    const fromUnitEntry = unitsTable.find(unit => unit[0] === fromUnit);
+    const toUnitEntry = unitsTable.find(unit => unit[0] === toUnit);
+    
+    if (!fromUnitEntry) {
+      throw new Error(`Could not find fromUnit '${fromUnit}' in units table`);
+    }
+    
+    if (!toUnitEntry) {
+      throw new Error(`Could not find toUnit '${toUnit}' in units table`);
+    }
+    
+    const fromFactor = fromUnitEntry[1];
+    const toFactor = toUnitEntry[1];
+    
+    if (typeof fromFactor !== 'number' || isNaN(fromFactor) || fromFactor <= 0) {
+      throw new Error(`Invalid fromFactor: ${fromFactor}`);
+    }
+    
+    if (typeof toFactor !== 'number' || isNaN(toFactor) || toFactor <= 0) {
+      throw new Error(`Invalid toFactor: ${toFactor}`);
+    }
+    
+    // Convert to the common unit, then to the target unit
+    const baseValue = value * fromFactor;
+    const convertedValue = baseValue / toFactor;
+    
+    // Validate the result
+    if (isNaN(convertedValue) || !isFinite(convertedValue)) {
+      throw new Error(`Invalid conversion result: ${convertedValue}`);
+    }
+    
+    // Round to 2 decimal places
+    return Math.round(convertedValue * 100) / 100;
+  } catch (error) {
+    console.error('Error in convertMeasurement:', error);
+    // Return a safe value (1) if conversion fails
+    return 1;
+  }
 };
 
 // Helper function to generate a measurement problem based on current round and system
 const generateMeasurementProblem = (round: number, system: MeasurementSystem): MeasurementProblem => {
-  // Determine the measurement type based on round
-  // Following the requirements: 4 length tests, 3 weight tests, 3 volume tests
-  let type: MeasurementType;
-  
-  if (round <= 4) {
-    type = 'length';
-  } else if (round <= 7) {
-    type = 'weight';
-  } else {
-    type = 'volume';
+  try {
+    // Validate input parameters
+    if (typeof round !== 'number' || isNaN(round) || round < 1 || round > 10) {
+      console.error(`Invalid round: ${round}, using default value 1`);
+      round = 1;
+    }
+    
+    if (system !== 'metric' && system !== 'imperial') {
+      console.error(`Invalid system: ${system}, using default 'metric'`);
+      system = 'metric';
+    }
+    
+    // Determine the measurement type based on round
+    // Following the requirements: 4 length tests, 3 weight tests, 3 volume tests
+    let type: MeasurementType;
+    
+    if (round <= 4) {
+      type = 'length';
+    } else if (round <= 7) {
+      type = 'weight';
+    } else {
+      type = 'volume';
+    }
+    
+    // Get the appropriate units table based on the selected system
+    const unitsTable = system === 'metric' ? METRIC_UNITS[type] : IMPERIAL_UNITS[type];
+    
+    // Validate the units table
+    if (!unitsTable || !Array.isArray(unitsTable) || unitsTable.length < 2) {
+      throw new Error(`Invalid units table for ${type} / ${system}`);
+    }
+    
+    // Select two different units for conversion
+    const maxIndex = unitsTable.length - 1;
+    let fromUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+    let toUnitIndex;
+    
+    // Ensure we have two different indices
+    do {
+      toUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+    } while (toUnitIndex === fromUnitIndex);
+    
+    // Safely access unit data
+    const fromUnitData = unitsTable[fromUnitIndex];
+    const toUnitData = unitsTable[toUnitIndex];
+    
+    if (!fromUnitData || !toUnitData) {
+      throw new Error(`Could not access units data at indices ${fromUnitIndex} / ${toUnitIndex}`);
+    }
+    
+    const fromUnit = fromUnitData[0];
+    const toUnit = toUnitData[0];
+    
+    // Generate a value that makes sense for the unit
+    // Keep values simple for kids
+    let fromValue: number;
+    
+    if (type === 'length') {
+      fromValue = Math.floor(Math.random() * 10) + 1;
+    } else if (type === 'weight') {
+      fromValue = Math.floor(Math.random() * 5) + 1;
+    } else { // volume
+      fromValue = Math.floor(Math.random() * 8) + 1;
+    }
+    
+    // Calculate the correct answer using the conversion function
+    const correctAnswer = convertMeasurement(fromValue, fromUnit, toUnit, unitsTable);
+    
+    // Validate the correct answer
+    if (typeof correctAnswer !== 'number' || isNaN(correctAnswer) || correctAnswer <= 0) {
+      throw new Error(`Invalid conversion result: ${correctAnswer}`);
+    }
+    
+    // Pick a random visual for this measurement type
+    const visuals = MEASUREMENT_VISUALS[type];
+    if (!visuals || !Array.isArray(visuals) || visuals.length === 0) {
+      throw new Error(`No visuals available for ${type}`);
+    }
+    
+    const visualIndex = Math.floor(Math.random() * visuals.length);
+    const visual = visuals[visualIndex] || visuals[0]; // Fallback to first visual if random access fails
+    
+    return {
+      fromValue,
+      fromUnit,
+      toUnit,
+      correctAnswer,
+      type,
+      visual
+    };
+  } catch (error) {
+    console.error("Error in generateMeasurementProblem:", error);
+    
+    // Return a safe fallback problem
+    return {
+      fromValue: 5,
+      fromUnit: 'm',
+      toUnit: 'cm',
+      correctAnswer: 500,
+      type: 'length',
+      visual: 'ruler'
+    };
   }
-  
-  // Get the appropriate units table based on the selected system
-  const unitsTable = system === 'metric' ? METRIC_UNITS[type] : IMPERIAL_UNITS[type];
-  
-  // Select two different units for conversion
-  let fromUnitIndex = Math.floor(Math.random() * unitsTable.length);
-  let toUnitIndex;
-  
-  do {
-    toUnitIndex = Math.floor(Math.random() * unitsTable.length);
-  } while (toUnitIndex === fromUnitIndex);
-  
-  const fromUnit = unitsTable[fromUnitIndex][0];
-  const toUnit = unitsTable[toUnitIndex][0];
-  
-  // Generate a value that makes sense for the unit
-  // Keep values simple for kids
-  let fromValue: number;
-  
-  if (type === 'length') {
-    fromValue = Math.floor(Math.random() * 10) + 1;
-  } else if (type === 'weight') {
-    fromValue = Math.floor(Math.random() * 5) + 1;
-  } else { // volume
-    fromValue = Math.floor(Math.random() * 8) + 1;
-  }
-  
-  // Calculate the correct answer using the conversion function
-  const correctAnswer = convertMeasurement(fromValue, fromUnit, toUnit, unitsTable);
-  
-  // Pick a random visual for this measurement type
-  const visuals = MEASUREMENT_VISUALS[type];
-  const visual = visuals[Math.floor(Math.random() * visuals.length)];
-  
-  return {
-    fromValue,
-    fromUnit,
-    toUnit,
-    correctAnswer,
-    type,
-    visual
-  };
 };
 
 export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get) => ({
@@ -243,18 +341,36 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
     try {
       const { currentRound, selectedSystem } = get();
       
-      // Validate the current round
-      const safeRound = Math.max(1, Math.min(10, currentRound));
+      // Validate the current round and system
+      const safeRound = Math.max(1, Math.min(10, currentRound || 1));
+      const safeSystem = selectedSystem === 'imperial' ? 'imperial' : 'metric';
+      
+      console.log(`Generating problem for round ${safeRound} with ${safeSystem} system`);
       
       // Generate a new problem based on current round and selected system
-      const problem = generateMeasurementProblem(safeRound, selectedSystem);
+      const problem = generateMeasurementProblem(safeRound, safeSystem);
+      
+      // Validate the problem object
+      if (!problem || typeof problem !== 'object' || 
+          typeof problem.correctAnswer !== 'number' || 
+          isNaN(problem.correctAnswer)) {
+        throw new Error('Generated problem is invalid');
+      }
       
       // Generate 4 possible answers (1 correct, 3 incorrect)
       const correctAnswer = problem.correctAnswer;
       const incorrectAnswers: number[] = [];
       
-      // Generate 3 unique incorrect answers
-      while (incorrectAnswers.length < 3) {
+      // Safety check
+      if (correctAnswer <= 0) {
+        throw new Error(`Invalid correct answer: ${correctAnswer}`);
+      }
+      
+      // Generate 3 unique incorrect answers with a maximum number of attempts to prevent infinite loops
+      let attempts = 0;
+      while (incorrectAnswers.length < 3 && attempts < 20) {
+        attempts++;
+        
         // Generate an incorrect answer that's somewhat close to the correct one
         const variation = Math.max(1, Math.round(correctAnswer * 0.2)); // 20% variation
         const incorrectAnswer = correctAnswer + 
@@ -263,9 +379,18 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
         
         // Only add if it's not already in our array and not equal to the correct answer
         if (!incorrectAnswers.includes(incorrectAnswer) && 
-            incorrectAnswer !== correctAnswer &&
+            Math.abs(incorrectAnswer - correctAnswer) >= 0.01 && // Ensure difference
             incorrectAnswer > 0) { // Ensure positive values
           incorrectAnswers.push(incorrectAnswer);
+        }
+      }
+      
+      // If we couldn't generate 3 unique answers, fill with alternative values
+      while (incorrectAnswers.length < 3) {
+        const multiplier = incorrectAnswers.length + 2;
+        const alternativeAnswer = Math.max(1, correctAnswer * multiplier);
+        if (!incorrectAnswers.includes(alternativeAnswer)) {
+          incorrectAnswers.push(alternativeAnswer);
         }
       }
       
@@ -273,6 +398,9 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       const allAnswers = [correctAnswer, ...incorrectAnswers];
       const shuffledAnswers = allAnswers.sort(() => Math.random() - 0.5);
       
+      console.log(`Problem generated successfully. Correct answer: ${correctAnswer}`);
+      
+      // Update state with the new problem and answers
       set({ problem, answers: shuffledAnswers });
     } catch (error) {
       console.error("Error in generateNewProblem:", error);
@@ -289,54 +417,91 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       const fallbackAnswers = [500, 50, 5000, 5]; 
       
       set({ problem: fallbackProblem, answers: fallbackAnswers });
+      
+      // Also log the state that caused the error
+      const state = get();
+      console.log(`State at error: round=${state.currentRound}, system=${state.selectedSystem}, phase=${state.gamePhase}`);
     }
   },
   
   selectAnswer: (isCorrect: boolean) => {
-    const { currentRound, correct, incorrect, score, gameHistory, currentGameId, selectedSystem } = get();
-    
-    if (isCorrect) {
-      // Update correct count and add 10 points
-      const newCorrect = correct + 1;
-      const newScore = score + 10;
-      set({ correct: newCorrect, score: newScore });
+    try {
+      const { currentRound, correct, incorrect, score, gameHistory, currentGameId, selectedSystem } = get();
       
-      // Move to next round or end game only if answer was correct
-      if (currentRound < 10) {
-        set({ currentRound: currentRound + 1 });
-        get().generateNewProblem();
+      if (isCorrect) {
+        // Update correct count and add 10 points
+        const newCorrect = correct + 1;
+        const newScore = score + 10;
+        
+        // Move to next round or end game only if answer was correct
+        if (currentRound < 10) {
+          // First update the score
+          set({ 
+            correct: newCorrect, 
+            score: newScore,
+            currentRound: currentRound + 1
+          });
+          
+          // Then generate the new problem - do this in a try/catch to avoid crashes
+          try {
+            setTimeout(() => {
+              get().generateNewProblem();
+            }, 100); // Small delay to ensure state update is complete
+          } catch (error) {
+            console.error("Error generating new problem:", error);
+            // Provide a safe fallback problem
+            const fallbackProblem = {
+              fromValue: 5,
+              fromUnit: 'm',
+              toUnit: 'cm',
+              correctAnswer: 500,
+              type: 'length' as MeasurementType,
+              visual: 'ruler'
+            };
+            set({ 
+              problem: fallbackProblem, 
+              answers: [500, 50, 5000, 5]
+            });
+          }
+        } else {
+          // Game is completed - save result to history
+          const title = get().getGameTitle(newCorrect, incorrect);
+          
+          // Create game result record with final score
+          const gameResult: GameResult = {
+            id: currentGameId,
+            correct: newCorrect,
+            incorrect: incorrect,
+            title,
+            score: score + 10, // Add points for the last correct answer
+            system: selectedSystem
+          };
+          
+          // Add to game history (keep most recent 10)
+          const updatedHistory = [gameResult, ...gameHistory].slice(0, 10);
+          
+          // Update state with history and end game
+          set({ 
+            correct: newCorrect,
+            score: newScore,
+            gamePhase: 'ended',
+            gameHistory: updatedHistory,
+            currentGameId: currentGameId + 1
+          });
+        }
       } else {
-        // Game is completed - save result to history
-        const title = get().getGameTitle(newCorrect, incorrect);
-        
-        // Create game result record with final score
-        const gameResult: GameResult = {
-          id: currentGameId,
-          correct: newCorrect,
-          incorrect: incorrect,
-          title,
-          score: score + 10, // Add points for the last correct answer
-          system: selectedSystem
-        };
-        
-        // Add to game history (keep most recent 10)
-        const updatedHistory = [gameResult, ...gameHistory].slice(0, 10);
-        
-        // Update state with history and end game
+        // Update incorrect count and subtract 5 points
+        const newScore = Math.max(0, score - 5); // Don't go below 0
         set({ 
-          gamePhase: 'ended',
-          gameHistory: updatedHistory,
-          currentGameId: currentGameId + 1
+          incorrect: incorrect + 1,
+          score: newScore
         });
+        // No round change, no new problem generation
       }
-    } else {
-      // Update incorrect count and subtract 5 points
-      const newScore = Math.max(0, score - 5); // Don't go below 0
-      set({ 
-        incorrect: incorrect + 1,
-        score: newScore
-      });
-      // No round change, no new problem generation
+    } catch (error) {
+      console.error("Error in selectAnswer:", error);
+      // If there's an error, at least try to stay in the current game state
+      // without crashing the entire game
     }
   }
 }));
