@@ -25,9 +25,12 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
         isSelected ? (isCorrect ? "ring-2 ring-green-300" : "ring-2 ring-red-500") : ""
       )}
       style={{
-        // Fixed width and height to prevent resize issues
+        // Absolutely fixed dimensions to prevent any resizing between rounds
         width: '100%',
         height: '100%',
+        aspectRatio: '1/1',
+        minWidth: '80px',
+        minHeight: '80px',
         filter: isHovered ? "drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))" : "none",
         boxShadow: isSelected 
           ? (isCorrect 
@@ -60,8 +63,15 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
           )
         )}
         
-        {/* Number display - fixed font size to prevent resizing */}
-        <span className="text-white text-3xl sm:text-3xl md:text-4xl font-bold drop-shadow-md">
+        {/* Number display - absolutely fixed font size to prevent any resizing */}
+        <span 
+          className="text-white font-bold drop-shadow-md"
+          style={{ 
+            fontSize: '2rem',
+            lineHeight: '1.2',
+            fontWeight: 'bold'
+          }}
+        >
           {displayValue}
         </span>
       </div>
