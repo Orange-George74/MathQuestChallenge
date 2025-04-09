@@ -151,11 +151,12 @@ const convertMeasurement = (value: number, fromUnit: string, toUnit: string, uni
   }
 };
 
-// Define the sequence of problem types (4 length, 3 weight, 3 volume) but in mixed order
+// Define the sequence of problem types (5 length, 3 weight, 2 volume) in mixed order
 const PROBLEM_TYPE_SEQUENCE: MeasurementType[] = [
-  'length', 'weight', 'length',  // Avoid volume in round 3 since it seems to be causing issues
-  'volume', 'length', 'weight', 
-  'volume', 'weight', 'length', 'volume'
+  'length', 'weight', 'length',  // First three problems
+  'volume', 'length', 'weight',  // Middle problems 
+  'length', 'weight', 'length',  // Last three problems plus volume
+  'volume'
 ];
 
 // Helper function to generate a measurement problem based on current round and system
@@ -173,7 +174,7 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
     }
     
     // Determine the measurement type based on the predefined mixed sequence
-    // This gives us 4 length, 3 weight, 3 volume problems but in a mixed order
+    // This gives us 5 length, 3 weight, 2 volume problems in a mixed order
     // Add extra safeguards to handle any invalid index access
     const typeIndex = round - 1;
     let type: MeasurementType;

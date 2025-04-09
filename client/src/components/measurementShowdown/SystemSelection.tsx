@@ -51,9 +51,9 @@ const SystemSelection: React.FC = () => {
         >
           <h3 className="text-xl font-bold mb-2">Metric System</h3>
           <div className="flex flex-col space-y-2 text-sm mb-3">
-            <div>Length: km, m, cm, mm</div>
-            <div>Weight: t, kg, g, mg</div>
-            <div>Volume: L, mL, dL, cL</div>
+            <div>Length: km, m, cm</div>
+            <div>Weight: t, kg, g</div>
+            <div>Volume: L, dL</div>
           </div>
           <p className="text-green-100 text-xs">Used in most countries worldwide</p>
         </button>
@@ -64,9 +64,9 @@ const SystemSelection: React.FC = () => {
         >
           <h3 className="text-xl font-bold mb-2">Imperial System</h3>
           <div className="flex flex-col space-y-2 text-sm mb-3">
-            <div>Length: mi, yd, ft, in</div>
+            <div>Length: yd, ft, in</div>
             <div>Weight: lb, oz</div>
-            <div>Volume: gal, qt, pt, cup</div>
+            <div>Volume: gal, qt</div>
           </div>
           <p className="text-purple-100 text-xs">Used in the United States</p>
         </button>
@@ -75,7 +75,7 @@ const SystemSelection: React.FC = () => {
       <div className="text-center text-gray-600 text-sm">
         <p>
           Each game consists of 10 rounds of measurement conversions:<br />
-          4 length problems, 3 weight problems, and 3 volume problems
+          5 length problems, 3 weight problems, and 2 volume problems
         </p>
       </div>
     </div>
