@@ -203,56 +203,135 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       throw new Error(`Invalid units table for ${type} / ${system}`);
     }
     
-    // Select two different units for conversion
-    // We'll prioritize more straightforward conversions (e.g., m to cm, kg to g)
-    // and avoid conversions with decimal results (like 7.25 L to hL)
+    // Select two different units for conversion - but make sure we use kid-friendly combinations
+    // that result in whole numbers or very simple decimals
     const maxIndex = unitsTable.length - 1;
     
-    // Choose from unit - prioritize base units when possible
-    const fromUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+    // For each measurement type, we'll predefine specific conversion pairs
+    // that are kid-friendly and result in clean answers
+    let fromUnitIndex = 0;
+    let toUnitIndex = 0;
+    let presetValue = 0; // We'll use specific values for certain conversions
+    let usePresetValue = false;
     
-    // Choose to unit - depending on the round, we'll either go up or down in scale
-    // This ensures a mix of both types of conversions
-    let toUnitIndex;
+    // Get unit names for easy lookup
+    const unitNames = unitsTable.map(unit => unit[0]);
     
-    if (round % 2 === 0) {
-      // Even rounds - convert from larger to smaller unit (e.g., m to cm)
-      // Find a smaller unit if possible
-      const smallerUnits = [];
-      for (let i = 0; i < unitsTable.length; i++) {
-        if (i !== fromUnitIndex && unitsTable[i][1] > unitsTable[fromUnitIndex][1]) {
-          smallerUnits.push(i);
+    // Define kid-friendly conversion pairs with appropriate values
+    if (type === 'length') {
+      // For metric system
+      if (system === 'metric') {
+        // Create specific kid-friendly length conversions
+        const kidFriendlyConversions = [
+          { from: 'km', to: 'm', values: [1, 2, 5, 10] }, // 1km = 1000m
+          { from: 'm', to: 'cm', values: [1, 2, 5, 10, 50, 100] }, // 1m = 100cm
+          { from: 'cm', to: 'm', values: [100, 200, 500] }  // 100cm = 1m
+        ];
+        
+        // Choose a random conversion
+        const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
+        fromUnitIndex = unitNames.indexOf(conversion.from);
+        toUnitIndex = unitNames.indexOf(conversion.to);
+        
+        // If we found valid indices, use a preset value
+        if (fromUnitIndex >= 0 && toUnitIndex >= 0) {
+          presetValue = conversion.values[Math.floor(Math.random() * conversion.values.length)];
+          usePresetValue = true;
+        }
+      } else {
+        // Imperial system
+        const kidFriendlyConversions = [
+          { from: 'yd', to: 'ft', values: [1, 2, 5, 10] }, // 1yd = 3ft
+          { from: 'ft', to: 'in', values: [1, 2, 3, 4, 5, 6] }, // 1ft = 12in
+          { from: 'in', to: 'ft', values: [12, 24, 36, 48] }  // 12in = 1ft
+        ];
+        
+        const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
+        fromUnitIndex = unitNames.indexOf(conversion.from);
+        toUnitIndex = unitNames.indexOf(conversion.to);
+        
+        if (fromUnitIndex >= 0 && toUnitIndex >= 0) {
+          presetValue = conversion.values[Math.floor(Math.random() * conversion.values.length)];
+          usePresetValue = true;
         }
       }
-      
-      if (smallerUnits.length > 0) {
-        // Choose from smaller units
-        toUnitIndex = smallerUnits[Math.floor(Math.random() * smallerUnits.length)];
+    } else if (type === 'weight') {
+      // For metric system
+      if (system === 'metric') {
+        const kidFriendlyConversions = [
+          { from: 'kg', to: 'g', values: [1, 2, 5, 10] }, // 1kg = 1000g
+          { from: 'g', to: 'kg', values: [1000, 2000, 5000] }, // 1000g = 1kg
+          { from: 't', to: 'kg', values: [1, 2, 5] }  // 1t = 1000kg
+        ];
+        
+        const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
+        fromUnitIndex = unitNames.indexOf(conversion.from);
+        toUnitIndex = unitNames.indexOf(conversion.to);
+        
+        if (fromUnitIndex >= 0 && toUnitIndex >= 0) {
+          presetValue = conversion.values[Math.floor(Math.random() * conversion.values.length)];
+          usePresetValue = true;
+        }
       } else {
-        // Fallback to any other unit
-        do {
-          toUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
-        } while (toUnitIndex === fromUnitIndex);
-      }
-    } else {
-      // Odd rounds - convert from smaller to larger unit (e.g., mm to m)
-      // Find a larger unit if possible
-      const largerUnits = [];
-      for (let i = 0; i < unitsTable.length; i++) {
-        if (i !== fromUnitIndex && unitsTable[i][1] < unitsTable[fromUnitIndex][1]) {
-          largerUnits.push(i);
+        // Imperial system
+        const kidFriendlyConversions = [
+          { from: 'lb', to: 'oz', values: [1, 2, 5] }, // 1lb = 16oz
+          { from: 'oz', to: 'lb', values: [16, 32, 48] } // 16oz = 1lb
+        ];
+        
+        const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
+        fromUnitIndex = unitNames.indexOf(conversion.from);
+        toUnitIndex = unitNames.indexOf(conversion.to);
+        
+        if (fromUnitIndex >= 0 && toUnitIndex >= 0) {
+          presetValue = conversion.values[Math.floor(Math.random() * conversion.values.length)];
+          usePresetValue = true;
         }
       }
-      
-      if (largerUnits.length > 0) {
-        // Choose from larger units
-        toUnitIndex = largerUnits[Math.floor(Math.random() * largerUnits.length)];
+    } else { // volume
+      // For metric system
+      if (system === 'metric') {
+        const kidFriendlyConversions = [
+          { from: 'L', to: 'dL', values: [1, 2, 5, 10] }, // 1L = 10dL
+          { from: 'dL', to: 'L', values: [10, 20, 50] } // 10dL = 1L
+        ];
+        
+        const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
+        fromUnitIndex = unitNames.indexOf(conversion.from);
+        toUnitIndex = unitNames.indexOf(conversion.to);
+        
+        if (fromUnitIndex >= 0 && toUnitIndex >= 0) {
+          presetValue = conversion.values[Math.floor(Math.random() * conversion.values.length)];
+          usePresetValue = true;
+        }
       } else {
-        // Fallback to any other unit
-        do {
-          toUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
-        } while (toUnitIndex === fromUnitIndex);
+        // Imperial system
+        const kidFriendlyConversions = [
+          { from: 'gal', to: 'qt', values: [1, 2, 3] }, // 1gal = 4qt
+          { from: 'qt', to: 'pt', values: [1, 2, 4] }, // 1qt = 2pt
+          { from: 'pt', to: 'qt', values: [2, 4, 6] } // 2pt = 1qt
+        ];
+        
+        const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
+        fromUnitIndex = unitNames.indexOf(conversion.from);
+        toUnitIndex = unitNames.indexOf(conversion.to);
+        
+        if (fromUnitIndex >= 0 && toUnitIndex >= 0) {
+          presetValue = conversion.values[Math.floor(Math.random() * conversion.values.length)];
+          usePresetValue = true;
+        }
       }
+    }
+    
+    // Fallback to random selection if our predefined pairs didn't work
+    if (fromUnitIndex < 0 || toUnitIndex < 0 || fromUnitIndex === toUnitIndex) {
+      console.log("Using fallback random unit selection");
+      fromUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+      
+      // Choose a different unit for "to"
+      do {
+        toUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+      } while (toUnitIndex === fromUnitIndex);
     }
     
     // Safely access unit data
@@ -266,37 +345,56 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
     const fromUnit = fromUnitData[0];
     const toUnit = toUnitData[0];
     
-    // Generate a value that makes sense for the unit and avoids too many round numbers
+    // Generate a value that makes sense for the unit
     let fromValue: number;
     
-    // Generate non-round numbers that still make sense for educational purposes
-    const roundNumbersAvoidance = Math.random() < 0.7; // 70% chance to avoid very round numbers
-    
-    if (type === 'length') {
-      if (roundNumbersAvoidance) {
-        // Generate non-round numbers like 3, 7, etc. instead of 5, 10, etc.
-        const nonRoundOptions = [1, 2, 3, 4, 6, 7, 8, 9];
-        fromValue = nonRoundOptions[Math.floor(Math.random() * nonRoundOptions.length)];
-      } else {
-        fromValue = Math.floor(Math.random() * 9) + 1; // 1-9
+    // If we have a preset value from our kid-friendly conversions, use it
+    if (usePresetValue && presetValue > 0) {
+      fromValue = presetValue;
+    } else {
+      // Otherwise generate a value
+      // Generate non-round numbers that still make sense for educational purposes
+      const roundNumbersAvoidance = Math.random() < 0.5; // 50% chance to avoid very round numbers
+      
+      if (type === 'length') {
+        if (roundNumbersAvoidance) {
+          // Generate non-round numbers like 3, 7, etc. instead of 5, 10, etc.
+          const nonRoundOptions = [1, 2, 3, 4, 6, 7, 8, 9];
+          fromValue = nonRoundOptions[Math.floor(Math.random() * nonRoundOptions.length)];
+        } else {
+          fromValue = Math.floor(Math.random() * 9) + 1; // 1-9
+        }
+      } else if (type === 'weight') {
+        if (roundNumbersAvoidance) {
+          // Values like 1.5, 2.5, 3.25 etc.
+          const baseValue = Math.floor(Math.random() * 4) + 1; // 1-4
+          const fraction = [0.5][Math.floor(Math.random() * 1)]; // Just use 0.5 for simplicity
+          fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
+        } else {
+          fromValue = Math.floor(Math.random() * 5) + 1; // 1-5
+        }
+      } else { // volume
+        if (roundNumbersAvoidance) {
+          // Non-round volumes like 1.5, 2.5, etc.
+          const baseValue = Math.floor(Math.random() * 7) + 1; // 1-7
+          const fraction = [0.5][Math.floor(Math.random() * 1)]; // Just use 0.5 for simplicity
+          fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
+        } else {
+          fromValue = Math.floor(Math.random() * 8) + 1; // 1-8
+        }
       }
-    } else if (type === 'weight') {
-      if (roundNumbersAvoidance) {
-        // Values like 1.5, 2.5, 3.25 etc.
-        const baseValue = Math.floor(Math.random() * 4) + 1; // 1-4
-        const fraction = [0.25, 0.5, 0.75][Math.floor(Math.random() * 3)];
-        fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
-      } else {
-        fromValue = Math.floor(Math.random() * 5) + 1; // 1-5
-      }
-    } else { // volume
-      if (roundNumbersAvoidance) {
-        // Non-round volumes like 1.75, 3.25, etc.
-        const baseValue = Math.floor(Math.random() * 7) + 1; // 1-7
-        const fraction = [0.25, 0.5, 0.75][Math.floor(Math.random() * 3)];
-        fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
-      } else {
-        fromValue = Math.floor(Math.random() * 8) + 1; // 1-8
+      
+      // Special case handling for certain conversions that are tricky for kids
+      // We want to ensure these values produce clean, whole number answers
+      if (fromUnit === 'm' && toUnit === 'km') {
+        // For m to km, use multiples of 1000
+        fromValue = Math.floor(Math.random() * 5 + 1) * 1000; // 1000, 2000, 3000, 4000, 5000
+      } else if (fromUnit === 'cm' && toUnit === 'm') {
+        // For cm to m, use multiples of 100
+        fromValue = Math.floor(Math.random() * 9 + 1) * 100; // 100, 200, ..., 900
+      } else if (fromUnit === 'g' && toUnit === 'kg') {
+        // For g to kg, use multiples of 1000
+        fromValue = Math.floor(Math.random() * 5 + 1) * 1000; // 1000, 2000, ..., 5000
       }
     }
     
@@ -308,12 +406,43 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       throw new Error(`Invalid conversion result: ${correctAnswer}`);
     }
     
-    // Check if the answer is a very large number (avoiding difficult numbers for children)
-    // If the answer is over 100,000, try a different problem
-    if (correctAnswer > 100000) {
-      console.log(`Generated answer is too large (${correctAnswer}), regenerating with smaller numbers`);
-      // Try again with a smaller number (recursive call with smaller fromValue)
+    // Check if the answer is a very large number or a complex decimal
+    // (avoiding difficult numbers for children)
+    if (correctAnswer > 100000 || 
+        (correctAnswer < 0.1 && correctAnswer > 0) || // Avoid small decimals like 0.01
+        (correctAnswer !== Math.round(correctAnswer) && // If it's not a whole number
+         Math.abs(correctAnswer - Math.round(correctAnswer)) > 0.1 && // Not close to a whole number 
+         Math.abs(correctAnswer - Math.round(correctAnswer * 10) / 10) > 0.01) // Not a simple decimal like 0.5
+    ) {
+      console.log(`Generated answer (${correctAnswer}) is either too large or not kid-friendly, regenerating`);
+      // Try again with a more suitable conversion
       return generateMeasurementProblem(round, system);
+    }
+    
+    // If we have awkward conversions (like 9m to 0.01km), we need to regenerate with kid-friendly values
+    // This ensures numbers are "nice" for kids
+    const isAwkwardMtoKm = (fromUnit === 'm' && toUnit === 'km' && correctAnswer < 0.1);
+    const isAwkwardCmToM = (fromUnit === 'cm' && toUnit === 'm' && correctAnswer < 0.1);
+    const isAwkwardGToKg = (fromUnit === 'g' && toUnit === 'kg' && correctAnswer < 0.1);
+    
+    if (isAwkwardMtoKm || isAwkwardCmToM || isAwkwardGToKg) {
+      console.log(`Found awkward conversion that's not kid-friendly, regenerating`);
+      // Generate a new problem with better parameters specifically for this conversion type
+      let newFromValue;
+      let newProblem;
+      
+      // Try again with a better approach for kid-friendly numbers
+      // Return a new problem using recursion with a simpler approach
+      if (isAwkwardMtoKm) {
+        // For m to km, use a straightforward multiple of 1000
+        return generateMeasurementProblem(round, system);
+      } else if (isAwkwardCmToM) {
+        // For cm to m, use a straightforward multiple of 100
+        return generateMeasurementProblem(round, system);
+      } else if (isAwkwardGToKg) {
+        // For g to kg, use a straightforward multiple of 1000
+        return generateMeasurementProblem(round, system);
+      }
     }
     
     // Pick a random visual for this measurement type
