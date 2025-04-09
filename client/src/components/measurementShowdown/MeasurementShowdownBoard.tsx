@@ -21,6 +21,16 @@ const MeasurementShowdownBoard: React.FC = () => {
   const [selectedAnswerIndex, setSelectedAnswerIndex] = useState<number | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // Handle initial loading after system selection
+  useEffect(() => {
+    if (gamePhase === 'playing' && answers.length === 0) {
+      setIsLoading(true);
+    } else {
+      setIsLoading(false);
+    }
+  }, [gamePhase, answers]);
   
   // Reset local state when a new problem is presented
   useEffect(() => {
@@ -57,6 +67,26 @@ const MeasurementShowdownBoard: React.FC = () => {
   // Show system selection screen if in that phase
   if (gamePhase === 'unit-selection') {
     return <SystemSelection />;
+  }
+  
+  // Show loading state while generating problem
+  if (isLoading || answers.length === 0) {
+    return (
+      <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mb-4 flex flex-col items-center justify-center">
+        <div className="animate-pulse flex flex-col items-center space-y-4">
+          <div className="text-5xl mb-4">🔄</div>
+          <div className="h-6 bg-blue-200 rounded w-3/4"></div>
+          <div className="h-4 bg-blue-100 rounded w-1/2"></div>
+          <div className="grid grid-cols-2 gap-4 w-full mt-4">
+            <div className="h-12 bg-gray-200 rounded"></div>
+            <div className="h-12 bg-gray-200 rounded"></div>
+            <div className="h-12 bg-gray-200 rounded"></div>
+            <div className="h-12 bg-gray-200 rounded"></div>
+          </div>
+          <div className="text-blue-600 font-medium">Loading your measurement challenge...</div>
+        </div>
+      </div>
+    );
   }
   
   return (
