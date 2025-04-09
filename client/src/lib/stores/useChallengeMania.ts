@@ -237,39 +237,38 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
     const cardIndex = cards.findIndex(card => card.id === cardId);
     if (cardIndex === -1) return;
     
-    // If card is already selected, deselect it
+    // If card is already selected, do nothing - user can't deselect a card
     if (selectedCards.includes(cardId)) {
-      const updatedSelection = selectedCards.filter(id => id !== cardId);
-      const updatedCards = [...cards];
-      updatedCards[cardIndex] = { ...cards[cardIndex], isSelected: false };
-      
-      set({ selectedCards: updatedSelection, cards: updatedCards });
       return;
     }
     
-    // If we already have 2 cards selected, replace the oldest one
+    // If we already have 1 card selected, this is the second card
     let updatedSelection: number[];
-    if (selectedCards.length >= 2) {
-      updatedSelection = [selectedCards[1], cardId]; // Keep the most recently selected and add the new one
-      
-      // Deselect the oldest card
-      const oldCardIndex = cards.findIndex(card => card.id === selectedCards[0]);
-      if (oldCardIndex !== -1) {
-        cards[oldCardIndex] = { ...cards[oldCardIndex], isSelected: false };
-      }
-    } else {
+    if (selectedCards.length === 1) {
+      // Add the second card
       updatedSelection = [...selectedCards, cardId];
-    }
-    
-    // Select the new card
-    const updatedCards = [...cards];
-    updatedCards[cardIndex] = { ...cards[cardIndex], isSelected: true };
-    
-    set({ selectedCards: updatedSelection, cards: updatedCards });
-    
-    // If we now have exactly 2 cards selected, check if they're correct
-    if (updatedSelection.length === 2) {
+      
+      // Select the new card
+      const updatedCards = [...cards];
+      updatedCards[cardIndex] = { ...cards[cardIndex], isSelected: true };
+      
+      set({ selectedCards: updatedSelection, cards: updatedCards });
+      
+      // Automatically check if the two selected cards are correct
       get().checkSelectedCards();
+    } else {
+      // This is the first card or we're starting over
+      
+      // First deselect all cards
+      const resetCards = cards.map(card => ({
+        ...card,
+        isSelected: card.id === cardId // Only select the current card
+      }));
+      
+      // Set just this card as selected
+      updatedSelection = [cardId];
+      
+      set({ selectedCards: updatedSelection, cards: resetCards });
     }
   },
   

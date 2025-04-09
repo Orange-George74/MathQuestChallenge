@@ -1,21 +1,34 @@
 import React from 'react';
 import { useMathGame } from '@/lib/stores/useMathGame';
+import { useChallengeMania } from '@/lib/stores/useChallengeMania';
+import { useGameSelector } from '@/lib/stores/useGameSelector';
 
 // Define the 5 games in the series
 const GAME_TYPES = [
   { id: 'colorful', name: 'The Colorful Challenge', completed: true },
-  { id: 'number', name: 'Number Navigator', completed: false },
+  { id: 'mania', name: 'Challenge Mania', completed: true },
   { id: 'fraction', name: 'Fraction Frenzy', completed: false },
   { id: 'shape', name: 'Shape Shifter', completed: false },
   { id: 'word', name: 'Word Problem Wizard', completed: false }
 ];
 
 const GameHistory: React.FC = () => {
-  // Get actual game history from the store
-  const { gameHistory } = useMathGame();
+  // Get current active game
+  const { activeGame } = useGameSelector();
   
-  // Only get the most recent score (not cumulative)
-  const latestScore = gameHistory.length > 0 ? gameHistory[0].score : 0;
+  // Get history from both games
+  const { gameHistory: colorfulHistory } = useMathGame();
+  const { gameHistory: maniaHistory } = useChallengeMania();
+  
+  // Get the appropriate score based on active game
+  const latestScore = activeGame === 'colorfulChallenge'
+    ? (colorfulHistory.length > 0 ? colorfulHistory[0].score : 0)
+    : (maniaHistory.length > 0 ? maniaHistory[0].score : 0);
+    
+  // Calculate total score (sum of both games)
+  const colorfulScore = colorfulHistory.length > 0 ? colorfulHistory[0].score : 0;
+  const maniaScore = maniaHistory.length > 0 ? maniaHistory[0].score : 0;
+  const totalScore = colorfulScore + maniaScore;
 
   return (
     <div className="bg-white rounded-lg shadow-lg p-3 sm:p-6">
@@ -35,17 +48,25 @@ const GameHistory: React.FC = () => {
         <div key={gameType.id} className="border-b border-gray-200 py-1 sm:py-2">
           <div className="grid grid-cols-2 gap-2 sm:gap-4">
             <div className="text-gray-700 flex items-center text-sm sm:text-base">
-              {gameType.id === 'colorful' && gameHistory.length > 0 ? (
-                <span className="text-green-600 mr-1 sm:mr-2">✓</span>
-              ) : gameType.id === 'colorful' ? (
+              {/* Current active game gets blue arrow */}
+              {(gameType.id === 'colorful' && activeGame === 'colorfulChallenge') || 
+               (gameType.id === 'mania' && activeGame === 'challengeMania') ? (
                 <span className="text-blue-500 mr-1 sm:mr-2">→</span>
+              ) : /* Completed games get green checkmark */
+              (gameType.id === 'colorful' && colorfulHistory.length > 0) ||
+              (gameType.id === 'mania' && maniaHistory.length > 0) ? (
+                <span className="text-green-600 mr-1 sm:mr-2">✓</span>
               ) : (
                 <span className="text-gray-300 mr-1 sm:mr-2">○</span>
               )}
               {gameType.name}
             </div>
             <div className="text-gray-700 text-right font-bold text-sm sm:text-base">
-              {gameType.id === 'colorful' && gameHistory.length > 0 ? latestScore : '-'}
+              {gameType.id === 'colorful' && colorfulHistory.length > 0 ? 
+                colorfulHistory[0].score : 
+               gameType.id === 'mania' && maniaHistory.length > 0 ? 
+                maniaHistory[0].score : 
+                '-'}
             </div>
           </div>
         </div>
@@ -56,13 +77,13 @@ const GameHistory: React.FC = () => {
         <div className="grid grid-cols-2 gap-2 sm:gap-4">
           <div className="text-blue-800 font-bold text-sm sm:text-base">Total Series Score:</div>
           <div className="text-blue-800 font-bold text-right text-sm sm:text-base">
-            {latestScore} / 500
+            {totalScore} / 500
           </div>
         </div>
         <div className="mt-1 sm:mt-2 bg-gray-200 rounded-full h-2">
           <div 
             className="bg-blue-600 h-2 rounded-full" 
-            style={{ width: `${Math.min(100, (latestScore / 500) * 100)}%` }}
+            style={{ width: `${Math.min(100, (totalScore / 500) * 100)}%` }}
           ></div>
         </div>
       </div>

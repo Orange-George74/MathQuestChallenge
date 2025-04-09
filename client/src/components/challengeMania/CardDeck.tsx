@@ -1,6 +1,6 @@
 import React from 'react';
 import { useChallengeMania } from '@/lib/stores/useChallengeMania';
-import NumberCard from './NumberCard';
+import NumberCard from '@/components/challengeMania/NumberCard';
 
 const CardDeck: React.FC = () => {
   const { cards, selectCard } = useChallengeMania();
