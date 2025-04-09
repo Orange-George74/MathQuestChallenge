@@ -68,21 +68,27 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
   getGameTitle: (timeElapsed: number) => {
     // Award titles based on time
     if (timeElapsed < 30) return "Math Lightning Champ";
-    if (timeElapsed < 35) return "Speedy Solver";
-    if (timeElapsed < 40) return "Quick Thinker";
-    if (timeElapsed < 45) return "Math Maverick";
-    if (timeElapsed < 50) return "Problem Pro";
+    if (timeElapsed < 40) return "Speedy Solver";
+    if (timeElapsed < 50) return "Quick Thinker";
+    if (timeElapsed < 60) return "Math Maverick";
+    if (timeElapsed < 70) return "Problem Pro";
+    if (timeElapsed < 80) return "Steady Solver";
+    if (timeElapsed < 90) return "Patient Thinker";
     return "Little Math Whiz";
   },
   
   getGameScore: (timeElapsed: number) => {
     // Award scores based on time
     if (timeElapsed < 30) return 100; // Math Lightning Champ
-    if (timeElapsed < 35) return 90;  // Speedy Solver
-    if (timeElapsed < 40) return 80;  // Quick Thinker
-    if (timeElapsed < 45) return 60;  // Math Maverick
-    if (timeElapsed < 50) return 50;  // Problem Pro
-    return 40;                        // Little Math Whiz
+    if (timeElapsed < 40) return 90;  // Speedy Solver
+    if (timeElapsed < 50) return 80;  // Quick Thinker
+    if (timeElapsed < 60) return 70;  // Math Maverick
+    if (timeElapsed < 70) return 60;  // Problem Pro
+    if (timeElapsed < 80) return 50;  // Steady Solver
+    if (timeElapsed < 90) return 40;  // Patient Thinker
+    if (timeElapsed < 100) return 30; // Little Math Whiz
+    if (timeElapsed < 110) return 20; // Beginning Learner
+    return 10;                        // Participation Award
   },
   
   startGame: () => {
