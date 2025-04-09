@@ -54,6 +54,13 @@ function App() {
     initializeAudio();
   }, [initializeAudio]);
 
+  // Force reset measurement game phase if it's stuck
+  useEffect(() => {
+    if (activeGame === 'measurementShowdown') {
+      useMeasurementShowdown.setState({ gamePhase: 'ready' });
+    }
+  }, [activeGame]);
+  
   // Get current game phase based on active game
   const gamePhase = 
     activeGame === 'colorfulChallenge' ? colorfulPhase : 

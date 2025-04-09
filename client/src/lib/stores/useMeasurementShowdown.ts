@@ -266,7 +266,7 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
 };
 
 export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get) => ({
-  gamePhase: 'ready',
+  gamePhase: 'ready', // Always start in ready mode
   selectedSystem: 'metric', // Default to metric system
   currentRound: 1,
   problem: {
