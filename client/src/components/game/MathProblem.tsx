@@ -14,8 +14,8 @@ const MathProblem: React.FC<MathProblemProps> = ({ problem, round }) => {
         height: '100%'
       }}
     >
-      {/* Problem display - responsive font size */}
-      <div className="text-xl sm:text-2xl font-bold text-white text-center px-1 drop-shadow-md">
+      {/* Problem display - increased font size */}
+      <div className="text-xl sm:text-2xl md:text-3xl font-bold text-white text-center px-1 drop-shadow-md">
         {problem}
       </div>
     </div>
