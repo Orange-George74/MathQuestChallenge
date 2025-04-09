@@ -248,14 +248,18 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
       // Add the second card
       updatedSelection = [...selectedCards, cardId];
       
-      // Select the new card
+      // Select the new card (both cards should turn yellow)
       const updatedCards = [...cards];
       updatedCards[cardIndex] = { ...cards[cardIndex], isSelected: true };
       
       set({ selectedCards: updatedSelection, cards: updatedCards });
       
-      // Automatically check if the two selected cards are correct
-      get().checkSelectedCards();
+      // Add a delay before checking the selected cards
+      // This gives kids time to see and enjoy their selection
+      setTimeout(() => {
+        // Automatically check if the two selected cards are correct
+        get().checkSelectedCards();
+      }, 1000); // 1 second delay
     } else {
       // This is the first card or we're starting over
       
@@ -327,72 +331,81 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
     // Check if the calculated result matches the target
     const isCorrect = calculatedResult === targetResult;
     
+    // First, update the counters immediately
     if (isCorrect) {
-      // Update correct count
-      const newCorrect = correct + 1;
-      
-      // Move to next round or end game if correct
-      if (currentRound < 10) {
-        set({ 
-          correct: newCorrect,
-          currentRound: currentRound + 1,
-          selectedCards: [] // Reset selected cards
-        });
+      set({ correct: correct + 1 });
+    } else {
+      set({ incorrect: incorrect + 1 });
+    }
+    
+    // Now add a delay to let the user see the selected cards
+    // This gives kids time to enjoy their selection and see the result
+    if (isCorrect) {
+      // For correct answers, show the cards for longer before moving on
+      setTimeout(() => {
+        const newCorrect = correct + 1;
         
-        // Reset all cards to unselected state
+        // Move to next round or end game if correct
+        if (currentRound < 10) {
+          set({ 
+            currentRound: currentRound + 1,
+            selectedCards: [] // Reset selected cards
+          });
+          
+          // Reset all cards to unselected state
+          const resetCards = cards.map(card => ({
+            ...card,
+            isSelected: false
+          }));
+          
+          set({ cards: resetCards });
+          
+          // Generate new round
+          get().generateNewRound();
+        } else {
+          // Game is completed
+          const now = Date.now();
+          const totalTimeElapsed = gameStartTime ? Math.floor((now - gameStartTime) / 1000) : 0;
+          
+          const title = get().getGameTitle(totalTimeElapsed);
+          const score = get().getGameScore(totalTimeElapsed);
+          
+          // Create game result record
+          const gameResult: GameResult = {
+            id: currentGameId,
+            correct: newCorrect,
+            incorrect,
+            title,
+            score,
+            timeElapsed: totalTimeElapsed
+          };
+          
+          // Add to game history (keep most recent 10)
+          const updatedHistory = [gameResult, ...gameHistory].slice(0, 10);
+          
+          // Update state with history and end game
+          set({ 
+            gamePhase: 'ended',
+            gameHistory: updatedHistory,
+            currentGameId: currentGameId + 1,
+            totalTimeElapsed
+          });
+        }
+      }, 2000); // 2 seconds delay for correct answers
+    } else {
+      // For incorrect answers, wait longer before resetting
+      setTimeout(() => {
+        // Reset selected cards
         const resetCards = cards.map(card => ({
           ...card,
           isSelected: false
         }));
         
-        set({ cards: resetCards });
-        
-        // Generate new round
-        get().generateNewRound();
-      } else {
-        // Game is completed
-        const now = Date.now();
-        const totalTimeElapsed = gameStartTime ? Math.floor((now - gameStartTime) / 1000) : 0;
-        
-        const title = get().getGameTitle(totalTimeElapsed);
-        const score = get().getGameScore(totalTimeElapsed);
-        
-        // Create game result record
-        const gameResult: GameResult = {
-          id: currentGameId,
-          correct: newCorrect,
-          incorrect,
-          title,
-          score,
-          timeElapsed: totalTimeElapsed
-        };
-        
-        // Add to game history (keep most recent 10)
-        const updatedHistory = [gameResult, ...gameHistory].slice(0, 10);
-        
-        // Update state with history and end game
         set({ 
-          gamePhase: 'ended',
-          gameHistory: updatedHistory,
-          currentGameId: currentGameId + 1,
-          correct: newCorrect,
-          totalTimeElapsed
+          cards: resetCards,
+          selectedCards: []
         });
-      }
-    } else {
-      // Only update incorrect count, stay on same problem
-      set({ incorrect: incorrect + 1 });
-      
-      // Reset selected cards
-      const resetCards = cards.map(card => ({
-        ...card,
-        isSelected: false
-      }));
-      
-      set({ 
-        cards: resetCards,
-        selectedCards: []
-      });
+      }, 2500); // 2.5 seconds delay for incorrect answers
     }
   }
 }));
