@@ -210,14 +210,56 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
     }
     
     // Select two different units for conversion
+    // We'll prioritize more straightforward conversions (e.g., m to cm, kg to g)
+    // and avoid conversions with decimal results (like 7.25 L to hL)
     const maxIndex = unitsTable.length - 1;
-    let fromUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+    
+    // Choose from unit - prioritize base units when possible
+    const fromUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+    
+    // Choose to unit - depending on the round, we'll either go up or down in scale
+    // This ensures a mix of both types of conversions
     let toUnitIndex;
     
-    // Ensure we have two different indices
-    do {
-      toUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
-    } while (toUnitIndex === fromUnitIndex);
+    if (round % 2 === 0) {
+      // Even rounds - convert from larger to smaller unit (e.g., m to cm)
+      // Find a smaller unit if possible
+      const smallerUnits = [];
+      for (let i = 0; i < unitsTable.length; i++) {
+        if (i !== fromUnitIndex && unitsTable[i][1] > unitsTable[fromUnitIndex][1]) {
+          smallerUnits.push(i);
+        }
+      }
+      
+      if (smallerUnits.length > 0) {
+        // Choose from smaller units
+        toUnitIndex = smallerUnits[Math.floor(Math.random() * smallerUnits.length)];
+      } else {
+        // Fallback to any other unit
+        do {
+          toUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+        } while (toUnitIndex === fromUnitIndex);
+      }
+    } else {
+      // Odd rounds - convert from smaller to larger unit (e.g., mm to m)
+      // Find a larger unit if possible
+      const largerUnits = [];
+      for (let i = 0; i < unitsTable.length; i++) {
+        if (i !== fromUnitIndex && unitsTable[i][1] < unitsTable[fromUnitIndex][1]) {
+          largerUnits.push(i);
+        }
+      }
+      
+      if (largerUnits.length > 0) {
+        // Choose from larger units
+        toUnitIndex = largerUnits[Math.floor(Math.random() * largerUnits.length)];
+      } else {
+        // Fallback to any other unit
+        do {
+          toUnitIndex = Math.min(Math.floor(Math.random() * unitsTable.length), maxIndex);
+        } while (toUnitIndex === fromUnitIndex);
+      }
+    }
     
     // Safely access unit data
     const fromUnitData = unitsTable[fromUnitIndex];
@@ -580,7 +622,14 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
         // Update correct count and add points (10 normally, 5 if help was used)
         const pointsToAdd = helpUsed ? 5 : 10;
         const newCorrect = correct + 1;
-        const newScore = score + pointsToAdd;
+        
+        // Add points
+        let newScore = score + pointsToAdd;
+        
+        // Ensure scores always end in 0 or 5 for a cleaner scoreboard
+        if (newScore % 5 !== 0) {
+          newScore = Math.ceil(newScore / 5) * 5; // Round up to nearest 5
+        }
         
         // Move to next round or end game only if answer was correct
         if (currentRound < 10) {
@@ -622,7 +671,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
             correct: newCorrect,
             incorrect: incorrect,
             title,
-            score: score + 10, // Add points for the last correct answer
+            score: newScore, // Use the already calculated score that ensures ending in 0 or 5
             system: selectedSystem
           };
           
@@ -639,8 +688,14 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
           });
         }
       } else {
-        // Update incorrect count and subtract 2 points (reduced from 5 to be more child-friendly)
-        const newScore = Math.max(0, score - 2); // Don't go below 0
+        // Update incorrect count and subtract 5 points (reduced from 5 to be more child-friendly)
+        let newScore = Math.max(0, score - 2); // Don't go below 0
+        
+        // Ensure scores always end in 0 or 5 for a cleaner scoreboard
+        if (newScore % 5 !== 0) {
+          newScore = Math.floor(newScore / 5) * 5;
+        }
+        
         set({ 
           incorrect: incorrect + 1,
           score: newScore

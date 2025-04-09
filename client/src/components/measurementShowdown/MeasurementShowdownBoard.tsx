@@ -200,16 +200,22 @@ const MeasurementShowdownBoard: React.FC = () => {
       <MeasurementProblemDisplay problem={problem} />
       
       {/* Help button */}
-      <div className="flex justify-end mb-3">
+      <div className="flex justify-end mb-4">
         <Button 
           onClick={handleUseHelp}
           disabled={!helpAvailable || helpUsed}
-          variant="outline"
+          variant={helpUsed ? "outline" : "default"}
           size="sm"
-          className="text-purple-700 border-purple-300 hover:bg-purple-100 focus:ring-purple-500"
+          className={`rounded-full px-4 py-2 ${
+            helpUsed 
+              ? "bg-gray-100 text-gray-500 border-gray-300 cursor-not-allowed" 
+              : "bg-purple-600 text-white hover:bg-purple-700 transform hover:scale-105 transition-all shadow-md"
+          }`}
         >
-          <span role="img" aria-label="help" className="mr-1">🔍</span>
-          {helpUsed ? "Help Used" : "Need Help? (5 pts)"}
+          <span role="img" aria-label="help" className="mr-1 text-lg">
+            {helpUsed ? "🔍" : "✨"}
+          </span>
+          {helpUsed ? "Help Used" : "Magic Help! (5 pts)"}
         </Button>
       </div>
       

@@ -40,7 +40,10 @@ const MeasurementAnswerOption: React.FC<MeasurementAnswerOptionProps> = ({
       onClick={onClick}
       disabled={isSelected && isCorrect === true}
     >
-      {value} {unit}
+      {value.toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      })} {unit}
     </button>
   );
 };
