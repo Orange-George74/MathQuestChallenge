@@ -19,8 +19,11 @@ function App() {
   console.log("Current game phase:", gamePhase);
   
   return (
-    <div className="min-h-screen w-full bg-[#aa7c59] overflow-y-auto" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")' }}>
-      <div className="container mx-auto p-3 sm:p-4 pb-8 sm:pb-12">
+    <div className="min-h-screen w-full bg-[#aa7c59] overflow-y-auto overflow-x-hidden flex flex-col" style={{ 
+      backgroundColor: '#aa7c59', 
+      backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")',
+    }}>
+      <div className="flex-1 p-3 sm:p-4 pb-8 sm:pb-12">
         <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
           <div className="text-center sm:text-left">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-800 font-nunito">

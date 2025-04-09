@@ -151,8 +151,8 @@ const GameBoard = () => {
             <span className="font-bold text-blue-600">Round {currentRound}/10</span>
           </div>
           
-          {/* Game grid - fixed size to ensure consistency */}
-          <div className="grid grid-cols-3 grid-rows-3 gap-2 sm:gap-3 justify-center w-[450px] sm:w-[550px] mx-auto">
+          {/* Game grid - responsive but with min-width to ensure visibility */}
+          <div className="grid grid-cols-3 grid-rows-3 gap-2 sm:gap-3 justify-center w-full max-w-[450px] sm:max-w-[550px] mx-auto overflow-visible">
             {Array.from({ length: 9 }).map((_, index) => {
               const isCenter = index === 4;
               
