@@ -7,7 +7,7 @@ import { useGameSelector } from '@/lib/stores/useGameSelector';
 const GAME_TYPES = [
   { id: 'colorful', name: 'The Colorful Challenge', completed: true },
   { id: 'mania', name: 'Challenge Mania', completed: true },
-  { id: 'fraction', name: 'Fraction Frenzy', completed: false },
+  { id: 'measurement', name: 'Measurement Showdown', completed: false },
   { id: 'shape', name: 'Shape Shifter', completed: false },
   { id: 'word', name: 'Word Problem Wizard', completed: false }
 ];
@@ -50,7 +50,8 @@ const GameHistory: React.FC = () => {
             <div className="text-gray-700 flex items-center text-sm sm:text-base">
               {/* Current active game gets blue arrow */}
               {(gameType.id === 'colorful' && activeGame === 'colorfulChallenge') || 
-               (gameType.id === 'mania' && activeGame === 'challengeMania') ? (
+               (gameType.id === 'mania' && activeGame === 'challengeMania') ||
+               (gameType.id === 'measurement' && activeGame === 'measurementShowdown') ? (
                 <span className="text-blue-500 mr-1 sm:mr-2">→</span>
               ) : /* Completed games get green checkmark */
               (gameType.id === 'colorful' && colorfulHistory.length > 0) ||

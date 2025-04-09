@@ -158,6 +158,13 @@ const convertMeasurement = (value: number, fromUnit: string, toUnit: string, uni
   }
 };
 
+// Define the sequence of problem types (4 length, 3 weight, 3 volume) but in mixed order
+const PROBLEM_TYPE_SEQUENCE: MeasurementType[] = [
+  'length', 'weight', 'volume',  // Mix types for better learning
+  'length', 'volume', 'weight', 
+  'length', 'weight', 'length', 'volume'
+];
+
 // Helper function to generate a measurement problem based on current round and system
 const generateMeasurementProblem = (round: number, system: MeasurementSystem): MeasurementProblem => {
   try {
@@ -172,17 +179,9 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       system = 'metric';
     }
     
-    // Determine the measurement type based on round
-    // Following the requirements: 4 length tests, 3 weight tests, 3 volume tests
-    let type: MeasurementType;
-    
-    if (round <= 4) {
-      type = 'length';
-    } else if (round <= 7) {
-      type = 'weight';
-    } else {
-      type = 'volume';
-    }
+    // Determine the measurement type based on the predefined mixed sequence
+    // This gives us 4 length, 3 weight, 3 volume problems but in a mixed order
+    const type = PROBLEM_TYPE_SEQUENCE[round - 1];
     
     // Get the appropriate units table based on the selected system
     const unitsTable = system === 'metric' ? METRIC_UNITS[type] : IMPERIAL_UNITS[type];
@@ -213,16 +212,38 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
     const fromUnit = fromUnitData[0];
     const toUnit = toUnitData[0];
     
-    // Generate a value that makes sense for the unit
-    // Keep values simple for kids
+    // Generate a value that makes sense for the unit and avoids too many round numbers
     let fromValue: number;
     
+    // Generate non-round numbers that still make sense for educational purposes
+    const roundNumbersAvoidance = Math.random() < 0.7; // 70% chance to avoid very round numbers
+    
     if (type === 'length') {
-      fromValue = Math.floor(Math.random() * 10) + 1;
+      if (roundNumbersAvoidance) {
+        // Generate non-round numbers like 3, 7, etc. instead of 5, 10, etc.
+        const nonRoundOptions = [1, 2, 3, 4, 6, 7, 8, 9];
+        fromValue = nonRoundOptions[Math.floor(Math.random() * nonRoundOptions.length)];
+      } else {
+        fromValue = Math.floor(Math.random() * 9) + 1; // 1-9
+      }
     } else if (type === 'weight') {
-      fromValue = Math.floor(Math.random() * 5) + 1;
+      if (roundNumbersAvoidance) {
+        // Values like 1.5, 2.5, 3.25 etc.
+        const baseValue = Math.floor(Math.random() * 4) + 1; // 1-4
+        const fraction = [0.25, 0.5, 0.75][Math.floor(Math.random() * 3)];
+        fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
+      } else {
+        fromValue = Math.floor(Math.random() * 5) + 1; // 1-5
+      }
     } else { // volume
-      fromValue = Math.floor(Math.random() * 8) + 1;
+      if (roundNumbersAvoidance) {
+        // Non-round volumes like 1.75, 3.25, etc.
+        const baseValue = Math.floor(Math.random() * 7) + 1; // 1-7
+        const fraction = [0.25, 0.5, 0.75][Math.floor(Math.random() * 3)];
+        fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
+      } else {
+        fromValue = Math.floor(Math.random() * 8) + 1; // 1-8
+      }
     }
     
     // Calculate the correct answer using the conversion function
@@ -366,31 +387,116 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
         throw new Error(`Invalid correct answer: ${correctAnswer}`);
       }
       
-      // Generate 3 unique incorrect answers with a maximum number of attempts to prevent infinite loops
+      // Generate more meaningful incorrect answers that make sense for the conversion context
+      // For example, if converting 1m to cm, use answers like 1, 10, 1000 (common conversion errors)
+      // rather than arbitrary numbers like 92.3, 128.7, etc.
+      
+      // Get the appropriate units table based on the selected system
+      // We already have a safeSystem variable defined above that is validated
+      const currentUnitsTable = selectedSystem === 'metric' ? 
+        (problem.type ? METRIC_UNITS[problem.type] : []) : 
+        (problem.type ? IMPERIAL_UNITS[problem.type] : []);
+        
+      // Get conversion factors between units
+      const fromFactor = currentUnitsTable.find((unit) => unit[0] === problem.fromUnit)?.[1] || 1;
+      const toFactor = currentUnitsTable.find((unit) => unit[0] === problem.toUnit)?.[1] || 1;
+      const conversionMultiplier = fromFactor / toFactor;
+      
+      // Helper to check if a potential answer would be a reasonable option
+      const isReasonableOption = (value: number): boolean => {
+        // Must be different from correct, positive, and not already included
+        return (
+          Math.abs(value - correctAnswer) >= 0.01 && // Different enough from correct
+          value > 0 && // Must be positive
+          !incorrectAnswers.includes(value) && // Not a duplicate
+          (
+            // At least one of these true/false conditions should be true to be reasonable
+            Math.abs(value - correctAnswer) <= correctAnswer * 10 || // Within reasonable range
+            [0.1, 0.01, 0.001, 10, 100, 1000].includes(value / problem.fromValue) || // Common conversion error
+            Math.abs(Math.log10(value) - Math.log10(correctAnswer)) <= 2 // Within 2 orders of magnitude
+          )
+        );
+      };
+      
+      // Generate pedagogically meaningful incorrect answers
+      // These are typically based on common errors students might make
+      const generateMeaningfulOptions = (): number[] => {
+        const options: number[] = [];
+        
+        // Option 1: Use wrong direction of conversion (divided when should multiply or vice versa)
+        const wrongDirectionOption = problem.fromValue / conversionMultiplier;
+        if (isReasonableOption(wrongDirectionOption)) options.push(wrongDirectionOption);
+        
+        // Option 2: Forget to convert (same number, different unit)
+        if (isReasonableOption(problem.fromValue)) options.push(problem.fromValue);
+        
+        // Option 3: Wrong power of 10 (shifted decimal point) - common student error
+        const powerOptions = [
+          correctAnswer * 10, 
+          correctAnswer * 100, 
+          correctAnswer * 0.1, 
+          correctAnswer * 0.01
+        ];
+        
+        for (const option of powerOptions) {
+          if (options.length < 3 && isReasonableOption(option)) {
+            options.push(option);
+          }
+        }
+        
+        // Option 4: Unit confusion errors (using a conversion factor from another common unit)
+        const commonFactors = [10, 100, 1000, 2.54, 0.3048, 0.9144, 1.609, 0.4536, 0.0283, 3.785, 0.4732];
+        for (const factor of commonFactors) {
+          if (options.length < 3) {
+            const confusionOption = problem.fromValue * factor;
+            if (isReasonableOption(confusionOption)) options.push(confusionOption);
+          }
+        }
+        
+        return options;
+      };
+      
+      // Get meaningful options first
+      const meaningfulOptions = generateMeaningfulOptions();
+      for (const option of meaningfulOptions) {
+        if (incorrectAnswers.length < 3) {
+          incorrectAnswers.push(Number(option.toFixed(3))); // Limit to 3 decimal places for readability
+        }
+      }
+      
+      // If we still need more options, generate some with small variations
       let attempts = 0;
       while (incorrectAnswers.length < 3 && attempts < 20) {
         attempts++;
         
-        // Generate an incorrect answer that's somewhat close to the correct one
-        const variation = Math.max(1, Math.round(correctAnswer * 0.2)); // 20% variation
-        const incorrectAnswer = correctAnswer + 
-          (Math.random() > 0.5 ? 1 : -1) * 
-          (Math.floor(Math.random() * variation) + 1);
+        // Generate a variation of the correct answer
+        let incorrectAnswer: number;
         
-        // Only add if it's not already in our array and not equal to the correct answer
-        if (!incorrectAnswers.includes(incorrectAnswer) && 
-            Math.abs(incorrectAnswer - correctAnswer) >= 0.01 && // Ensure difference
-            incorrectAnswer > 0) { // Ensure positive values
+        if (attempts % 3 === 0) {
+          // Sometimes use a completely different power of 10
+          incorrectAnswer = correctAnswer * (Math.pow(10, Math.floor(Math.random() * 3) + 1));
+        } else {
+          // Small variation around correct answer
+          const variation = Math.max(0.1, correctAnswer * 0.2); // At least 0.1 or 20% variation
+          incorrectAnswer = correctAnswer + (Math.random() > 0.5 ? 1 : -1) * variation;
+        }
+        
+        // Round to make it look more natural
+        incorrectAnswer = Number(incorrectAnswer.toFixed(2));
+        
+        // Only add if it's a reasonable option
+        if (isReasonableOption(incorrectAnswer)) {
           incorrectAnswers.push(incorrectAnswer);
         }
       }
       
-      // If we couldn't generate 3 unique answers, fill with alternative values
+      // Final fallback if we still don't have enough options
       while (incorrectAnswers.length < 3) {
         const multiplier = incorrectAnswers.length + 2;
         const alternativeAnswer = Math.max(1, correctAnswer * multiplier);
-        if (!incorrectAnswers.includes(alternativeAnswer)) {
-          incorrectAnswers.push(alternativeAnswer);
+        const roundedAnswer = Number(alternativeAnswer.toFixed(2));
+        if (!incorrectAnswers.includes(roundedAnswer)) {
+          incorrectAnswers.push(roundedAnswer);
         }
       }
       

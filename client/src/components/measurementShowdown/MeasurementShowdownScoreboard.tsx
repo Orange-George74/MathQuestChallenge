@@ -17,10 +17,24 @@ const MeasurementShowdownScoreboard: React.FC = () => {
   }
   
   // Determine the measurement type for the current round
+  // Based on our mixed problem sequence in the useMeasurementShowdown store
   const getCurrentCategory = () => {
-    if (currentRound <= 4) return 'Length';
-    if (currentRound <= 7) return 'Weight';
-    return 'Volume';
+    // Maps to the mixed sequence we defined in the store
+    const roundToCategory = {
+      1: 'Length',
+      2: 'Weight',
+      3: 'Volume',
+      4: 'Length',
+      5: 'Volume',
+      6: 'Weight',
+      7: 'Length',
+      8: 'Weight',
+      9: 'Length',
+      10: 'Volume'
+    };
+    
+    // Type assertion to access the index safely
+    return roundToCategory[currentRound as keyof typeof roundToCategory] || 'Mixed';
   };
 
   return (
