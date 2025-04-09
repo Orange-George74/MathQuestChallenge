@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useAudioStore } from "./lib/stores/useAudioStore";
 import { useMathGame } from "./lib/stores/useMathGame";
 import { useChallengeMania } from "./lib/stores/useChallengeMania";
+import { useMeasurementShowdown } from "./lib/stores/useMeasurementShowdown";
 import { useGameSelector } from "./lib/stores/useGameSelector";
 
 // Colorful Challenge components
@@ -13,6 +14,11 @@ import GameOver from "./components/game/GameOver";
 import ChallengeManiaBoard from "./components/challengeMania/ChallengeManiaBoard";
 import ChallengeManiaScoreboard from "./components/challengeMania/ChallengeManiaScoreboard";
 import ChallengeManiaOver from "./components/challengeMania/ChallengeManiaOver";
+
+// Measurement Showdown components
+import MeasurementShowdownBoard from "./components/measurementShowdown/MeasurementShowdownBoard";
+import MeasurementShowdownScoreboard from "./components/measurementShowdown/MeasurementShowdownScoreboard";
+import MeasurementShowdownOver from "./components/measurementShowdown/MeasurementShowdownOver";
 
 import GameHistory from "./components/game/GameHistory";
 
@@ -33,6 +39,13 @@ function App() {
     restartGame: resetMania
   } = useChallengeMania();
   
+  // Measurement Showdown state
+  const {
+    gamePhase: measurementPhase,
+    startGame: startMeasurement,
+    restartGame: resetMeasurement
+  } = useMeasurementShowdown();
+  
   const { initializeAudio, toggleMute, isMuted } = useAudioStore();
 
   // Initialize audio when component mounts
@@ -41,7 +54,10 @@ function App() {
   }, [initializeAudio]);
 
   // Get current game phase based on active game
-  const gamePhase = activeGame === 'colorfulChallenge' ? colorfulPhase : maniaPhase;
+  const gamePhase = 
+    activeGame === 'colorfulChallenge' ? colorfulPhase : 
+    activeGame === 'challengeMania' ? maniaPhase : 
+    measurementPhase;
   
   // Log the current game phase and audio state to debug
   console.log("Current game phase:", gamePhase);
@@ -52,24 +68,34 @@ function App() {
     if (activeGame === 'colorfulChallenge') {
       setActiveGame('challengeMania');
       resetColorful();
+    } else if (activeGame === 'challengeMania') {
+      setActiveGame('measurementShowdown');
+      resetMania();
     } else {
       setActiveGame('colorfulChallenge');
-      resetMania();
+      resetMeasurement();
     }
   };
   
   // Get current game number and title
-  const gameNumber = activeGame === 'colorfulChallenge' ? '1/5' : '2/5';
-  const gameTitle = activeGame === 'colorfulChallenge' 
-    ? 'MathQuest: The Colorful Challenge' 
-    : 'MathQuest: Challenge Mania';
+  const gameNumber = 
+    activeGame === 'colorfulChallenge' ? '1/5' : 
+    activeGame === 'challengeMania' ? '2/5' : 
+    '3/5';
+    
+  const gameTitle = 
+    activeGame === 'colorfulChallenge' ? 'MathQuest: The Colorful Challenge' : 
+    activeGame === 'challengeMania' ? 'MathQuest: Challenge Mania' : 
+    'MathQuest: Measurement Showdown';
   
   // Function to handle starting the current game
   const startGame = () => {
     if (activeGame === 'colorfulChallenge') {
       startColorful();
-    } else {
+    } else if (activeGame === 'challengeMania') {
       startMania();
+    } else {
+      startMeasurement();
     }
   };
   
@@ -110,8 +136,10 @@ function App() {
           {gamePhase === 'ended' ? (
             activeGame === 'colorfulChallenge' ? (
               <GameOver onContinue={handleGameCompletion} />
+            ) : activeGame === 'challengeMania' ? (
+              <ChallengeManiaOver onContinue={handleGameCompletion} />
             ) : (
-              <ChallengeManiaOver />
+              <MeasurementShowdownOver onContinue={handleGameCompletion} />
             )
           ) : (
             <>
@@ -134,15 +162,19 @@ function App() {
                 ) : (
                   activeGame === 'colorfulChallenge' ? (
                     <GameBoard />
-                  ) : (
+                  ) : activeGame === 'challengeMania' ? (
                     <ChallengeManiaBoard />
+                  ) : (
+                    <MeasurementShowdownBoard />
                   )
                 )}
 
                 {activeGame === 'colorfulChallenge' ? (
                   <Scoreboard />
-                ) : (
+                ) : activeGame === 'challengeMania' ? (
                   <ChallengeManiaScoreboard />
+                ) : (
+                  <MeasurementShowdownScoreboard />
                 )}
                 
                 {/* Make "How to Play" section more prominent */}
@@ -164,7 +196,7 @@ function App() {
                           <li>Problems 9-10: Combined operations</li>
                         </ul>
                       </>
-                    ) : (
+                    ) : activeGame === 'challengeMania' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
                           A deck of 20 number cards appears on the left side of the screen.
@@ -189,6 +221,24 @@ function App() {
                             <li>Over 50 seconds: 40 points - Little Math Whiz</li>
                           </ul>
                         </div>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
+                          In this game, you'll be presented with measurement conversion problems.
+                          Each problem shows a value with one unit of measurement that needs to be
+                          converted to another unit.
+                        </p>
+                        <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
+                          Your task is to select the correct converted value from the four options provided.
+                        </p>
+                        <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm sm:text-base">
+                          <li>Problems 1-2: Length conversions</li>
+                          <li>Problems 3-4: Weight conversions</li>
+                          <li>Problems 5-6: Volume conversions</li>
+                          <li>Problems 7-8: Time conversions</li>
+                          <li>Problems 9-10: Temperature conversions</li>
+                        </ul>
                       </>
                     )}
                   </div>

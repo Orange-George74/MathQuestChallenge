@@ -3,7 +3,11 @@ import { useChallengeMania } from '@/lib/stores/useChallengeMania';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
 import { useGameSelector } from '@/lib/stores/useGameSelector';
 
-const ChallengeManiaOver: React.FC = () => {
+interface ChallengeManiaOverProps {
+  onContinue?: () => void;
+}
+
+const ChallengeManiaOver: React.FC<ChallengeManiaOverProps> = ({ onContinue }) => {
   const { gameHistory, restartGame, correct, incorrect, totalTimeElapsed } = useChallengeMania();
   const { playSuccessSound } = useAudioStore();
   const { setActiveGame } = useGameSelector();
@@ -26,9 +30,14 @@ const ChallengeManiaOver: React.FC = () => {
   
   // Handle continue to next game
   const handleContinue = () => {
-    // Here we would transition to the next game if it existed
-    setActiveGame('colorfulChallenge'); // For now, just go back to the first game
-    restartGame();
+    if (onContinue) {
+      // Use the provided onContinue callback if available
+      onContinue();
+    } else {
+      // Fallback to default behavior
+      setActiveGame('colorfulChallenge');
+      restartGame();
+    }
   };
   
   return (

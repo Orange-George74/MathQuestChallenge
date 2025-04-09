@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type GameType = 'colorfulChallenge' | 'challengeMania';
+export type GameType = 'colorfulChallenge' | 'challengeMania' | 'measurementShowdown';
 
 interface GameSelectorState {
   activeGame: GameType;
