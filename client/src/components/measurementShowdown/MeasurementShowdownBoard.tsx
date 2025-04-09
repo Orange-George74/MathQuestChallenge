@@ -18,7 +18,12 @@ const MeasurementShowdownBoard: React.FC = () => {
     helpAvailable
   } = useMeasurementShowdown();
   
-  const { playHitSound, playSuccessSound } = useAudioStore();
+  const { playHitSound, playSuccessSound, initializeAudio } = useAudioStore();
+  
+  // Initialize audio when component mounts
+  useEffect(() => {
+    initializeAudio();
+  }, [initializeAudio]);
   
   // Local state to track selection and feedback
   const [selectedAnswerIndex, setSelectedAnswerIndex] = useState<number | null>(null);

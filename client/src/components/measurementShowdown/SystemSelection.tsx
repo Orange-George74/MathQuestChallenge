@@ -1,10 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { MeasurementSystem, useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
 
 const SystemSelection: React.FC = () => {
   const { selectSystem } = useMeasurementShowdown();
-  const { playHitSound } = useAudioStore();
+  const { playHitSound, initializeAudio } = useAudioStore();
+  
+  // Initialize audio when component mounts
+  useEffect(() => {
+    initializeAudio();
+  }, [initializeAudio]);
   
   const handleSystemSelect = (system: MeasurementSystem) => {
     try {

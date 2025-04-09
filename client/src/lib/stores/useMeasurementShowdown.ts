@@ -79,6 +79,7 @@ interface MeasurementShowdownState {
   currentGameId: number;
   score: number; // Running score during the game
   helpAvailable: boolean; // Whether the help button is available
+  previousProblems: Array<{fromUnit: string, toUnit: string, type: MeasurementType}>; // Track previous unit pairs to avoid repetition
   
   // Actions
   startGame: () => void;
@@ -152,11 +153,12 @@ const convertMeasurement = (value: number, fromUnit: string, toUnit: string, uni
 };
 
 // Define the sequence of problem types (5 length, 3 weight, 2 volume) in mixed order
+// Ensure that length problems are well distributed and not consecutive
 const PROBLEM_TYPE_SEQUENCE: MeasurementType[] = [
-  'length', 'weight', 'length',  // First three problems
-  'volume', 'length', 'weight',  // Middle problems 
-  'length', 'weight', 'length',  // Last three problems plus volume
-  'volume'
+  'length', 'weight', 'volume',  // First three problems
+  'length', 'weight', 'length',  // Middle problems 
+  'weight', 'length', 'volume',  // Last three problems
+  'length'
 ];
 
 // Helper function to generate a measurement problem based on current round and system
@@ -365,6 +367,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
   gameHistory: [],
   currentGameId: 1,
   helpAvailable: true,
+  previousProblems: [], // Track previous problems to avoid repetition
   
   getGameTitle: (correct: number, incorrect: number) => {
     // Award titles based on performance
@@ -401,7 +404,8 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       answers: [],
       correct: 0,
       incorrect: 0,
-      score: 0
+      score: 0,
+      previousProblems: [] // Reset the problem history
     });
   },
   
@@ -412,7 +416,8 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       currentRound: 1,
       correct: 0,
       incorrect: 0,
-      score: 0
+      score: 0,
+      previousProblems: [] // Reset the problem history with new system
     });
     
     // Generate the first problem based on the selected system
@@ -421,7 +426,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
   
   generateNewProblem: () => {
     try {
-      const { currentRound, selectedSystem } = get();
+      const { currentRound, selectedSystem, previousProblems } = get();
       
       // Validate the current round and system
       const safeRound = Math.max(1, Math.min(10, currentRound || 1));
@@ -429,8 +434,41 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       
       console.log(`Generating problem for round ${safeRound} with ${safeSystem} system`);
       
-      // Generate a new problem based on current round and selected system
-      const problem = generateMeasurementProblem(safeRound, safeSystem);
+      // Generate a problem and check if it's a duplicate of previous problems
+      let problem: MeasurementProblem = generateMeasurementProblem(safeRound, safeSystem);
+      let problemAttempts = 0;
+      let isDuplicate = false;
+      
+      // Check if this is a duplicate (same type + same unit conversion)
+      // Only do this if we're not on the first round
+      if (previousProblems.length > 0) {
+        do {
+          // Generate a new problem
+          problem = generateMeasurementProblem(safeRound, safeSystem);
+          
+          // Check if this is a duplicate (same type + same unit conversion)
+          isDuplicate = previousProblems.some(prevProblem => 
+            prevProblem.type === problem.type && 
+            prevProblem.fromUnit === problem.fromUnit && 
+            prevProblem.toUnit === problem.toUnit
+          );
+          
+          // If we've tried many times and still can't get a non-duplicate, just accept what we have
+          problemAttempts++;
+          if (problemAttempts > 10) break;
+          
+        } while (isDuplicate && problemAttempts < 10);
+      }
+      
+      // Add this problem to the previous problems list
+      const updatedPreviousProblems = [
+        ...previousProblems, 
+        { 
+          type: problem.type, 
+          fromUnit: problem.fromUnit, 
+          toUnit: problem.toUnit 
+        }
+      ];
       
       // Log the full problem for debugging
       console.log(`Problem for round ${safeRound}:`, {
@@ -551,14 +589,14 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       }
       
       // If we still need more options, generate some with small variations
-      let attempts = 0;
-      while (incorrectAnswers.length < 3 && attempts < 20) {
-        attempts++;
+      let optionAttempts = 0;
+      while (incorrectAnswers.length < 3 && optionAttempts < 20) {
+        optionAttempts++;
         
         // Generate a variation of the correct answer
         let incorrectAnswer: number;
         
-        if (attempts % 3 === 0) {
+        if (optionAttempts % 3 === 0) {
           // Sometimes use a completely different power of 10
           incorrectAnswer = correctAnswer * (Math.pow(10, Math.floor(Math.random() * 3) + 1));
         } else {
@@ -592,8 +630,13 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       
       console.log(`Problem generated successfully. Correct answer: ${correctAnswer}`);
       
-      // Update state with the new problem and answers, reset help button
-      set({ problem, answers: shuffledAnswers, helpAvailable: true });
+      // Update state with the new problem and answers, reset help button, and save previous problems
+      set({ 
+        problem, 
+        answers: shuffledAnswers, 
+        helpAvailable: true,
+        previousProblems: updatedPreviousProblems 
+      });
     } catch (error) {
       console.error("Error in generateNewProblem:", error);
       
