@@ -54,7 +54,7 @@ const MeasurementShowdownScoreboard: React.FC = () => {
           <div className="text-green-800 font-bold mb-1">Score</div>
           <div className="text-2xl font-bold text-green-700">{score}</div>
           <div className="text-xs text-green-600 mt-1">
-            +10 correct | -5 wrong
+            +10 correct | -2 wrong | +5 with help
           </div>
         </div>
       </div>

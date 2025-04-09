@@ -7,6 +7,7 @@ interface MeasurementAnswerOptionProps {
   onClick: () => void;
   isSelected?: boolean;
   isCorrect?: boolean;
+  className?: string;
 }
 
 const MeasurementAnswerOption: React.FC<MeasurementAnswerOptionProps> = ({
@@ -14,7 +15,8 @@ const MeasurementAnswerOption: React.FC<MeasurementAnswerOptionProps> = ({
   unit,
   onClick,
   isSelected = false,
-  isCorrect
+  isCorrect,
+  className = ""
 }) => {
   // Base styles for the answer option
   let baseClasses = "flex items-center justify-center w-full py-3 px-4 rounded-lg text-lg font-bold transition-all shadow-md cursor-pointer transform hover:scale-105";
@@ -28,7 +30,8 @@ const MeasurementAnswerOption: React.FC<MeasurementAnswerOptionProps> = ({
       ? "bg-green-200 text-green-800 border-2 border-green-500" // Selected and correct
       : isSelected && isCorrect === false
       ? "bg-red-200 text-red-800 border-2 border-red-500" // Selected and incorrect
-      : "bg-white text-gray-800 hover:bg-gray-50" // Default state
+      : "bg-white text-gray-800 hover:bg-gray-50", // Default state
+    className // Add custom class if provided
   );
 
   return (

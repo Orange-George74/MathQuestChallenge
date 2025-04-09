@@ -87,14 +87,16 @@ interface MeasurementShowdownState {
   gameHistory: GameResult[];
   currentGameId: number;
   score: number; // Running score during the game
+  helpAvailable: boolean; // Whether the help button is available
   
   // Actions
   startGame: () => void;
   restartGame: () => void;
   selectSystem: (system: MeasurementSystem) => void;
   generateNewProblem: () => void;
-  selectAnswer: (isCorrect: boolean) => void;
+  selectAnswer: (isCorrect: boolean, helpUsed?: boolean) => void;
   getGameTitle: (correct: number, incorrect: number) => string;
+  useHelpButton: () => void; // Function to use the help button
 }
 
 // Helper function to convert between units with robust error handling
@@ -270,6 +272,14 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       throw new Error(`Invalid conversion result: ${correctAnswer}`);
     }
     
+    // Check if the answer is a very large number (avoiding difficult numbers for children)
+    // If the answer is over 100,000, try a different problem
+    if (correctAnswer > 100000) {
+      console.log(`Generated answer is too large (${correctAnswer}), regenerating with smaller numbers`);
+      // Try again with a smaller number (recursive call with smaller fromValue)
+      return generateMeasurementProblem(round, system);
+    }
+    
     // Pick a random visual for this measurement type
     const visuals = MEASUREMENT_VISUALS[type];
     if (!visuals || !Array.isArray(visuals) || visuals.length === 0) {
@@ -320,6 +330,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
   score: 0,
   gameHistory: [],
   currentGameId: 1,
+  helpAvailable: true,
   
   getGameTitle: (correct: number, incorrect: number) => {
     // Award titles based on performance
@@ -532,8 +543,8 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       
       console.log(`Problem generated successfully. Correct answer: ${correctAnswer}`);
       
-      // Update state with the new problem and answers
-      set({ problem, answers: shuffledAnswers });
+      // Update state with the new problem and answers, reset help button
+      set({ problem, answers: shuffledAnswers, helpAvailable: true });
     } catch (error) {
       console.error("Error in generateNewProblem:", error);
       
@@ -556,14 +567,20 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
     }
   },
   
-  selectAnswer: (isCorrect: boolean) => {
+  useHelpButton: () => {
+    // Mark help as used for this problem
+    set({ helpAvailable: false });
+  },
+  
+  selectAnswer: (isCorrect: boolean, helpUsed: boolean = false) => {
     try {
       const { currentRound, correct, incorrect, score, gameHistory, currentGameId, selectedSystem } = get();
       
       if (isCorrect) {
-        // Update correct count and add 10 points
+        // Update correct count and add points (10 normally, 5 if help was used)
+        const pointsToAdd = helpUsed ? 5 : 10;
         const newCorrect = correct + 1;
-        const newScore = score + 10;
+        const newScore = score + pointsToAdd;
         
         // Move to next round or end game only if answer was correct
         if (currentRound < 10) {
@@ -622,8 +639,8 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
           });
         }
       } else {
-        // Update incorrect count and subtract 5 points
-        const newScore = Math.max(0, score - 5); // Don't go below 0
+        // Update incorrect count and subtract 2 points (reduced from 5 to be more child-friendly)
+        const newScore = Math.max(0, score - 2); // Don't go below 0
         set({ 
           incorrect: incorrect + 1,
           score: newScore

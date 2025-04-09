@@ -6,13 +6,16 @@ import MeasurementAnswerOption from './MeasurementAnswerOption';
 import CorrectFeedback from '../ui/CorrectFeedback';
 import IncorrectFeedback from '../ui/IncorrectFeedback';
 import SystemSelection from './SystemSelection';
+import { Button } from '../ui/button';
 
 const MeasurementShowdownBoard: React.FC = () => {
   const { 
     gamePhase,
     problem,
     answers,
-    selectAnswer
+    selectAnswer,
+    useHelpButton,
+    helpAvailable
   } = useMeasurementShowdown();
   
   const { playHitSound, playSuccessSound } = useAudioStore();
@@ -22,6 +25,8 @@ const MeasurementShowdownBoard: React.FC = () => {
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [helpUsed, setHelpUsed] = useState(false);
+  const [eliminatedOptions, setEliminatedOptions] = useState<number[]>([]);
   
   // Handle initial loading after system selection
   useEffect(() => {
@@ -37,12 +42,68 @@ const MeasurementShowdownBoard: React.FC = () => {
     setSelectedAnswerIndex(null);
     setIsCorrect(null);
     setShowFeedback(false);
+    setHelpUsed(false);
+    setEliminatedOptions([]);
   }, [problem]);
   
+  // Find the correct answer index
+  const findCorrectAnswerIndex = (): number => {
+    if (!answers || !problem || !problem.correctAnswer) return -1;
+    
+    for (let i = 0; i < answers.length; i++) {
+      // Allow small rounding differences
+      if (Math.abs(answers[i] - problem.correctAnswer) < 0.01) {
+        return i;
+      }
+    }
+    return -1;
+  };
+  
+  // Handle using the help button
+  const handleUseHelp = () => {
+    try {
+      if (helpUsed || !answers || answers.length === 0 || !problem) {
+        return;
+      }
+      
+      // Find correct answer index
+      const correctIndex = findCorrectAnswerIndex();
+      if (correctIndex === -1) {
+        console.error("Could not find correct answer");
+        return;
+      }
+      
+      // Find two indices that are not the correct answer
+      const incorrectIndices: number[] = [];
+      const availableIndices = [0, 1, 2, 3].filter(i => i !== correctIndex);
+      
+      // Randomly select 2 out of the 3 incorrect answers
+      while (incorrectIndices.length < 2 && availableIndices.length > 0) {
+        const randomIndex = Math.floor(Math.random() * availableIndices.length);
+        incorrectIndices.push(availableIndices[randomIndex]);
+        availableIndices.splice(randomIndex, 1);
+      }
+      
+      // Update state
+      setHelpUsed(true);
+      setEliminatedOptions(incorrectIndices);
+      
+      // Notify the store that help was used
+      useHelpButton();
+      
+      // Play sound
+      playHitSound();
+      
+    } catch (error) {
+      console.error("Error using help button:", error);
+    }
+  };
+
   // Handle answer selection
   const handleSelectAnswer = (index: number) => {
     try {
       if (selectedAnswerIndex !== null) return; // Prevent multiple selections
+      if (eliminatedOptions.includes(index)) return; // Can't select eliminated options
       if (!answers || answers.length === 0 || !problem) {
         console.error("Cannot select answer: answers or problem not available");
         return;
@@ -74,7 +135,7 @@ const MeasurementShowdownBoard: React.FC = () => {
       setTimeout(() => {
         try {
           console.log(`Sending answer feedback to game state: ${correct ? 'correct' : 'incorrect'}`);
-          selectAnswer(correct);
+          selectAnswer(correct, helpUsed);
           
           // Only clear the feedback and selection if it was correct
           // For incorrect answers, we need to reset the UI so user can try again
@@ -138,6 +199,20 @@ const MeasurementShowdownBoard: React.FC = () => {
       {/* Problem display */}
       <MeasurementProblemDisplay problem={problem} />
       
+      {/* Help button */}
+      <div className="flex justify-end mb-3">
+        <Button 
+          onClick={handleUseHelp}
+          disabled={!helpAvailable || helpUsed}
+          variant="outline"
+          size="sm"
+          className="text-purple-700 border-purple-300 hover:bg-purple-100 focus:ring-purple-500"
+        >
+          <span role="img" aria-label="help" className="mr-1">🔍</span>
+          {helpUsed ? "Help Used" : "Need Help? (5 pts)"}
+        </Button>
+      </div>
+      
       {/* Answer options */}
       <div className="grid grid-cols-2 gap-3">
         {Array.isArray(answers) && answers.length > 0 && problem && answers.map((value, index) => (
@@ -148,6 +223,7 @@ const MeasurementShowdownBoard: React.FC = () => {
             onClick={() => handleSelectAnswer(index)}
             isSelected={selectedAnswerIndex === index}
             isCorrect={selectedAnswerIndex === index && isCorrect !== null ? (isCorrect === true) : undefined}
+            className={eliminatedOptions.includes(index) ? "opacity-30 cursor-not-allowed" : ""}
           />
         ))}
       </div>
