@@ -12,16 +12,20 @@ interface GameSquareProps {
 const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelected = false, isCorrect }) => {
   const [isHovered, setIsHovered] = useState(false);
   
+  // Safety check for values
+  const displayValue = typeof value === 'number' && !isNaN(value) ? value : 0;
+  const safeColor = color || 'bg-gray-500'; // Fallback color if none provided
+  
   return (
     <div
       className={cn(
         "relative aspect-square rounded-xl cursor-pointer shadow-md flex items-center justify-center transition-all duration-300 transform",
-        color,
+        safeColor,
         isHovered ? "scale-105 shadow-lg brightness-110" : "",
         isSelected ? (isCorrect ? "ring-2 ring-green-300" : "ring-2 ring-red-500") : ""
       )}
       style={{
-        // Responsive width and height - will be constrained by the parent grid
+        // Fixed width and height to prevent resize issues
         width: '100%',
         height: '100%',
         filter: isHovered ? "drop-shadow(0 0 8px rgba(255, 255, 255, 0.4))" : "none",
@@ -33,7 +37,16 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onClick={onClick}
+      onClick={() => {
+        try {
+          // Only call onClick if it's a function
+          if (typeof onClick === 'function') {
+            onClick();
+          }
+        } catch (error) {
+          console.error("Error in GameSquare onClick:", error);
+        }
+      }}
     >
       <div className="relative flex items-center justify-center w-full h-full">
         {/* Different animation based on correct/incorrect */}
@@ -47,9 +60,9 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
           )
         )}
         
-        {/* Number display - adjusted font size */}
-        <span className="text-white text-2xl sm:text-3xl md:text-4xl font-bold drop-shadow-md">
-          {value}
+        {/* Number display - fixed font size to prevent resizing */}
+        <span className="text-white text-3xl sm:text-3xl md:text-4xl font-bold drop-shadow-md">
+          {displayValue}
         </span>
       </div>
     </div>

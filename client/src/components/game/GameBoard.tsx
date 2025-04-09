@@ -78,29 +78,62 @@ const GameBoard = () => {
   // Create an expanded array of answers to ensure no duplicates appear in the UI
   // We need 8 unique values for the 8 squares around the center
   const expandedAnswers = useMemo(() => {
-    // First, add the 4 existing answers (including the correct one)
-    const result = [...answers];
-    
-    // Make sure we have enough unique answers for all 8 positions
-    // Generate 4 more unique values that are different from our answers
-    while (result.length < 8) {
-      const variation = Math.floor(Math.random() * 5) + 1;
-      const baseValue = answers[result.length % 4]; // Use each answer as a base
-      
-      // Generate a new value with some variation
-      let newValue = baseValue + (Math.random() > 0.5 ? variation : -variation);
-      
-      // Make sure it's a valid positive number
-      newValue = Math.max(0, newValue);
-      
-      // Only add if it's not already in our array
-      if (!result.includes(newValue)) {
-        result.push(newValue);
+    try {
+      // Safety check to prevent crashes
+      if (!answers || answers.length === 0) {
+        console.warn("No answers available, using fallback values");
+        return Array(8).fill(0).map((_, i) => i + 1);
       }
+      
+      // First, add the 4 existing answers (including the correct one)
+      const result = [...answers];
+      
+      // Safety check for enough answers
+      if (answers.length < 4) {
+        console.warn("Not enough answers provided, padding with defaults");
+        while (result.length < 4) {
+          result.push(result.length + 1);
+        }
+      }
+      
+      // Make sure we have enough unique answers for all 8 positions
+      // Generate 4 more unique values that are different from our answers
+      let attempts = 0;
+      while (result.length < 8 && attempts < 100) { // Prevent infinite loops
+        attempts++;
+        
+        const variation = Math.floor(Math.random() * 5) + 1;
+        const baseValue = answers[result.length % answers.length]; // Use each answer as a base
+        
+        // Generate a new value with some variation
+        let newValue = baseValue + (Math.random() > 0.5 ? variation : -variation);
+        
+        // Make sure it's a valid positive number
+        newValue = Math.max(0, Math.min(100, newValue)); // Keep within 0-100 range
+        
+        // Only add if it's not already in our array
+        if (!result.includes(newValue)) {
+          result.push(newValue);
+        }
+      }
+      
+      // If we still don't have 8 values, pad with sequential numbers
+      while (result.length < 8) {
+        const padValue = 10 + result.length;
+        if (!result.includes(padValue)) {
+          result.push(padValue);
+        } else {
+          result.push(50 + result.length); // Last resort padding
+        }
+      }
+      
+      // Shuffle the expanded array to distribute values randomly
+      return result.sort(() => Math.random() - 0.5);
+    } catch (error) {
+      console.error("Error generating expandedAnswers:", error);
+      // Return fallback values in case of error
+      return [1, 2, 3, 4, 5, 6, 7, 8];
     }
-    
-    // Shuffle the expanded array to distribute values randomly
-    return result.sort(() => Math.random() - 0.5);
   }, [answers]);
 
   return (
@@ -118,8 +151,8 @@ const GameBoard = () => {
             <span className="font-bold text-blue-600">Round {currentRound}/10</span>
           </div>
           
-          {/* Game grid - much larger squares but still responsive */}
-          <div className="grid grid-cols-3 grid-rows-3 gap-2 sm:gap-3 justify-center max-w-[450px] sm:max-w-[550px] mx-auto">
+          {/* Game grid - fixed size to ensure consistency */}
+          <div className="grid grid-cols-3 grid-rows-3 gap-2 sm:gap-3 justify-center w-[450px] sm:w-[550px] mx-auto">
             {Array.from({ length: 9 }).map((_, index) => {
               const isCenter = index === 4;
               

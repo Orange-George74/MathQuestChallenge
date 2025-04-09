@@ -71,38 +71,79 @@ export const useMathGame = create<MathGameState>((set, get) => ({
   },
   
   generateNewProblem: () => {
-    const { currentRound } = get();
-    
-    // Generate a new problem based on current round
-    const problem = generateMathProblem(currentRound);
-    
-    // Generate incorrect answers (3 incorrect choices for a total of 4)
-    const incorrectAnswers = generateIncorrectAnswers(problem.correctAnswer, 3);
-    
-    // Create a set to ensure uniqueness
-    const uniqueAnswersSet = new Set<number>([problem.correctAnswer, ...incorrectAnswers]);
-    
-    // If we lost any answers due to duplicates, generate replacements
-    while (uniqueAnswersSet.size < 4) {
-      // Generate a new random answer until we find one not already in the set
-      let newAnswer: number;
-      const variation = currentRound <= 4 ? 
-        Math.floor(Math.random() * 5) + 1 : // For addition/subtraction, vary by 1-5
-        Math.floor(Math.random() * 10) + 1; // For multiplication/division, vary by 1-10
-        
-      // Randomly add or subtract the variation
-      newAnswer = problem.correctAnswer + (Math.random() > 0.5 ? variation : -variation);
+    try {
+      const { currentRound } = get();
       
-      // Ensure the answer is valid (between 0-100)
-      if (newAnswer >= 0 && newAnswer <= 100) {
-        uniqueAnswersSet.add(newAnswer);
+      // Validate the current round
+      const safeRound = Math.max(1, Math.min(10, currentRound));
+      
+      // Generate a new problem based on current round
+      const problem = generateMathProblem(safeRound);
+      
+      // Validate the problem and correctAnswer
+      if (!problem || typeof problem.correctAnswer !== 'number' || isNaN(problem.correctAnswer)) {
+        console.error("Invalid problem generated:", problem);
+        // Generate a fallback problem
+        const fallbackProblem = { 
+          text: `${safeRound} + ${safeRound}`, 
+          correctAnswer: safeRound + safeRound 
+        };
+        problem.text = fallbackProblem.text;
+        problem.correctAnswer = fallbackProblem.correctAnswer;
       }
+      
+      // Generate incorrect answers (3 incorrect choices for a total of 4)
+      const incorrectAnswers = generateIncorrectAnswers(problem.correctAnswer, 3);
+      
+      // Create a set to ensure uniqueness
+      const uniqueAnswersSet = new Set<number>([problem.correctAnswer, ...incorrectAnswers]);
+      
+      // If we lost any answers due to duplicates, generate replacements
+      let attempts = 0;
+      while (uniqueAnswersSet.size < 4 && attempts < 50) {
+        attempts++;
+        
+        // Generate a new random answer until we find one not already in the set
+        let newAnswer: number;
+        const variation = safeRound <= 4 ? 
+          Math.floor(Math.random() * 5) + 1 : // For addition/subtraction, vary by 1-5
+          Math.floor(Math.random() * 10) + 1; // For multiplication/division, vary by 1-10
+          
+        // Randomly add or subtract the variation
+        newAnswer = problem.correctAnswer + (Math.random() > 0.5 ? variation : -variation);
+        
+        // Ensure the answer is valid (between 0-100)
+        if (newAnswer >= 0 && newAnswer <= 100) {
+          uniqueAnswersSet.add(newAnswer);
+        }
+      }
+      
+      // If we still don't have 4 unique answers, add some safe defaults
+      // This is an emergency fallback that shouldn't normally happen
+      if (uniqueAnswersSet.size < 4) {
+        // Add answers that are guaranteed to be different from the correct answer
+        const padValues = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+        for (const padValue of padValues) {
+          if (padValue !== problem.correctAnswer && !uniqueAnswersSet.has(padValue)) {
+            uniqueAnswersSet.add(padValue);
+            if (uniqueAnswersSet.size >= 4) break;
+          }
+        }
+      }
+      
+      // Convert set to array and shuffle
+      const allAnswers = shuffleArray(Array.from(uniqueAnswersSet));
+      
+      set({ problem, answers: allAnswers });
+    } catch (error) {
+      console.error("Error in generateNewProblem:", error);
+      
+      // Provide a safe fallback in case of crash
+      const fallbackProblem = { text: "5 + 5", correctAnswer: 10 };
+      const fallbackAnswers = [10, 12, 15, 8]; // Include the correct answer (10) and some incorrect ones
+      
+      set({ problem: fallbackProblem, answers: fallbackAnswers });
     }
-    
-    // Convert set to array and shuffle
-    const allAnswers = shuffleArray(Array.from(uniqueAnswersSet));
-    
-    set({ problem, answers: allAnswers });
   },
   
   selectAnswer: (isCorrect: boolean) => {

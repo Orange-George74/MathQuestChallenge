@@ -152,53 +152,110 @@ const calculateMultiOperation = (
 
 // Generate incorrect answers that are close to the correct answer
 export const generateIncorrectAnswers = (correctAnswer: number, count: number): number[] => {
-  const incorrectAnswers: number[] = [];
-  const usedAnswers = new Set<number>([correctAnswer]);
-  
-  // Calculate the range for "close" answers based on the correct answer
-  const isCorrectAnswerSmall = Math.abs(correctAnswer) < 10;
-  const maxDiff = isCorrectAnswerSmall ? 3 : Math.max(5, Math.floor(correctAnswer * 0.2));
-  
-  // Generate close but incorrect answers
-  for (let i = 0; i < count - 1; i++) {
-    let diff = getRandomNumber(1, maxDiff);
-    if (Math.random() > 0.5) diff = -diff;
-    
-    let incorrectAnswer = correctAnswer + diff;
-    
-    // Ensure we don't use the same incorrect answer twice
-    while (usedAnswers.has(incorrectAnswer)) {
-      diff = getRandomNumber(1, maxDiff);
-      if (Math.random() > 0.5) diff = -diff;
-      incorrectAnswer = correctAnswer + diff;
+  try {
+    // Sanity checks
+    if (typeof correctAnswer !== 'number' || isNaN(correctAnswer)) {
+      console.error("Invalid correctAnswer:", correctAnswer);
+      return Array(count).fill(0).map((_, i) => i + 1); // Fallback values
     }
     
-    incorrectAnswers.push(incorrectAnswer);
-    usedAnswers.add(incorrectAnswer);
-  }
-  
-  // Generate one significantly wrong answer
-  let largeDiff = getRandomNumber(
-    Math.max(maxDiff + 1, Math.floor(correctAnswer * 0.3)),
-    Math.max(10, Math.floor(correctAnswer * 0.5))
-  );
-  if (Math.random() > 0.5) largeDiff = -largeDiff;
-  
-  let significantlyWrongAnswer = correctAnswer + largeDiff;
-  
-  // Ensure we don't duplicate answers
-  while (usedAnswers.has(significantlyWrongAnswer)) {
-    largeDiff = getRandomNumber(
-      Math.max(maxDiff + 1, Math.floor(correctAnswer * 0.3)),
-      Math.max(10, Math.floor(correctAnswer * 0.5))
-    );
+    // Ensure count is valid
+    const safeCount = Math.max(1, Math.min(count, 10));
+    
+    const incorrectAnswers: number[] = [];
+    const usedAnswers = new Set<number>([correctAnswer]);
+    
+    // Ensure correctAnswer is within valid range
+    const safeCorrectAnswer = Math.max(0, Math.min(100, correctAnswer));
+    
+    // Calculate the range for "close" answers based on the correct answer
+    const isCorrectAnswerSmall = Math.abs(safeCorrectAnswer) < 10;
+    const maxDiff = isCorrectAnswerSmall ? 3 : Math.max(3, Math.min(10, Math.floor(safeCorrectAnswer * 0.2)));
+    
+    // Generate close but incorrect answers
+    let attempts = 0;
+    for (let i = 0; i < safeCount - 1 && attempts < 100; i++) {
+      attempts++;
+      
+      let diff = getRandomNumber(1, maxDiff);
+      if (Math.random() > 0.5) diff = -diff;
+      
+      let incorrectAnswer = safeCorrectAnswer + diff;
+      
+      // Ensure the answer is valid (0-100 range)
+      incorrectAnswer = Math.max(0, Math.min(100, incorrectAnswer));
+      
+      // Check if the answer is already used
+      let retryAttempts = 0;
+      while (usedAnswers.has(incorrectAnswer) && retryAttempts < 10) {
+        retryAttempts++;
+        
+        diff = getRandomNumber(1, maxDiff);
+        if (Math.random() > 0.5) diff = -diff;
+        incorrectAnswer = safeCorrectAnswer + diff;
+        
+        // Ensure the answer is valid (0-100 range)
+        incorrectAnswer = Math.max(0, Math.min(100, incorrectAnswer));
+      }
+      
+      // If we've hit our retry limit, create a more different answer
+      if (retryAttempts >= 10) {
+        incorrectAnswer = Math.max(0, Math.min(100, safeCorrectAnswer + (safeCorrectAnswer < 50 ? 10 : -10)));
+      }
+      
+      // If the answer is still duplicate (rare case), use a fixed offset value
+      if (usedAnswers.has(incorrectAnswer)) {
+        incorrectAnswer = i + 20; // Use index plus offset to ensure uniqueness
+      }
+      
+      incorrectAnswers.push(incorrectAnswer);
+      usedAnswers.add(incorrectAnswer);
+    }
+    
+    // Generate one significantly wrong answer
+    let largeDiff = 10; // Default value
+    
+    try {
+      largeDiff = getRandomNumber(
+        Math.max(maxDiff + 1, Math.floor(safeCorrectAnswer * 0.3)),
+        Math.max(10, Math.floor(safeCorrectAnswer * 0.5))
+      );
+    } catch (error) {
+      console.error("Error generating large diff:", error);
+      // Use default value
+    }
+    
     if (Math.random() > 0.5) largeDiff = -largeDiff;
-    significantlyWrongAnswer = correctAnswer + largeDiff;
+    
+    let significantlyWrongAnswer = safeCorrectAnswer + largeDiff;
+    
+    // Ensure the answer is valid (0-100 range)
+    significantlyWrongAnswer = Math.max(0, Math.min(100, significantlyWrongAnswer));
+    
+    // If by some chance it's still a duplicate, use a fixed value far from correct answer
+    if (usedAnswers.has(significantlyWrongAnswer)) {
+      significantlyWrongAnswer = safeCorrectAnswer < 50 ? 90 : 10;
+    }
+    
+    incorrectAnswers.push(significantlyWrongAnswer);
+    
+    // If we somehow didn't generate enough answers, pad with sequential numbers
+    while (incorrectAnswers.length < safeCount) {
+      let padValue = incorrectAnswers.length * 10 + 5;
+      if (!usedAnswers.has(padValue) && padValue !== safeCorrectAnswer) {
+        incorrectAnswers.push(padValue);
+        usedAnswers.add(padValue);
+      } else {
+        incorrectAnswers.push((safeCorrectAnswer + incorrectAnswers.length + 50) % 100);
+      }
+    }
+    
+    return incorrectAnswers;
+  } catch (error) {
+    console.error("Error in generateIncorrectAnswers:", error);
+    // Return a safe fallback in case of any errors
+    return Array(count).fill(0).map((_, i) => (correctAnswer + i + 10) % 100);
   }
-  
-  incorrectAnswers.push(significantlyWrongAnswer);
-  
-  return incorrectAnswers;
 };
 
 // Shuffle an array using Fisher-Yates algorithm
