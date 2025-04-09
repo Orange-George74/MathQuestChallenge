@@ -488,47 +488,62 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
           Math.abs(value - correctAnswer) >= 0.01 && // Different enough from correct
           value > 0 && // Must be positive
           !incorrectAnswers.includes(value) && // Not a duplicate
+          value < 100000 && // Keep answers reasonably sized
           (
-            // At least one of these true/false conditions should be true to be reasonable
-            Math.abs(value - correctAnswer) <= correctAnswer * 10 || // Within reasonable range
-            [0.1, 0.01, 0.001, 10, 100, 1000].includes(value / problem.fromValue) || // Common conversion error
-            Math.abs(Math.log10(value) - Math.log10(correctAnswer)) <= 2 // Within 2 orders of magnitude
+            // Maximum ratio between correct answer and option to avoid extreme values
+            correctAnswer / value < 1000 && value / correctAnswer < 1000 &&
+            // Prevent unrealistic conversions (like 8mm = 8000m)
+            value !== problem.fromValue * 1000 && value !== problem.fromValue * 100000
           )
         );
       };
       
-      // Generate pedagogically meaningful incorrect answers
-      // These are typically based on common errors students might make
+      // Generate pedagogically meaningful incorrect answers that are realistic
+      // and represent common misconceptions children have with conversions
       const generateMeaningfulOptions = (): number[] => {
         const options: number[] = [];
         
-        // Option 1: Use wrong direction of conversion (divided when should multiply or vice versa)
+        // Option 1: Most common error - not moving decimal point (or moving wrong direction)
+        if (isReasonableOption(problem.fromValue)) {
+          options.push(problem.fromValue);
+        }
+        
+        // Option 2: Common error - applying wrong conversion factor
+        // (using the correct power of 10 but wrong direction)
         const wrongDirectionOption = problem.fromValue / conversionMultiplier;
-        if (isReasonableOption(wrongDirectionOption)) options.push(wrongDirectionOption);
+        if (isReasonableOption(wrongDirectionOption)) {
+          options.push(Number(wrongDirectionOption.toFixed(2)));
+        }
         
-        // Option 2: Forget to convert (same number, different unit)
-        if (isReasonableOption(problem.fromValue)) options.push(problem.fromValue);
-        
-        // Option 3: Wrong power of 10 (shifted decimal point) - common student error
-        const powerOptions = [
-          correctAnswer * 10, 
-          correctAnswer * 100, 
-          correctAnswer * 0.1, 
-          correctAnswer * 0.01
+        // Option 3: Common error - moved decimal point one place too many or too few
+        // (this is a very common mistake)
+        const decimalErrors = [
+          correctAnswer * 10,
+          correctAnswer * 0.1,
         ];
         
-        for (const option of powerOptions) {
+        for (const option of decimalErrors) {
           if (options.length < 3 && isReasonableOption(option)) {
-            options.push(option);
+            options.push(Number(option.toFixed(2)));
           }
         }
         
-        // Option 4: Unit confusion errors (using a conversion factor from another common unit)
-        const commonFactors = [10, 100, 1000, 2.54, 0.3048, 0.9144, 1.609, 0.4536, 0.0283, 3.785, 0.4732];
-        for (const factor of commonFactors) {
-          if (options.length < 3) {
-            const confusionOption = problem.fromValue * factor;
-            if (isReasonableOption(confusionOption)) options.push(confusionOption);
+        // Option 4: For simple numbers, offer simple near-miss answers
+        // (Like if answer is 0.5, offer 0.05, 5, etc)
+        if (options.length < 3) {
+          const nearMissOptions = [
+            correctAnswer + 1,
+            correctAnswer - 1,
+            correctAnswer + 0.1,
+            correctAnswer - 0.1,
+            correctAnswer * 2,
+            correctAnswer / 2
+          ];
+          
+          for (const option of nearMissOptions) {
+            if (options.length < 3 && isReasonableOption(option)) {
+              options.push(Number(option.toFixed(2)));
+            }
           }
         }
         
@@ -599,7 +614,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
         type: 'length' as MeasurementType,
         visual: 'ruler'
       };
-      const fallbackAnswers = [500, 50, 5000, 5]; 
+      const fallbackAnswers = [500, 50, 100, 5]; 
       
       set({ problem: fallbackProblem, answers: fallbackAnswers });
       
@@ -658,7 +673,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
             };
             set({ 
               problem: fallbackProblem, 
-              answers: [500, 50, 5000, 5]
+              answers: [500, 50, 100, 5]
             });
           }
         } else {
