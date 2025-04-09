@@ -155,12 +155,86 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
         isSelected: false
       }));
       
-      // Choose two cards for the correct answer (from different positions in the deck)
-      const firstCardIndex = Math.floor(Math.random() * 10); // From first half
-      const secondCardIndex = 10 + Math.floor(Math.random() * 10); // From second half
+      // Choose specific number ranges based on operation to make problems kid-friendly
+      let num1: number;
+      let num2: number;
+      let firstCardIndex: number;
+      let secondCardIndex: number;
       
-      const num1 = cards[firstCardIndex].value;
-      const num2 = cards[secondCardIndex].value;
+      // For multiplication and division, use smaller numbers
+      if (operation === '×') {
+        // Use smaller numbers for multiplication to avoid large results
+        // Ensure num1 and num2 are small so result is <= 20 for kid-friendly problems
+        const smallNumbers = cards.filter(card => card.value <= 5);
+        
+        if (smallNumbers.length >= 2) {
+          // Pick two small numbers
+          const indices = smallNumbers.map(card => 
+            cards.findIndex(c => c.id === card.id)
+          ).filter(idx => idx !== -1);
+          
+          // Make sure we have 2 valid indices
+          if (indices.length >= 2) {
+            firstCardIndex = indices[0];
+            secondCardIndex = indices[1];
+          } else {
+            // Fallback if we can't find enough small numbers
+            firstCardIndex = Math.floor(Math.random() * 10);
+            secondCardIndex = 10 + Math.floor(Math.random() * 10);
+            
+            // Force values to be small
+            cards[firstCardIndex].value = Math.min(cards[firstCardIndex].value, 4);
+            cards[secondCardIndex].value = Math.min(cards[secondCardIndex].value, 5);
+          }
+        } else {
+          // Fallback
+          firstCardIndex = Math.floor(Math.random() * 10);
+          secondCardIndex = 10 + Math.floor(Math.random() * 10);
+          
+          // Force values to be small
+          cards[firstCardIndex].value = 2;
+          cards[secondCardIndex].value = 3;
+        }
+      } else if (operation === '÷') {
+        // For division, find pairs where one is divisible by the other with small result
+        // First look for good division pairs in the deck
+        const divisiblePairs: [number, number][] = [];
+        
+        // Check all possible pairs for whole number division with small results
+        for (let i = 0; i < cards.length; i++) {
+          for (let j = i + 1; j < cards.length; j++) {
+            const a = cards[i].value;
+            const b = cards[j].value;
+            
+            // Check if one divides the other evenly and result is small (1-9)
+            if ((a % b === 0 && a / b <= 9) || (b % a === 0 && b / a <= 9)) {
+              divisiblePairs.push([i, j]);
+            }
+          }
+        }
+        
+        if (divisiblePairs.length > 0) {
+          // Pick a random good pair
+          const randomPair = divisiblePairs[Math.floor(Math.random() * divisiblePairs.length)];
+          firstCardIndex = randomPair[0];
+          secondCardIndex = randomPair[1];
+        } else {
+          // Fallback: create a simple division with result = 2
+          firstCardIndex = Math.floor(Math.random() * 10);
+          secondCardIndex = 10 + Math.floor(Math.random() * 10);
+          
+          // Make the first number twice the second number for easy division
+          cards[firstCardIndex].value = 8;
+          cards[secondCardIndex].value = 4;
+        }
+      } else {
+        // For addition and subtraction, use the regular approach
+        firstCardIndex = Math.floor(Math.random() * 10); // From first half
+        secondCardIndex = 10 + Math.floor(Math.random() * 10); // From second half
+      }
+      
+      num1 = cards[firstCardIndex].value;
+      num2 = cards[secondCardIndex].value;
       
       // Calculate target result based on operation
       let targetResult: number;
@@ -174,35 +248,39 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
           break;
         case '×':
           targetResult = num1 * num2;
+          // Double-check multiplication result is kid-friendly (1-25)
+          if (targetResult > 25) {
+            // Adjust to make it simpler
+            cards[firstCardIndex].value = 3;
+            cards[secondCardIndex].value = 4;
+            targetResult = 12;
+          }
           break;
         case '÷':
           // Ensure division results in a whole number
-          if (num1 % num2 === 0 && num1 / num2 <= 100) {
+          if (num1 % num2 === 0 && num1 / num2 <= 9) {
             targetResult = num1 / num2;
-          } else if (num2 % num1 === 0 && num2 / num1 <= 100) {
+          } else if (num2 % num1 === 0 && num2 / num1 <= 9) {
             targetResult = num2 / num1;
           } else {
-            // If neither division yields a whole number, switch to multiplication
-            targetResult = num1 * num2;
-            operation = '×';
+            // If neither division yields a simple whole number, use simple division
+            cards[firstCardIndex].value = 6;
+            cards[secondCardIndex].value = 3;
+            targetResult = 2;
+            // Keep division operation
           }
           break;
         default:
           targetResult = num1 + num2;
       }
       
-      // Ensure target result is within 0-100 range
+      // Double-check target result is within 0-100 range and a whole number
       if (targetResult < 0 || targetResult > 100 || !Number.isInteger(targetResult)) {
-        // If out of range or not an integer, switch to addition
+        // If out of range or not an integer, switch to addition with simple numbers
         operation = '+';
-        targetResult = num1 + num2;
-        
-        // If still out of range, adjust the numbers
-        if (targetResult > 100) {
-          cards[firstCardIndex].value = 5;
-          cards[secondCardIndex].value = 10;
-          targetResult = 15;
-        }
+        cards[firstCardIndex].value = 5;
+        cards[secondCardIndex].value = 7;
+        targetResult = 12;
       }
       
       set({ 
@@ -254,12 +332,12 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
       
       set({ selectedCards: updatedSelection, cards: updatedCards });
       
-      // Add a delay before checking the selected cards
-      // This gives kids time to see and enjoy their selection
+      // Add a very short delay before checking the selected cards
+      // Just enough to see the selection but not too long
       setTimeout(() => {
         // Automatically check if the two selected cards are correct
         get().checkSelectedCards();
-      }, 1000); // 1 second delay
+      }, 300); // Just 0.3 seconds delay
     } else {
       // This is the first card or we're starting over
       
@@ -391,9 +469,9 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
             totalTimeElapsed
           });
         }
-      }, 2000); // 2 seconds delay for correct answers
+      }, 1000); // 1 second delay for correct answers
     } else {
-      // For incorrect answers, wait longer before resetting
+      // For incorrect answers, wait a second before resetting
       setTimeout(() => {
         // Reset selected cards
         const resetCards = cards.map(card => ({
@@ -405,7 +483,7 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
           cards: resetCards,
           selectedCards: []
         });
-      }, 2500); // 2.5 seconds delay for incorrect answers
+      }, 1000); // 1 second delay for incorrect answers
     }
   }
 }));
