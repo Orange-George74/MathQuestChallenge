@@ -18,42 +18,33 @@ export const METRIC_UNITS: Record<MeasurementType, Array<[MeasurementUnit, numbe
   'length': [
     ['km', 1000], // 1 km = 1000 m
     ['m', 1],     // base unit
-    ['cm', 0.01], // 1 cm = 0.01 m
-    ['mm', 0.001] // 1 mm = 0.001 m
+    ['cm', 0.01]  // 1 cm = 0.01 m
   ],
   'weight': [
     ['t', 1000],  // 1 t = 1000 kg
     ['kg', 1],    // base unit
-    ['g', 0.001], // 1 g = 0.001 kg
-    ['mg', 0.000001] // 1 mg = 0.000001 kg
+    ['g', 0.001]  // 1 g = 0.001 kg
   ],
   'volume': [
-    ['hL', 100],  // 1 hL = 100 L
     ['L', 1],     // base unit
-    ['dL', 0.1],  // 1 dL = 0.1 L
-    ['cL', 0.01], // 1 cL = 0.01 L
-    ['mL', 0.001] // 1 mL = 0.001 L
+    ['dL', 0.1]   // 1 dL = 0.1 L
   ]
 };
 
 // Maps for conversion in imperial system
 export const IMPERIAL_UNITS: Record<MeasurementType, Array<[MeasurementUnit, number]>> = {
   'length': [
-    ['mi', 1760], // 1 mile = 1760 yards
-    ['yd', 1],    // base unit
+    ['yd', 1],    // base unit 
     ['ft', 1/3],  // 1 foot = 1/3 yard
     ['in', 1/36]  // 1 inch = 1/36 yard
   ],
   'weight': [
     ['lb', 1],    // base unit
-    ['oz', 1/16], // 1 ounce = 1/16 pound
-    ['g', 1/453.592] // 1 gram = 1/453.592 pounds (approx)
+    ['oz', 1/16]  // 1 ounce = 1/16 pound
   ],
   'volume': [
     ['gal', 4],   // 1 gallon = 4 quarts
-    ['qt', 1],    // base unit
-    ['pt', 0.5],  // 1 pint = 0.5 quart
-    ['cup', 0.25] // 1 cup = 0.25 quart
+    ['qt', 1]     // base unit
   ]
 };
 
@@ -703,17 +694,11 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
           });
         }
       } else {
-        // Update incorrect count and subtract 5 points (reduced from 5 to be more child-friendly)
-        let newScore = Math.max(0, score - 2); // Don't go below 0
-        
-        // Ensure scores always end in 0 or 5 for a cleaner scoreboard
-        if (newScore % 5 !== 0) {
-          newScore = Math.floor(newScore / 5) * 5;
-        }
-        
+        // Update incorrect count but don't subtract points (more child-friendly)
+        // We'll keep the same score, just track the incorrect answer
         set({ 
-          incorrect: incorrect + 1,
-          score: newScore
+          incorrect: incorrect + 1
+          // No change to score
         });
         // No round change, no new problem generation
       }
