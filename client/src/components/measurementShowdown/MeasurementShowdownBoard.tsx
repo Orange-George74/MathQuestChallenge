@@ -75,10 +75,27 @@ const MeasurementShowdownBoard: React.FC = () => {
         try {
           console.log(`Sending answer feedback to game state: ${correct ? 'correct' : 'incorrect'}`);
           selectAnswer(correct);
-          setShowFeedback(false);
+          
+          // Only clear the feedback and selection if it was correct
+          // For incorrect answers, we need to reset the UI so user can try again
+          if (correct) {
+            // For correct answers, the new problem will be loaded and the
+            // useEffect hook will reset the UI
+            setShowFeedback(false);
+          } else {
+            // For incorrect answers, we need to reset the UI manually
+            // After a short delay to show the feedback
+            setTimeout(() => {
+              setSelectedAnswerIndex(null);
+              setIsCorrect(null);
+              setShowFeedback(false);
+            }, 600);
+          }
         } catch (error) {
           console.error("Error updating game after answer selection:", error);
-          // Don't let the error propagate and crash the game
+          // Reset UI state on error
+          setSelectedAnswerIndex(null);
+          setIsCorrect(null);
           setShowFeedback(false);
         }
       }, 1500);

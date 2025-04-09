@@ -35,7 +35,7 @@ const MeasurementAnswerOption: React.FC<MeasurementAnswerOptionProps> = ({
     <button 
       className={buttonClasses}
       onClick={onClick}
-      disabled={isCorrect !== undefined}
+      disabled={isSelected && isCorrect === true}
     >
       {value} {unit}
     </button>
