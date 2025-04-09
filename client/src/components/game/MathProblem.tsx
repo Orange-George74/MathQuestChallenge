@@ -8,14 +8,14 @@ interface MathProblemProps {
 const MathProblem: React.FC<MathProblemProps> = ({ problem, round }) => {
   return (
     <div 
-      className="bg-blue-600 rounded-xl shadow-md flex items-center justify-center relative overflow-hidden"
+      className="bg-blue-600 rounded-xl shadow-md flex items-center justify-center relative overflow-hidden aspect-square"
       style={{
-        width: '132px', // 10% larger than the original 120px
-        height: '132px' // 10% larger than the original 120px
+        width: '100%',
+        height: '100%'
       }}
     >
-      {/* Problem display */}
-      <div className="text-2xl font-bold text-white text-center whitespace-nowrap drop-shadow-md">
+      {/* Problem display - responsive font size */}
+      <div className="text-xl sm:text-2xl font-bold text-white text-center px-1 drop-shadow-md">
         {problem}
       </div>
     </div>
