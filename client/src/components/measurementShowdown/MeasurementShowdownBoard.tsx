@@ -41,27 +41,42 @@ const MeasurementShowdownBoard: React.FC = () => {
   
   // Handle answer selection
   const handleSelectAnswer = (index: number) => {
-    if (selectedAnswerIndex !== null) return; // Prevent multiple selections
-    
-    const selectedValue = answers[index];
-    const correct = Math.abs(selectedValue - problem.correctAnswer) < 0.01; // Allow small rounding differences
-    
-    setSelectedAnswerIndex(index);
-    setIsCorrect(correct);
-    setShowFeedback(true);
-    
-    // Play appropriate sound
-    if (correct) {
-      playSuccessSound();
-    } else {
-      playHitSound();
+    try {
+      if (selectedAnswerIndex !== null) return; // Prevent multiple selections
+      if (!answers || answers.length === 0 || !problem) {
+        console.error("Cannot select answer: answers or problem not available");
+        return;
+      }
+      
+      // Safely access the values with error handling
+      const selectedValue = answers[index];
+      if (selectedValue === undefined) {
+        console.error(`Selected answer at index ${index} is undefined`);
+        return;
+      }
+      
+      const correctAnswer = problem.correctAnswer || 0;
+      const correct = Math.abs(selectedValue - correctAnswer) < 0.01; // Allow small rounding differences
+      
+      setSelectedAnswerIndex(index);
+      setIsCorrect(correct);
+      setShowFeedback(true);
+      
+      // Play appropriate sound
+      if (correct) {
+        playSuccessSound();
+      } else {
+        playHitSound();
+      }
+      
+      // After a delay, update the game state and proceed
+      setTimeout(() => {
+        selectAnswer(correct);
+        setShowFeedback(false);
+      }, 1500);
+    } catch (error) {
+      console.error("Error in handleSelectAnswer:", error);
     }
-    
-    // After a delay, update the game state and proceed
-    setTimeout(() => {
-      selectAnswer(correct);
-      setShowFeedback(false);
-    }, 1500);
   };
   
   // Show system selection screen if in that phase
@@ -100,11 +115,11 @@ const MeasurementShowdownBoard: React.FC = () => {
       
       {/* Answer options */}
       <div className="grid grid-cols-2 gap-3">
-        {answers.map((value, index) => (
+        {Array.isArray(answers) && answers.length > 0 && problem && answers.map((value, index) => (
           <MeasurementAnswerOption
             key={index}
             value={value}
-            unit={problem.toUnit}
+            unit={problem.toUnit || ''}
             onClick={() => handleSelectAnswer(index)}
             isSelected={selectedAnswerIndex === index}
             isCorrect={selectedAnswerIndex === index && isCorrect !== null ? (isCorrect === true) : undefined}
