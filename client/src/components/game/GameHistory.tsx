@@ -51,46 +51,8 @@ const GameHistory: React.FC = () => {
         </div>
       ))}
       
-      {/* Recent Game History Section */}
-      <div className="mt-6 pt-4 border-t-2 border-gray-200">
-        <h3 className="text-lg font-bold text-blue-700 mb-3">
-          Recent Colorful Challenge Games
-        </h3>
-        
-        <div className="border-b-2 border-gray-200 pb-2 mb-2">
-          <div className="grid grid-cols-3 gap-2 text-sm">
-            <div className="font-semibold text-gray-700">Result</div>
-            <div className="font-semibold text-gray-700 text-center">C/I</div>
-            <div className="font-semibold text-gray-700 text-right">Points</div>
-          </div>
-        </div>
-        
-        {gameHistory.slice(0, 3).map((game) => (
-          <div key={game.id} className="border-b border-gray-200 py-1">
-            <div className="grid grid-cols-3 gap-2 text-sm">
-              <div className="text-gray-700 truncate" title={game.title}>
-                {game.title}
-              </div>
-              <div className="text-gray-700 text-center">
-                {game.correct}/{game.incorrect}
-              </div>
-              <div className="text-gray-700 text-right font-bold">
-                {game.score}
-              </div>
-            </div>
-          </div>
-        ))}
-        
-        {/* Empty rows if needed */}
-        {gameHistory.length === 0 && (
-          <div className="text-gray-400 text-center py-2 italic">
-            No games completed yet
-          </div>
-        )}
-      </div>
-      
       {/* Display total score summation */}
-      <div className="mt-4 py-2 bg-blue-50 rounded-lg p-3">
+      <div className="mt-8 py-2 bg-blue-50 rounded-lg p-3">
         <div className="grid grid-cols-2 gap-4">
           <div className="text-blue-800 font-bold">Total Series Score:</div>
           <div className="text-blue-800 font-bold text-right">
