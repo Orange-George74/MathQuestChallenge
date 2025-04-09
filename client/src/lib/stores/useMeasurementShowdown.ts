@@ -683,44 +683,51 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
         
         // Option 1: Most common error - not moving decimal point (or moving wrong direction)
         if (isReasonableOption(problem.fromValue)) {
-          options.push(problem.fromValue);
+          options.push(Math.round(problem.fromValue)); // Ensure whole number
         }
         
         // Option 2: Common error - applying wrong conversion factor
         // (using the correct power of 10 but wrong direction)
-        const wrongDirectionOption = problem.fromValue / conversionMultiplier;
+        let wrongDirectionOption = problem.fromValue / conversionMultiplier;
+        // Round to nearest whole number or at most one decimal place for kid-friendliness
+        if (wrongDirectionOption >= 10) {
+          wrongDirectionOption = Math.round(wrongDirectionOption);
+        } else {
+          wrongDirectionOption = Math.round(wrongDirectionOption * 10) / 10;
+        }
+        
         if (isReasonableOption(wrongDirectionOption)) {
-          options.push(Number(wrongDirectionOption.toFixed(2)));
+          options.push(wrongDirectionOption);
         }
         
         // Option 3: Common error - moved decimal point one place too many or too few
         // (this is a very common mistake)
-        const decimalErrors = [
-          correctAnswer * 10,
-          correctAnswer * 0.1,
+        let decimalErrors = [
+          Math.round(correctAnswer * 10), // One decimal place off (common error)
+          Math.round(correctAnswer / 10), // One decimal place off (other direction)
         ];
         
         for (const option of decimalErrors) {
           if (options.length < 3 && isReasonableOption(option)) {
-            options.push(Number(option.toFixed(2)));
+            options.push(option); // Already rounded to whole numbers
           }
         }
         
-        // Option 4: For simple numbers, offer simple near-miss answers
-        // (Like if answer is 0.5, offer 0.05, 5, etc)
+        // Option 4: For simple numbers, offer simple near-miss answers that are kid-friendly
         if (options.length < 3) {
+          // For each type of error, round to get clean, whole number options
           const nearMissOptions = [
-            correctAnswer + 1,
-            correctAnswer - 1,
-            correctAnswer + 0.1,
-            correctAnswer - 0.1,
-            correctAnswer * 2,
-            correctAnswer / 2
+            Math.round(correctAnswer + 1),
+            Math.max(1, Math.round(correctAnswer - 1)), // Ensure positive
+            Math.round(correctAnswer * 2),
+            Math.max(1, Math.round(correctAnswer / 2)),
+            Math.round(correctAnswer * 3),
+            Math.round(correctAnswer * 0.3)
           ];
           
           for (const option of nearMissOptions) {
             if (options.length < 3 && isReasonableOption(option)) {
-              options.push(Number(option.toFixed(2)));
+              options.push(option);
             }
           }
         }

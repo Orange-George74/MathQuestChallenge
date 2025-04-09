@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useAudioStore } from "./lib/stores/useAudioStore";
 import { useMathGame } from "./lib/stores/useMathGame";
 import { useChallengeMania } from "./lib/stores/useChallengeMania";
@@ -25,6 +25,8 @@ import GameHistory from "./components/game/GameHistory";
 
 function App() {
   const { activeGame, setActiveGame } = useGameSelector();
+  // Track the game cycle (when all 3 games have been completed)
+  const [gameCycleCompleted, setGameCycleCompleted] = useState(false);
   
   // Colorful Challenge state
   const { 
@@ -74,14 +76,29 @@ function App() {
   // Function to handle game completion and transition to the next game
   const handleGameCompletion = () => {
     if (activeGame === 'colorfulChallenge') {
+      // First game complete, move to second
       setActiveGame('challengeMania');
       resetColorful();
+      setGameCycleCompleted(false);
     } else if (activeGame === 'challengeMania') {
+      // Second game complete, move to third
       setActiveGame('measurementShowdown');
       resetMania();
+      setGameCycleCompleted(false);
     } else {
+      // Third game complete, back to first - full cycle completed
       setActiveGame('colorfulChallenge');
       resetMeasurement();
+      
+      // This indicates we've completed all 3 games
+      setGameCycleCompleted(true);
+      
+      // Clear all game histories when a complete cycle is done
+      useMathGame.setState({ gameHistory: [] });
+      useChallengeMania.setState({ gameHistory: [] });
+      useMeasurementShowdown.setState({ gameHistory: [] });
+      
+      console.log("Game cycle completed - all histories cleared");
     }
   };
   
