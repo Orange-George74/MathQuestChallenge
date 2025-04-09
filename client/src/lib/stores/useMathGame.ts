@@ -121,10 +121,26 @@ export const useMathGame = create<MathGameState>((set, get) => ({
         // Game is completed - save result to history
         const title = get().getGameTitle(newCorrect, incorrect);
         
-        // Calculate score based on correct/incorrect ratio
-        // 100 points for 10/0, 90 for 10/1, etc. down to 10 points
-        const incorrectTotal = incorrect;
-        const scorePoints = Math.max(10, 100 - (incorrectTotal * 10));
+        // Calculate score based on performance with more granular scale
+        // Scoring scheme:
+        // 100 points - Perfect score (10/0)
+        // 90 points - Excellent (10/1-2)
+        // 75 points - Very Good (10/3-5)
+        // 50 points - Good (10/6-8)
+        // 25 points - Needs Improvement (10/9 or worse)
+        let scorePoints = 0;
+        
+        if (incorrect === 0) { 
+          scorePoints = 100; // Perfect score
+        } else if (incorrect <= 2) {
+          scorePoints = 90; // Excellent
+        } else if (incorrect <= 5) {
+          scorePoints = 75; // Very Good
+        } else if (incorrect <= 8) {
+          scorePoints = 50; // Good
+        } else {
+          scorePoints = 25; // Needs Improvement
+        }
         
         // Create game result record
         const gameResult: GameResult = {

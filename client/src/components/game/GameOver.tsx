@@ -31,23 +31,35 @@ const GameOver = () => {
     };
   }, []);
 
-  // Calculate new score system: 100 points for 10/0, 90 for 10/1, etc.
-  const scorePoints = Math.max(10, 100 - (incorrect * 10));
+  // Calculate score based on our updated scoring system
+  let scorePoints: number;
+  
+  if (incorrect === 0) { 
+    scorePoints = 100; // Perfect score
+  } else if (incorrect <= 2) {
+    scorePoints = 90; // Excellent
+  } else if (incorrect <= 5) {
+    scorePoints = 75; // Very Good
+  } else if (incorrect <= 8) {
+    scorePoints = 50; // Good
+  } else {
+    scorePoints = 25; // Needs Improvement
+  }
   
   let level = '';
   let description = '';
   
   // Determine level based on total score points
-  if (scorePoints >= 90) {
+  if (scorePoints === 100) {
     level = 'Math Champion';
     description = 'Outstanding! You have a brilliant math mind!';
-  } else if (scorePoints >= 70) {
+  } else if (scorePoints >= 90) {
     level = 'Math Master';
     description = 'Excellent work! You have great math skills!';
-  } else if (scorePoints >= 50) {
+  } else if (scorePoints >= 75) {
     level = 'Math Explorer';
     description = 'Good job! You\'re making progress on your math journey!';
-  } else if (scorePoints >= 30) {
+  } else if (scorePoints >= 50) {
     level = 'Math Apprentice';
     description = 'Keep practicing! You\'re on your way to becoming a math master!';
   } else {

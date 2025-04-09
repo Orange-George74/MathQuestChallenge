@@ -4,6 +4,7 @@ import { useMathGame } from "./lib/stores/useMathGame";
 import GameBoard from "./components/game/GameBoard";
 import Scoreboard from "./components/game/Scoreboard";
 import GameOver from "./components/game/GameOver";
+import GameHistory from "./components/game/GameHistory";
 
 function App() {
   const { gamePhase, startGame } = useMathGame();
@@ -20,7 +21,7 @@ function App() {
         <div className="flex justify-between items-center mb-4">
           <div>
             <h1 className="text-4xl font-bold text-blue-800 font-nunito">
-              MathQuest: The Colorful Challenge
+              MathQuest: The Colorful Challenge <span className="text-orange-500 text-2xl">1/5</span>
             </h1>
             <p className="text-orange-500 font-bold text-xl">Orange Web3 Classroom</p>
           </div>
@@ -89,26 +90,8 @@ function App() {
                 )}
               </div>
               
-              <div className="md:w-64 w-full bg-white/90 rounded-xl shadow-lg p-4">
-                <h2 className="text-xl font-bold text-center text-blue-800 mb-4">
-                  Your Last 10 Games
-                </h2>
-                
-                <div className="border-b-2 border-gray-200 pb-2 mb-2">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="font-bold text-gray-700">Game</div>
-                    <div className="font-bold text-gray-700 text-right">Score (C/I)</div>
-                  </div>
-                </div>
-                
-                {Array.from({ length: 10 }).map((_, index) => (
-                  <div key={`empty-${index}`} className="border-b border-gray-200 py-2">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="text-gray-300">-</div>
-                      <div className="text-gray-300 text-right">-</div>
-                    </div>
-                  </div>
-                ))}
+              <div className="md:w-72 w-full">
+                <GameHistory />
               </div>
             </>
           )}
