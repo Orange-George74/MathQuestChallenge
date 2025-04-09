@@ -681,58 +681,101 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       const generateMeaningfulOptions = (): number[] => {
         const options: number[] = [];
         
-        // Option 1: Most common error - not moving decimal point (or moving wrong direction)
-        if (isReasonableOption(problem.fromValue)) {
-          options.push(Math.round(problem.fromValue)); // Ensure whole number
+        // Get info about the type of conversion to generate realistic wrong answers
+        const isKgToG = problem.fromUnit === 'kg' && problem.toUnit === 'g';
+        const isGToKg = problem.fromUnit === 'g' && problem.toUnit === 'kg';
+        const isMToCm = problem.fromUnit === 'm' && problem.toUnit === 'cm';
+        const isCmToM = problem.fromUnit === 'cm' && problem.toUnit === 'm';
+        const isLToDl = problem.fromUnit === 'L' && problem.toUnit === 'dL';
+        const isDlToL = problem.fromUnit === 'dL' && problem.toUnit === 'L';
+        
+        // Common error 1: Adding/removing just one zero (instead of correct number)
+        if (isKgToG || isMToCm) {
+          // For kg to g or m to cm, students often add just one zero (wrong)
+          // Example: 2 kg = 20 g (instead of 2000 g)
+          options.push(problem.fromValue * 10);
+        } else if (isGToKg || isCmToM) {
+          // For g to kg or cm to m, students often remove just one zero (wrong)
+          // Example: 2000 g = 200 kg (instead of 2 kg)
+          options.push(problem.fromValue / 10);
+        } else if (isLToDl) {
+          // For L to dL, common mistake is multiplying by 100 instead of 10
+          options.push(problem.fromValue * 100);
+        } else if (isDlToL) {
+          // For dL to L, common mistake is dividing by 100 instead of 10
+          options.push(problem.fromValue / 100);
         }
+
+        // Common error 2: No conversion (direct value transfer)
+        // Kids often just copy the number without converting
+        options.push(problem.fromValue);
         
-        // Option 2: Common error - applying wrong conversion factor
-        // (using the correct power of 10 but wrong direction)
-        let wrongDirectionOption = problem.fromValue / conversionMultiplier;
-        // Round to nearest whole number or at most one decimal place for kid-friendliness
-        if (wrongDirectionOption >= 10) {
-          wrongDirectionOption = Math.round(wrongDirectionOption);
-        } else {
-          wrongDirectionOption = Math.round(wrongDirectionOption * 10) / 10;
-        }
-        
-        if (isReasonableOption(wrongDirectionOption)) {
-          options.push(wrongDirectionOption);
-        }
-        
-        // Option 3: Common error - moved decimal point one place too many or too few
-        // (this is a very common mistake)
-        let decimalErrors = [
-          Math.round(correctAnswer * 10), // One decimal place off (common error)
-          Math.round(correctAnswer / 10), // One decimal place off (other direction)
-        ];
-        
-        for (const option of decimalErrors) {
-          if (options.length < 3 && isReasonableOption(option)) {
-            options.push(option); // Already rounded to whole numbers
+        // Common error 3: Specific to length/weight/volume depending on the problem type
+        if (problem.type === 'length') {
+          if (problem.fromUnit === 'km' && problem.toUnit === 'm') {
+            // Instead of multiplying by 1000, add 1000
+            options.push(problem.fromValue + 1000);
+          } else if (problem.fromUnit === 'm' && problem.toUnit === 'km') {
+            // Instead of dividing by 1000, subtract 1
+            options.push(Math.max(1, problem.fromValue - 1));
+          } else if (problem.fromUnit === 'cm' && problem.toUnit === 'm') {
+            // For 100cm = 1m, common mistake is 100cm = 10m
+            options.push(problem.fromValue / 10);
+          } else if (problem.fromUnit === 'm' && problem.toUnit === 'cm') {
+            // For 1m = 100cm, common mistake is 1m = 1000cm (confusing with mm)
+            options.push(problem.fromValue * 1000);
+          }
+        } else if (problem.type === 'weight') {
+          if (problem.fromUnit === 'kg' && problem.toUnit === 'g') {
+            // Common mistake: adding 1, like 2kg = 3g instead of 2000g
+            options.push(problem.fromValue + 1);
+            // Another mistake: 2kg = 200g (adding only 2 zeros)
+            options.push(problem.fromValue * 100);
+          } else if (problem.fromUnit === 'g' && problem.toUnit === 'kg') {
+            // Common mistake: 2000g = 20kg (removing only 2 zeros)
+            options.push(problem.fromValue / 100);
+            // 2000g = 2.001kg (incorrect decimal placement)
+            options.push(correctAnswer + 0.001);
+          }
+        } else if (problem.type === 'volume') {
+          if (problem.fromUnit === 'L' && problem.toUnit === 'dL') {
+            // Common mistake: 2L = 2dL (no conversion)
+            // Already added above, add another common mistake
+            options.push(problem.fromValue * 2); // like 2L = 4dL
+          } else if (problem.fromUnit === 'dL' && problem.toUnit === 'L') {
+            // Common mistake: 20dL = 2.01L (incorrect rounding)
+            options.push(correctAnswer + 0.01);
           }
         }
         
-        // Option 4: For simple numbers, offer simple near-miss answers that are kid-friendly
+        // If we still need more options, add some general mistakes
         if (options.length < 3) {
-          // For each type of error, round to get clean, whole number options
-          const nearMissOptions = [
-            Math.round(correctAnswer + 1),
-            Math.max(1, Math.round(correctAnswer - 1)), // Ensure positive
-            Math.round(correctAnswer * 2),
-            Math.max(1, Math.round(correctAnswer / 2)),
-            Math.round(correctAnswer * 3),
-            Math.round(correctAnswer * 0.3)
-          ];
+          // Round to the nearest 10/100/1000 based on the magnitude of the correct answer
+          const magnitude = Math.floor(Math.log10(correctAnswer));
           
-          for (const option of nearMissOptions) {
-            if (options.length < 3 && isReasonableOption(option)) {
-              options.push(option);
-            }
+          if (magnitude > 0) {
+            // For larger numbers, generate options like 2001, 1999, etc.
+            options.push(correctAnswer + 1);
+            options.push(Math.max(1, correctAnswer - 1));
+          } else {
+            // For smaller numbers, generate options like 1.9, 2.1, etc.
+            options.push(correctAnswer * 1.1);
+            options.push(correctAnswer * 0.9);
           }
         }
         
-        return options;
+        // Ensure we have whole numbers where appropriate
+        return options.map(option => {
+          // For larger numbers or units where whole numbers are expected, round to integers
+          if (option > 10 || 
+              problem.toUnit === 'g' || 
+              problem.toUnit === 'cm' || 
+              problem.toUnit === 'dL') {
+            return Math.round(option);
+          }
+          // Otherwise, keep at most one decimal place for kid-friendliness
+          return Math.round(option * 10) / 10;
+        });
       };
       
       // Get meaningful options first
