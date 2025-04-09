@@ -2,7 +2,11 @@ import { useMathGame } from '@/lib/stores/useMathGame';
 import Confetti from 'react-confetti';
 import { useState, useEffect } from 'react';
 
-const GameOver = () => {
+interface GameOverProps {
+  onContinue?: () => void;
+}
+
+const GameOver = ({ onContinue }: GameOverProps) => {
   const { correct, incorrect, restartGame } = useMathGame();
   const [showConfetti, setShowConfetti] = useState(true);
   const [windowSize, setWindowSize] = useState({
@@ -128,12 +132,23 @@ const GameOver = () => {
           </div>
         </div>
         
-        <button
-          onClick={restartGame}
-          className="w-full py-3 sm:py-4 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg sm:text-xl shadow-md hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105"
-        >
-          Play Again
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button
+            onClick={restartGame}
+            className="flex-1 py-3 sm:py-4 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg sm:text-xl shadow-md hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105"
+          >
+            Play Again
+          </button>
+          
+          {onContinue && (
+            <button
+              onClick={onContinue}
+              className="flex-1 py-3 sm:py-4 rounded-lg bg-gradient-to-r from-green-600 to-teal-600 text-white font-bold text-lg sm:text-xl shadow-md hover:from-green-700 hover:to-teal-700 transition-all transform hover:scale-105"
+            >
+              Next Game
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
