@@ -47,8 +47,8 @@ const GameSquare: React.FC<GameSquareProps> = ({ color, value, onClick, isSelect
           )
         )}
         
-        {/* Number display - increased font size */}
-        <span className="text-white text-3xl sm:text-4xl md:text-5xl font-bold drop-shadow-md">
+        {/* Number display - adjusted font size */}
+        <span className="text-white text-2xl sm:text-3xl md:text-4xl font-bold drop-shadow-md">
           {value}
         </span>
       </div>

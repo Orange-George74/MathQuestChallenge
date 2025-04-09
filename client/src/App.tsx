@@ -15,6 +15,9 @@ function App() {
     initializeAudio();
   }, [initializeAudio]);
 
+  // Log the current game phase to debug
+  console.log("Current game phase:", gamePhase);
+  
   return (
     <div className="min-h-screen w-full bg-[#aa7c59] overflow-y-auto" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")' }}>
       <div className="container mx-auto p-3 sm:p-4 pb-8 sm:pb-12">
@@ -72,9 +75,10 @@ function App() {
 
                 <Scoreboard />
                 
+                {/* Make "How to Play" section more prominent */}
                 {gamePhase === 'ready' && (
-                  <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mt-4">
-                    <h2 className="text-lg sm:text-xl font-bold text-blue-800 mb-3 sm:mb-4">How to Play</h2>
+                  <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mt-4 border-2 border-blue-300">
+                    <h2 className="text-lg sm:text-xl font-bold text-blue-800 mb-3 sm:mb-4 text-center">How to Play</h2>
                     <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
                       Solve the math problem in the blue square by clicking on the correct answer.
                       Find answers in the colored squares around the problem.
