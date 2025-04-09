@@ -17,18 +17,19 @@ const MathProblem: React.FC<MathProblemProps> = ({ problem, round }) => {
         minHeight: '80px'
       }}
     >
-      {/* Problem display - fixed font size */}
+      {/* Problem display - adaptive font size based on problem length */}
       <div 
         className="font-bold text-white text-center px-1 drop-shadow-md"
         style={{
-          fontSize: '2rem',
-          lineHeight: '1.2',
+          fontSize: problem.length > 8 ? '1.75rem' : '2.25rem', // Smaller font for longer problems
+          lineHeight: '1',
           fontWeight: 'bold',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center'
+          justifyContent: 'center',
+          whiteSpace: 'nowrap' // Prevent line breaks
         }}
       >
         {problem}

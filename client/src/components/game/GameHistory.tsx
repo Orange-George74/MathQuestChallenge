@@ -1,5 +1,5 @@
 import React from 'react';
-import { useMathGame, type GameResult } from '@/lib/stores/useMathGame';
+import { useMathGame } from '@/lib/stores/useMathGame';
 
 // Define the 5 games in the series
 const GAME_TYPES = [
@@ -14,8 +14,8 @@ const GameHistory: React.FC = () => {
   // Get actual game history from the store
   const { gameHistory } = useMathGame();
   
-  // Get the total score from completed Colorful Challenge games
-  const colorfulChallengeTotal = gameHistory.reduce((total, game) => total + game.score, 0);
+  // Only get the most recent score (not cumulative)
+  const latestScore = gameHistory.length > 0 ? gameHistory[0].score : 0;
 
   return (
     <div className="bg-white rounded-lg shadow-lg p-3 sm:p-6">
@@ -45,7 +45,7 @@ const GameHistory: React.FC = () => {
               {gameType.name}
             </div>
             <div className="text-gray-700 text-right font-bold text-sm sm:text-base">
-              {gameType.id === 'colorful' && gameHistory.length > 0 ? colorfulChallengeTotal : '-'}
+              {gameType.id === 'colorful' && gameHistory.length > 0 ? latestScore : '-'}
             </div>
           </div>
         </div>
@@ -56,13 +56,13 @@ const GameHistory: React.FC = () => {
         <div className="grid grid-cols-2 gap-2 sm:gap-4">
           <div className="text-blue-800 font-bold text-sm sm:text-base">Total Series Score:</div>
           <div className="text-blue-800 font-bold text-right text-sm sm:text-base">
-            {colorfulChallengeTotal} / 500
+            {latestScore} / 500
           </div>
         </div>
         <div className="mt-1 sm:mt-2 bg-gray-200 rounded-full h-2">
           <div 
             className="bg-blue-600 h-2 rounded-full" 
-            style={{ width: `${Math.min(100, (colorfulChallengeTotal / 500) * 100)}%` }}
+            style={{ width: `${Math.min(100, (latestScore / 500) * 100)}%` }}
           ></div>
         </div>
       </div>
