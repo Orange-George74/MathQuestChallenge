@@ -7,8 +7,35 @@ const SystemSelection: React.FC = () => {
   const { playHitSound } = useAudioStore();
   
   const handleSystemSelect = (system: MeasurementSystem) => {
-    playHitSound();
-    selectSystem(system);
+    try {
+      // Play sound effect (with error handling)
+      try {
+        playHitSound();
+      } catch (soundError) {
+        console.error("Error playing sound:", soundError);
+      }
+      
+      // Select the measurement system (using the store function)
+      if (system !== 'metric' && system !== 'imperial') {
+        console.error(`Invalid system: ${system}, defaulting to metric`);
+        system = 'metric';
+      }
+      
+      console.log(`Selecting measurement system: ${system}`);
+      selectSystem(system);
+    } catch (error) {
+      console.error("Error in handleSystemSelect:", error);
+      
+      // Direct store update as fallback
+      useMeasurementShowdown.setState({
+        selectedSystem: system,
+        gamePhase: 'playing',
+        currentRound: 1,
+        correct: 0,
+        incorrect: 0,
+        score: 0
+      });
+    }
   };
   
   return (

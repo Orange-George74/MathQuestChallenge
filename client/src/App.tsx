@@ -96,8 +96,16 @@ function App() {
     } else if (activeGame === 'challengeMania') {
       startMania();
     } else {
-      // For Measurement Showdown, go to unit selection phase
-      useMeasurementShowdown.setState({ gamePhase: 'unit-selection' });
+      // For Measurement Showdown, go to unit selection phase first
+      resetMeasurement(); // Reset first to clear any previous state
+      // Use the proper setState method through the store reference
+      useMeasurementShowdown.setState({ 
+        gamePhase: 'unit-selection',
+        currentRound: 1,
+        correct: 0,
+        incorrect: 0,
+        score: 0
+      });
     }
   };
   

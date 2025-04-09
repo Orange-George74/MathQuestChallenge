@@ -8,6 +8,6 @@ interface GameSelectorState {
 }
 
 export const useGameSelector = create<GameSelectorState>((set) => ({
-  activeGame: 'colorfulChallenge', // Default to the first game
+  activeGame: 'measurementShowdown', // Default to Measurement Showdown for now
   setActiveGame: (game) => set({ activeGame: game }),
 }));
