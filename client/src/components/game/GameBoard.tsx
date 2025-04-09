@@ -104,7 +104,7 @@ const GameBoard = () => {
   }, [answers]);
 
   return (
-    <div className="relative mx-auto">
+    <div className="relative mx-auto w-full max-w-lg">
       {/* Correct answer feedback overlay */}
       {showCorrect && <CorrectFeedback />}
       
@@ -119,7 +119,7 @@ const GameBoard = () => {
           </div>
           
           {/* Game grid */}
-          <div className="grid grid-cols-3 grid-rows-3 gap-1 justify-center">
+          <div className="grid grid-cols-3 grid-rows-3 gap-1 justify-center w-full">
             {Array.from({ length: 9 }).map((_, index) => {
               const isCenter = index === 4;
               

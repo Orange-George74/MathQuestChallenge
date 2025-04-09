@@ -16,18 +16,18 @@ function App() {
   }, [initializeAudio]);
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#aa7c59]" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")' }}>
-      <div className="container mx-auto p-4">
-        <div className="flex justify-between items-center mb-4">
+    <div className="min-h-screen w-full bg-[#aa7c59] overflow-auto" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")' }}>
+      <div className="container mx-auto p-4 pb-16">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
           <div>
-            <h1 className="text-4xl font-bold text-blue-800 font-nunito">
-              MathQuest: The Colorful Challenge <span className="text-orange-500 text-2xl">1/5</span>
+            <h1 className="text-3xl sm:text-4xl font-bold text-blue-800 font-nunito">
+              MathQuest: The Colorful Challenge <span className="text-orange-500 text-xl sm:text-2xl">1/5</span>
             </h1>
-            <p className="text-orange-500 font-bold text-xl">Orange Web3 Classroom</p>
+            <p className="text-orange-500 font-bold text-lg sm:text-xl">Orange Web3 Classroom</p>
           </div>
           <button
             onClick={toggleMute}
-            className="p-3 rounded-full bg-purple-200/90 hover:bg-purple-300/90 transition-colors shadow-md"
+            className="p-3 rounded-full bg-purple-200/90 hover:bg-purple-300/90 transition-colors shadow-md self-end sm:self-auto"
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
@@ -45,7 +45,7 @@ function App() {
           </button>
         </div>
 
-        <main className="flex flex-col md:flex-row gap-4 items-start">
+        <main className="flex flex-col lg:flex-row gap-4 items-start">
           {gamePhase === 'ended' ? (
             <GameOver />
           ) : (
