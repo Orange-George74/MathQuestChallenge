@@ -181,7 +181,23 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
     
     // Determine the measurement type based on the predefined mixed sequence
     // This gives us 4 length, 3 weight, 3 volume problems but in a mixed order
-    const type = PROBLEM_TYPE_SEQUENCE[round - 1];
+    // Add extra safeguards to handle any invalid index access
+    const typeIndex = round - 1;
+    let type: MeasurementType;
+    
+    if (typeIndex >= 0 && typeIndex < PROBLEM_TYPE_SEQUENCE.length) {
+      type = PROBLEM_TYPE_SEQUENCE[typeIndex];
+    } else {
+      // Fallback to a safe type if index is out of bounds
+      console.error(`Invalid type index: ${typeIndex}, falling back to 'length'`);
+      type = 'length';
+    }
+    
+    // Double check that type is a valid measurement type
+    if (type !== 'length' && type !== 'weight' && type !== 'volume') {
+      console.error(`Invalid type: ${type}, falling back to 'length'`);
+      type = 'length';
+    }
     
     // Get the appropriate units table based on the selected system
     const unitsTable = system === 'metric' ? METRIC_UNITS[type] : IMPERIAL_UNITS[type];
@@ -370,6 +386,16 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
       
       // Generate a new problem based on current round and selected system
       const problem = generateMeasurementProblem(safeRound, safeSystem);
+      
+      // Log the full problem for debugging
+      console.log(`Problem for round ${safeRound}:`, {
+        fromValue: problem.fromValue,
+        fromUnit: problem.fromUnit,
+        toUnit: problem.toUnit,
+        type: problem.type,
+        visual: problem.visual,
+        correctAnswer: problem.correctAnswer
+      });
       
       // Validate the problem object
       if (!problem || typeof problem !== 'object' || 
