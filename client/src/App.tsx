@@ -19,6 +19,7 @@ import ChallengeManiaOver from "./components/challengeMania/ChallengeManiaOver";
 import MeasurementShowdownBoard from "./components/measurementShowdown/MeasurementShowdownBoard";
 import MeasurementShowdownScoreboard from "./components/measurementShowdown/MeasurementShowdownScoreboard";
 import MeasurementShowdownOver from "./components/measurementShowdown/MeasurementShowdownOver";
+import SystemSelection from "./components/measurementShowdown/SystemSelection";
 
 import GameHistory from "./components/game/GameHistory";
 
@@ -95,7 +96,8 @@ function App() {
     } else if (activeGame === 'challengeMania') {
       startMania();
     } else {
-      startMeasurement();
+      // For Measurement Showdown, go to unit selection phase
+      useMeasurementShowdown.setState({ gamePhase: 'unit-selection' });
     }
   };
   
@@ -159,6 +161,8 @@ function App() {
                       START GAME
                     </button>
                   </div>
+                ) : gamePhase === 'unit-selection' && activeGame === 'measurementShowdown' ? (
+                  <SystemSelection />
                 ) : (
                   activeGame === 'colorfulChallenge' ? (
                     <GameBoard />
@@ -225,20 +229,34 @@ function App() {
                     ) : (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          In this game, you'll be presented with measurement conversion problems.
-                          Each problem shows a value with one unit of measurement that needs to be
-                          converted to another unit.
+                          Test your knowledge of different measurement units! First, choose between
+                          the Metric or Imperial system. Then, convert values between different units.
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Your task is to select the correct converted value from the four options provided.
+                          Each correct answer earns 10 points. Each incorrect answer costs 5 points.
+                          Try to get the highest score!
                         </p>
-                        <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm sm:text-base">
-                          <li>Problems 1-2: Length conversions</li>
-                          <li>Problems 3-4: Weight conversions</li>
-                          <li>Problems 5-6: Volume conversions</li>
-                          <li>Problems 7-8: Time conversions</li>
-                          <li>Problems 9-10: Temperature conversions</li>
-                        </ul>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+                          <div className="bg-blue-50 p-2 rounded">
+                            <h3 className="font-bold text-blue-700 text-sm mb-1">Metric System</h3>
+                            <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
+                              <li>Length: km, m, cm, mm</li>
+                              <li>Weight: t, kg, g, mg</li>
+                              <li>Volume: L, dL, cL, mL</li>
+                            </ul>
+                          </div>
+                          <div className="bg-purple-50 p-2 rounded">
+                            <h3 className="font-bold text-purple-700 text-sm mb-1">Imperial System</h3>
+                            <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
+                              <li>Length: mi, yd, ft, in</li>
+                              <li>Weight: lb, oz</li>
+                              <li>Volume: gal, qt, pt, cup</li>
+                            </ul>
+                          </div>
+                        </div>
+                        <p className="text-sm sm:text-base font-semibold text-gray-700">
+                          Game includes 10 rounds: 4 length problems, 3 weight problems, and 3 volume problems.
+                        </p>
                       </>
                     )}
                   </div>

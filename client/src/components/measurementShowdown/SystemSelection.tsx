@@ -1,0 +1,58 @@
+import React from 'react';
+import { MeasurementSystem, useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
+import { useAudioStore } from '@/lib/stores/useAudioStore';
+
+const SystemSelection: React.FC = () => {
+  const { selectSystem } = useMeasurementShowdown();
+  const { playHitSound } = useAudioStore();
+  
+  const handleSystemSelect = (system: MeasurementSystem) => {
+    playHitSound();
+    selectSystem(system);
+  };
+  
+  return (
+    <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mb-4">
+      <h2 className="text-xl sm:text-2xl font-bold text-blue-800 mb-4 text-center">
+        Choose Your Measurement System
+      </h2>
+      
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <button
+          onClick={() => handleSystemSelect('metric')}
+          className="bg-gradient-to-r from-green-500 to-blue-500 text-white p-6 rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
+        >
+          <h3 className="text-xl font-bold mb-2">Metric System</h3>
+          <div className="flex flex-col space-y-2 text-sm mb-3">
+            <div>Length: km, m, cm, mm</div>
+            <div>Weight: t, kg, g, mg</div>
+            <div>Volume: L, mL, dL, cL</div>
+          </div>
+          <p className="text-green-100 text-xs">Used in most countries worldwide</p>
+        </button>
+        
+        <button
+          onClick={() => handleSystemSelect('imperial')}
+          className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white p-6 rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
+        >
+          <h3 className="text-xl font-bold mb-2">Imperial System</h3>
+          <div className="flex flex-col space-y-2 text-sm mb-3">
+            <div>Length: mi, yd, ft, in</div>
+            <div>Weight: lb, oz</div>
+            <div>Volume: gal, qt, pt, cup</div>
+          </div>
+          <p className="text-purple-100 text-xs">Used in the United States</p>
+        </button>
+      </div>
+      
+      <div className="text-center text-gray-600 text-sm">
+        <p>
+          Each game consists of 10 rounds of measurement conversions:<br />
+          4 length problems, 3 weight problems, and 3 volume problems
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default SystemSelection;

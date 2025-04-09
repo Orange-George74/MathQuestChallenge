@@ -14,28 +14,28 @@ const MeasurementAnswerOption: React.FC<MeasurementAnswerOptionProps> = ({
   unit,
   onClick,
   isSelected = false,
-  isCorrect = false
+  isCorrect
 }) => {
-  // Animation classes for correct/incorrect feedback
-  const animationClass = isSelected
-    ? isCorrect
-      ? 'animate-bounce-once scale-105'
-      : 'animate-shake'
-    : '';
+  // Base styles for the answer option
+  let baseClasses = "flex items-center justify-center w-full py-3 px-4 rounded-lg text-lg font-bold transition-all shadow-md cursor-pointer transform hover:scale-105";
+  
+  // Determine the styles based on selection and correctness state
+  let buttonClasses = cn(
+    baseClasses,
+    isSelected && isCorrect === undefined
+      ? "bg-blue-200 text-blue-800 border-2 border-blue-400" // Just selected, no feedback yet
+      : isSelected && isCorrect === true
+      ? "bg-green-200 text-green-800 border-2 border-green-500" // Selected and correct
+      : isSelected && isCorrect === false
+      ? "bg-red-200 text-red-800 border-2 border-red-500" // Selected and incorrect
+      : "bg-white text-gray-800 hover:bg-gray-50" // Default state
+  );
 
   return (
-    <button
+    <button 
+      className={buttonClasses}
       onClick={onClick}
-      className={cn(
-        "p-4 rounded-lg shadow-md font-bold text-xl transition-all",
-        "transform hover:scale-105 active:scale-95",
-        isSelected
-          ? isCorrect
-            ? "bg-green-500 text-white"
-            : "bg-red-500 text-white"
-          : "bg-purple-500 text-white hover:bg-purple-600",
-        animationClass
-      )}
+      disabled={isCorrect !== undefined}
     >
       {value} {unit}
     </button>

@@ -1,0 +1,82 @@
+Measurement Showdown is an interactive educational game designed for kids to learn about comparing different measurement units. Players can choose between metric and imperial systems to engage in fun challenges that test their understanding of length, weight, and volume. Each comparison is accompanied by colorful comic-style images, helping to visualize the concepts. The game promotes quick thinking and reinforces measurement skills in an enjoyable way!
+
+How to play:
+Player can choose between two modes: metric and imperial system prior starting the game. 
+Depending on which system they choose in first menu they play with untis seen below.
+Game would last 10 rounds, 4 lenght test, 3 mweight and 3 volume.  Each correct answer gets 10 points, wrong selection is -5 points, can also go under 0 if too many wrong answers. Final score would go into score board. 
+
+
+Metric Mode:
+
+
+Length Comparisons: 
+
+Kilometers (km) vs. Meters (m)
+
+Meters (m) vs. Centimeters (cm)
+
+Centimeters (cm) vs. Millimeters (mm)
+
+Visual: A cartoon road with signs indicating distances (e.g., a sign for 1 km, another for 500 m).
+
+
+Weight Comparisons: 
+
+Kilograms (kg) vs. Grams (g)
+
+Grams (g) vs. Milligrams (mg)
+
+Metric Tons (t) vs. Kilograms (kg)
+
+Visual: A scale showing a large ball on one side and weights (like kg and lbs) on the other.
+
+
+Volume Comparisons: 
+
+Liters (L) vs. Milliliters (mL)
+
+Deciliters (dL) vs. Centiliters (cL)
+
+Hectoliters (hL) vs. Liters (L)
+
+Visual: A cartoon bottle with measurement markers on the side (e.g., labeled for 1 L, 500 mL).
+
+
+
+
+Imperial Mode:
+
+
+Length Comparisons: 
+
+Miles vs. Yards (yd)
+
+Yards (yd) vs. Feet (ft)
+
+Feet (ft) vs. Inches (in)
+
+Visual: A measuring tape or a road with mile markers.
+
+
+Weight Comparisons: 
+
+Pounds (lbs) vs. Ounces (oz)
+
+Ounces (oz) vs. Grams (g) (optional for familiarity)
+
+Visual: A cartoon weight scale with various weights.
+
+
+Volume Comparisons: 
+
+Gallons (gal) vs. Quarts (qt)
+
+Quarts (qt) vs. Pints (pt)
+
+Pints (pt) vs. Cups
+
+Visual: A pitcher filled with liquid with measurement markings.
+
+Implement sound effects and background music to enhance the gaming experience since we have all from previous games already in the files.
+Use simple graphics with each problem presenting selected unit - with volume use cups, bottle etc, with lenght road, ruler etc andwith weight some products that fits into this category. 
+Game would last 10 rounds, 4 lenght test, 3 mweight and 3 volume. Each correct answer gets 10 points, wrong selection is -5 points, can also go under 0 if too many wrong answers. Final score would go into score board. 

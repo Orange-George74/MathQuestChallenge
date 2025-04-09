@@ -1,99 +1,86 @@
 import React, { useState, useEffect } from 'react';
 import { useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
-import MeasurementProblemDisplay from '@/components/measurementShowdown/MeasurementProblemDisplay';
-import MeasurementAnswerOption from '@/components/measurementShowdown/MeasurementAnswerOption';
-import IncorrectFeedback from '@/components/ui/IncorrectFeedback';
-import CorrectFeedback from '@/components/ui/CorrectFeedback';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
+import MeasurementProblemDisplay from './MeasurementProblemDisplay';
+import MeasurementAnswerOption from './MeasurementAnswerOption';
+import CorrectFeedback from '../ui/CorrectFeedback';
+import IncorrectFeedback from '../ui/IncorrectFeedback';
+import SystemSelection from './SystemSelection';
 
-const MeasurementShowdownBoard = () => {
+const MeasurementShowdownBoard: React.FC = () => {
   const { 
-    gamePhase, 
-    currentRound, 
-    problem, 
-    answers, 
-    selectAnswer 
+    gamePhase,
+    problem,
+    answers,
+    selectAnswer
   } = useMeasurementShowdown();
   
-  const { playSuccessSound, playHitSound } = useAudioStore();
+  const { playHitSound, playSuccessSound } = useAudioStore();
   
-  const [showIncorrect, setShowIncorrect] = useState(false);
-  const [showCorrect, setShowCorrect] = useState(false);
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [isLastAnswerCorrect, setIsLastAnswerCorrect] = useState<boolean>(false);
-
+  // Local state to track selection and feedback
+  const [selectedAnswerIndex, setSelectedAnswerIndex] = useState<number | null>(null);
+  const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const [showFeedback, setShowFeedback] = useState(false);
+  
+  // Reset local state when a new problem is presented
+  useEffect(() => {
+    setSelectedAnswerIndex(null);
+    setIsCorrect(null);
+    setShowFeedback(false);
+  }, [problem]);
+  
   // Handle answer selection
-  const handleAnswerSelect = (answer: number) => {
-    if (gamePhase !== 'playing') return;
+  const handleSelectAnswer = (index: number) => {
+    if (selectedAnswerIndex !== null) return; // Prevent multiple selections
     
-    const isCorrect = answer === problem.correctAnswer;
+    const selectedValue = answers[index];
+    const correct = Math.abs(selectedValue - problem.correctAnswer) < 0.01; // Allow small rounding differences
     
-    // Set selection and correctness state
-    setSelectedAnswer(answer);
-    setIsLastAnswerCorrect(isCorrect);
+    setSelectedAnswerIndex(index);
+    setIsCorrect(correct);
+    setShowFeedback(true);
     
-    if (isCorrect) {
-      // Play success sound and show correct feedback
+    // Play appropriate sound
+    if (correct) {
       playSuccessSound();
-      setShowCorrect(true);
-      
-      // Wait for animation then move to next question
-      setTimeout(() => {
-        selectAnswer(true);
-        setSelectedAnswer(null);
-        setIsLastAnswerCorrect(false);
-        setShowCorrect(false);
-      }, 1000);
     } else {
-      // Play hit sound and show incorrect feedback
       playHitSound();
-      setShowIncorrect(true);
-      
-      // Wait for animation then clear selection
-      setTimeout(() => {
-        setSelectedAnswer(null);
-        setIsLastAnswerCorrect(false);
-        setShowIncorrect(false);
-        selectAnswer(false);
-      }, 800);
     }
+    
+    // After a delay, update the game state and proceed
+    setTimeout(() => {
+      selectAnswer(correct);
+      setShowFeedback(false);
+    }, 1500);
   };
-
+  
+  // Show system selection screen if in that phase
+  if (gamePhase === 'unit-selection') {
+    return <SystemSelection />;
+  }
+  
   return (
-    <div className="relative mx-auto">
-      {/* Correct answer feedback overlay */}
-      {showCorrect && <CorrectFeedback />}
+    <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mb-4 relative overflow-hidden">
+      {/* Visual feedback overlays */}
+      {showFeedback && isCorrect && <CorrectFeedback />}
+      {showFeedback && !isCorrect && <IncorrectFeedback />}
       
-      {/* Incorrect answer feedback overlay */}
-      {showIncorrect && <IncorrectFeedback />}
+      {/* Problem display */}
+      <MeasurementProblemDisplay problem={problem} />
       
-      {gamePhase === 'playing' && (
-        <>
-          {/* Round display */}
-          <div className="bg-white/90 rounded-lg p-2 mb-4 text-center shadow-md w-full">
-            <span className="font-bold text-blue-600">Round {currentRound}/10</span>
-          </div>
-          
-          {/* Problem display */}
-          <div className="mb-6">
-            <MeasurementProblemDisplay problem={problem} />
-          </div>
-          
-          {/* Answer options */}
-          <div className="grid grid-cols-2 gap-4">
-            {answers.map((answer, index) => (
-              <MeasurementAnswerOption
-                key={`answer-${index}`}
-                value={answer}
-                onClick={() => handleAnswerSelect(answer)}
-                isSelected={selectedAnswer === answer}
-                isCorrect={isLastAnswerCorrect && selectedAnswer === answer}
-                unit={problem.toUnit}
-              />
-            ))}
-          </div>
-        </>
-      )}
+      {/* Answer options */}
+      <div className="grid grid-cols-2 gap-3">
+        {answers.map((value, index) => (
+          <MeasurementAnswerOption
+            key={index}
+            value={value}
+            unit={problem.toUnit}
+            onClick={() => handleSelectAnswer(index)}
+            isSelected={selectedAnswerIndex === index}
+            isCorrect={selectedAnswerIndex === index && isCorrect !== null ? (isCorrect === true) : undefined}
+          />
+        ))}
+      </div>
     </div>
   );
 };
