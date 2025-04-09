@@ -70,9 +70,17 @@ const MeasurementShowdownBoard: React.FC = () => {
       }
       
       // After a delay, update the game state and proceed
+      // Use a try/catch inside the timeout to prevent crashes
       setTimeout(() => {
-        selectAnswer(correct);
-        setShowFeedback(false);
+        try {
+          console.log(`Sending answer feedback to game state: ${correct ? 'correct' : 'incorrect'}`);
+          selectAnswer(correct);
+          setShowFeedback(false);
+        } catch (error) {
+          console.error("Error updating game after answer selection:", error);
+          // Don't let the error propagate and crash the game
+          setShowFeedback(false);
+        }
       }, 1500);
     } catch (error) {
       console.error("Error in handleSelectAnswer:", error);

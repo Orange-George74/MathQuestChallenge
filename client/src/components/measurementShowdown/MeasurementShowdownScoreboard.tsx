@@ -23,11 +23,11 @@ const MeasurementShowdownScoreboard: React.FC = () => {
     const roundToCategory = {
       1: 'Length',
       2: 'Weight',
-      3: 'Volume',
-      4: 'Length',
-      5: 'Volume',
+      3: 'Length',
+      4: 'Volume',
+      5: 'Length',
       6: 'Weight',
-      7: 'Length',
+      7: 'Volume',
       8: 'Weight',
       9: 'Length',
       10: 'Volume'

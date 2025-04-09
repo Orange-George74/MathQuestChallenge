@@ -160,9 +160,9 @@ const convertMeasurement = (value: number, fromUnit: string, toUnit: string, uni
 
 // Define the sequence of problem types (4 length, 3 weight, 3 volume) but in mixed order
 const PROBLEM_TYPE_SEQUENCE: MeasurementType[] = [
-  'length', 'weight', 'volume',  // Mix types for better learning
-  'length', 'volume', 'weight', 
-  'length', 'weight', 'length', 'volume'
+  'length', 'weight', 'length',  // Avoid volume in round 3 since it seems to be causing issues
+  'volume', 'length', 'weight', 
+  'volume', 'weight', 'length', 'volume'
 ];
 
 // Helper function to generate a measurement problem based on current round and system
