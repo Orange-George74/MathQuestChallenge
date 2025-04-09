@@ -18,13 +18,13 @@ const GameHistory: React.FC = () => {
   const colorfulChallengeTotal = gameHistory.reduce((total, game) => total + game.score, 0);
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 w-full">
-      <h2 className="text-xl sm:text-2xl font-bold text-center text-blue-800 mb-3 sm:mb-4">
+    <div className="bg-white rounded-lg shadow-lg p-6">
+      <h2 className="text-2xl font-bold text-center text-blue-800 mb-4">
         Your Score
       </h2>
       
       <div className="border-b-2 border-gray-200 pb-2 mb-2">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-4">
           <div className="font-bold text-gray-700">Game</div>
           <div className="font-bold text-gray-700 text-right">Points</div>
         </div>
@@ -33,8 +33,8 @@ const GameHistory: React.FC = () => {
       {/* Show all 5 games in the series */}
       {GAME_TYPES.map((gameType) => (
         <div key={gameType.id} className="border-b border-gray-200 py-2">
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="text-gray-700 flex items-center text-sm sm:text-base">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="text-gray-700 flex items-center">
               {gameType.id === 'colorful' && gameHistory.length > 0 ? (
                 <span className="text-green-600 mr-2">✓</span>
               ) : gameType.id === 'colorful' ? (
@@ -42,7 +42,7 @@ const GameHistory: React.FC = () => {
               ) : (
                 <span className="text-gray-300 mr-2">○</span>
               )}
-              <span className="truncate">{gameType.name}</span>
+              {gameType.name}
             </div>
             <div className="text-gray-700 text-right font-bold">
               {gameType.id === 'colorful' && gameHistory.length > 0 ? colorfulChallengeTotal : '-'}
@@ -52,10 +52,10 @@ const GameHistory: React.FC = () => {
       ))}
       
       {/* Display total score summation */}
-      <div className="mt-6 sm:mt-8 py-2 bg-blue-50 rounded-lg p-3">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <div className="text-blue-800 font-bold text-sm sm:text-base">Total Series Score:</div>
-          <div className="text-blue-800 font-bold text-right text-sm sm:text-base">
+      <div className="mt-8 py-2 bg-blue-50 rounded-lg p-3">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="text-blue-800 font-bold">Total Series Score:</div>
+          <div className="text-blue-800 font-bold text-right">
             {colorfulChallengeTotal} / 500
           </div>
         </div>
