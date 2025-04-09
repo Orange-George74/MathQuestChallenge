@@ -1,6 +1,7 @@
 import React from 'react';
 import { useMathGame } from '@/lib/stores/useMathGame';
 import { useChallengeMania } from '@/lib/stores/useChallengeMania';
+import { useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
 import { useGameSelector } from '@/lib/stores/useGameSelector';
 
 // Define the 5 games in the series
@@ -16,19 +17,23 @@ const GameHistory: React.FC = () => {
   // Get current active game
   const { activeGame } = useGameSelector();
   
-  // Get history from both games
+  // Get history from all three games
   const { gameHistory: colorfulHistory } = useMathGame();
   const { gameHistory: maniaHistory } = useChallengeMania();
+  const { gameHistory: measurementHistory } = useMeasurementShowdown();
   
   // Get the appropriate score based on active game
   const latestScore = activeGame === 'colorfulChallenge'
     ? (colorfulHistory.length > 0 ? colorfulHistory[0].score : 0)
-    : (maniaHistory.length > 0 ? maniaHistory[0].score : 0);
+    : activeGame === 'challengeMania'
+    ? (maniaHistory.length > 0 ? maniaHistory[0].score : 0)
+    : (measurementHistory.length > 0 ? measurementHistory[0].score : 0);
     
-  // Calculate total score (sum of both games)
+  // Calculate total score (sum of all three games)
   const colorfulScore = colorfulHistory.length > 0 ? colorfulHistory[0].score : 0;
   const maniaScore = maniaHistory.length > 0 ? maniaHistory[0].score : 0;
-  const totalScore = colorfulScore + maniaScore;
+  const measurementScore = measurementHistory.length > 0 ? measurementHistory[0].score : 0;
+  const totalScore = colorfulScore + maniaScore + measurementScore;
 
   return (
     <div className="bg-white rounded-lg shadow-lg p-3 sm:p-6">
@@ -55,7 +60,8 @@ const GameHistory: React.FC = () => {
                 <span className="text-blue-500 mr-1 sm:mr-2">→</span>
               ) : /* Completed games get green checkmark */
               (gameType.id === 'colorful' && colorfulHistory.length > 0) ||
-              (gameType.id === 'mania' && maniaHistory.length > 0) ? (
+              (gameType.id === 'mania' && maniaHistory.length > 0) ||
+              (gameType.id === 'measurement' && measurementHistory.length > 0) ? (
                 <span className="text-green-600 mr-1 sm:mr-2">✓</span>
               ) : (
                 <span className="text-gray-300 mr-1 sm:mr-2">○</span>
@@ -66,7 +72,9 @@ const GameHistory: React.FC = () => {
               {gameType.id === 'colorful' && colorfulHistory.length > 0 ? 
                 colorfulHistory[0].score : 
                gameType.id === 'mania' && maniaHistory.length > 0 ? 
-                maniaHistory[0].score : 
+                maniaHistory[0].score :
+               gameType.id === 'measurement' && measurementHistory.length > 0 ?
+                measurementHistory[0].score :
                 '-'}
             </div>
           </div>

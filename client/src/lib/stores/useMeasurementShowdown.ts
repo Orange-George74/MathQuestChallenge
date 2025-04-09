@@ -357,44 +357,59 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       const roundNumbersAvoidance = Math.random() < 0.5; // 50% chance to avoid very round numbers
       
       if (type === 'length') {
+        // Avoid consistently using specific numbers (like 5) for more variety
         if (roundNumbersAvoidance) {
-          // Generate non-round numbers like 3, 7, etc. instead of 5, 10, etc.
-          const nonRoundOptions = [1, 2, 3, 4, 6, 7, 8, 9];
+          // Generate non-round numbers, specifically avoiding 5
+          const nonRoundOptions = [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12];
           fromValue = nonRoundOptions[Math.floor(Math.random() * nonRoundOptions.length)];
         } else {
-          fromValue = Math.floor(Math.random() * 9) + 1; // 1-9
+          // Add more variety for whole numbers, but avoid 5
+          fromValue = Math.floor(Math.random() * 12) + 1; // 1-12
+          // Skip the number 5 if it comes up (to avoid overusing it)
+          if (fromValue === 5) {
+            fromValue = (fromValue + Math.floor(Math.random() * 5) + 1) % 12 + 1;
+          }
         }
       } else if (type === 'weight') {
         if (roundNumbersAvoidance) {
-          // Values like 1.5, 2.5, 3.25 etc.
-          const baseValue = Math.floor(Math.random() * 4) + 1; // 1-4
-          const fraction = [0.5][Math.floor(Math.random() * 1)]; // Just use 0.5 for simplicity
-          fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
+          // Values like 1.5, 2.5, 3.25 etc., avoiding 5 as base value
+          const baseOptions = [1, 2, 3, 4, 6, 7, 8];
+          const baseValue = baseOptions[Math.floor(Math.random() * baseOptions.length)];
+          const fraction = [0.25, 0.33, 0.5, 0.67, 0.75][Math.floor(Math.random() * 5)];
+          fromValue = baseValue + (Math.random() > 0.4 ? fraction : 0);
         } else {
-          fromValue = Math.floor(Math.random() * 5) + 1; // 1-5
+          // More varied options, avoid 5
+          const weightOptions = [1, 2, 3, 4, 6, 7, 8];
+          fromValue = weightOptions[Math.floor(Math.random() * weightOptions.length)];
         }
       } else { // volume
         if (roundNumbersAvoidance) {
-          // Non-round volumes like 1.5, 2.5, etc.
-          const baseValue = Math.floor(Math.random() * 7) + 1; // 1-7
-          const fraction = [0.5][Math.floor(Math.random() * 1)]; // Just use 0.5 for simplicity
-          fromValue = baseValue + (Math.random() > 0.5 ? fraction : 0);
+          // Non-round volumes with more variety
+          const baseOptions = [1, 2, 3, 4, 6, 7, 8];
+          const baseValue = baseOptions[Math.floor(Math.random() * baseOptions.length)];
+          const fraction = [0.25, 0.5, 0.75][Math.floor(Math.random() * 3)];
+          fromValue = baseValue + (Math.random() > 0.4 ? fraction : 0);
         } else {
-          fromValue = Math.floor(Math.random() * 8) + 1; // 1-8
+          // More volume options, avoiding 5
+          const volumeOptions = [1, 2, 3, 4, 6, 7, 8, 9, 10];
+          fromValue = volumeOptions[Math.floor(Math.random() * volumeOptions.length)];
         }
       }
       
       // Special case handling for certain conversions that are tricky for kids
       // We want to ensure these values produce clean, whole number answers
       if (fromUnit === 'm' && toUnit === 'km') {
-        // For m to km, use multiples of 1000
-        fromValue = Math.floor(Math.random() * 5 + 1) * 1000; // 1000, 2000, 3000, 4000, 5000
+        // For m to km, use multiples of 1000, avoiding 5000
+        const kmOptions = [1, 2, 3, 4, 6, 7, 8]; // Avoid using 5
+        fromValue = kmOptions[Math.floor(Math.random() * kmOptions.length)] * 1000; // 1000, 2000, 3000, etc.
       } else if (fromUnit === 'cm' && toUnit === 'm') {
-        // For cm to m, use multiples of 100
-        fromValue = Math.floor(Math.random() * 9 + 1) * 100; // 100, 200, ..., 900
+        // For cm to m, use multiples of 100, avoiding 500
+        const cmOptions = [1, 2, 3, 4, 6, 7, 8, 9]; // Avoid using 5
+        fromValue = cmOptions[Math.floor(Math.random() * cmOptions.length)] * 100; // 100, 200, 300, etc.
       } else if (fromUnit === 'g' && toUnit === 'kg') {
-        // For g to kg, use multiples of 1000
-        fromValue = Math.floor(Math.random() * 5 + 1) * 1000; // 1000, 2000, ..., 5000
+        // For g to kg, use multiples of 1000, avoiding 5000
+        const gOptions = [1, 2, 3, 4, 6, 7, 8]; // Avoid using 5
+        fromValue = gOptions[Math.floor(Math.random() * gOptions.length)] * 1000; // 1000, 2000, 3000, etc.
       }
     }
     
@@ -465,12 +480,12 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
   } catch (error) {
     console.error("Error in generateMeasurementProblem:", error);
     
-    // Return a safe fallback problem
+    // Return a safe fallback problem (avoiding the number 5)
     return {
-      fromValue: 5,
+      fromValue: 4,
       fromUnit: 'm',
       toUnit: 'cm',
-      correctAnswer: 500,
+      correctAnswer: 400,
       type: 'length',
       visual: 'ruler'
     };
@@ -769,16 +784,16 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
     } catch (error) {
       console.error("Error in generateNewProblem:", error);
       
-      // Provide a safe fallback in case of crash
+      // Provide a safe fallback in case of crash (avoiding the number 5)
       const fallbackProblem = {
-        fromValue: 5,
+        fromValue: 4,
         fromUnit: 'm',
         toUnit: 'cm',
-        correctAnswer: 500,
+        correctAnswer: 400,
         type: 'length' as MeasurementType,
         visual: 'ruler'
       };
-      const fallbackAnswers = [500, 50, 100, 5]; 
+      const fallbackAnswers = [400, 40, 4, 4000]; 
       
       set({ problem: fallbackProblem, answers: fallbackAnswers });
       
@@ -826,18 +841,18 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
             }, 100); // Small delay to ensure state update is complete
           } catch (error) {
             console.error("Error generating new problem:", error);
-            // Provide a safe fallback problem
+            // Provide a safe fallback problem (avoiding the number 5)
             const fallbackProblem = {
-              fromValue: 5,
+              fromValue: 4,
               fromUnit: 'm',
               toUnit: 'cm',
-              correctAnswer: 500,
+              correctAnswer: 400,
               type: 'length' as MeasurementType,
               visual: 'ruler'
             };
             set({ 
               problem: fallbackProblem, 
-              answers: [500, 50, 100, 5]
+              answers: [400, 40, 4, 4000]
             });
           }
         } else {
@@ -867,11 +882,14 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
           });
         }
       } else {
-        // Update incorrect count but don't subtract points (more child-friendly)
-        // We'll keep the same score, just track the incorrect answer
+        // Update incorrect count and subtract 5 points as penalty
+        // This makes the help button (which only reduces reward to 5 points) 
+        // a more strategic choice compared to risking a wrong answer
+        const newScore = Math.max(0, score - 5); // Don't go below 0
+        
         set({ 
-          incorrect: incorrect + 1
-          // No change to score
+          incorrect: incorrect + 1,
+          score: newScore
         });
         // No round change, no new problem generation
       }
