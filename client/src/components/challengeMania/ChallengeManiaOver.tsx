@@ -69,19 +69,12 @@ const ChallengeManiaOver: React.FC<ChallengeManiaOverProps> = ({ onContinue }) =
         </div>
       </div>
       
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <button
-          onClick={handleRestart}
-          className="py-3 px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg sm:text-xl shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
-        >
-          Play Again
-        </button>
-        
+      <div className="flex justify-center">
         <button
           onClick={handleContinue}
           className="py-3 px-6 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold text-lg sm:text-xl shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
         >
-          Back to Menu
+          Next Game
         </button>
       </div>
     </div>

@@ -221,11 +221,11 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
     if (type === 'length') {
       // For metric system
       if (system === 'metric') {
-        // Create specific kid-friendly length conversions
+        // Create specific kid-friendly length conversions (avoiding 5s)
         const kidFriendlyConversions = [
-          { from: 'km', to: 'm', values: [1, 2, 5, 10] }, // 1km = 1000m
-          { from: 'm', to: 'cm', values: [1, 2, 5, 10, 50, 100] }, // 1m = 100cm
-          { from: 'cm', to: 'm', values: [100, 200, 500] }  // 100cm = 1m
+          { from: 'km', to: 'm', values: [1, 2, 3, 4, 6, 8, 10] }, // 1km = 1000m (avoid 5km)
+          { from: 'm', to: 'cm', values: [1, 2, 3, 4, 6, 8, 10, 20, 30, 40, 60, 80, 100] }, // 1m = 100cm (avoid 5, 50m)
+          { from: 'cm', to: 'm', values: [100, 200, 300, 400, 600, 800] }  // 100cm = 1m (avoid 500cm)
         ];
         
         // Choose a random conversion
@@ -241,9 +241,9 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       } else {
         // Imperial system
         const kidFriendlyConversions = [
-          { from: 'yd', to: 'ft', values: [1, 2, 5, 10] }, // 1yd = 3ft
-          { from: 'ft', to: 'in', values: [1, 2, 3, 4, 5, 6] }, // 1ft = 12in
-          { from: 'in', to: 'ft', values: [12, 24, 36, 48] }  // 12in = 1ft
+          { from: 'yd', to: 'ft', values: [1, 2, 3, 4, 6, 8, 10] }, // 1yd = 3ft (avoid 5yd)
+          { from: 'ft', to: 'in', values: [1, 2, 3, 4, 6, 8, 9] }, // 1ft = 12in (avoid 5ft)
+          { from: 'in', to: 'ft', values: [12, 24, 36, 48, 60, 72] }  // 12in = 1ft
         ];
         
         const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
@@ -259,9 +259,9 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       // For metric system
       if (system === 'metric') {
         const kidFriendlyConversions = [
-          { from: 'kg', to: 'g', values: [1, 2, 5, 10] }, // 1kg = 1000g
-          { from: 'g', to: 'kg', values: [1000, 2000, 5000] }, // 1000g = 1kg
-          { from: 't', to: 'kg', values: [1, 2, 5] }  // 1t = 1000kg
+          { from: 'kg', to: 'g', values: [1, 2, 3, 4, 6, 8, 10] }, // 1kg = 1000g (avoid 5kg)
+          { from: 'g', to: 'kg', values: [1000, 2000, 3000, 4000, 6000, 8000] }, // 1000g = 1kg (avoid 5000g)
+          { from: 't', to: 'kg', values: [1, 2, 3, 4, 6, 8] }  // 1t = 1000kg (avoid 5t)
         ];
         
         const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
@@ -275,8 +275,8 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       } else {
         // Imperial system
         const kidFriendlyConversions = [
-          { from: 'lb', to: 'oz', values: [1, 2, 5] }, // 1lb = 16oz
-          { from: 'oz', to: 'lb', values: [16, 32, 48] } // 16oz = 1lb
+          { from: 'lb', to: 'oz', values: [1, 2, 3, 4, 6, 8] }, // 1lb = 16oz (avoid 5lb)
+          { from: 'oz', to: 'lb', values: [16, 32, 48, 64, 80] } // 16oz = 1lb
         ];
         
         const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
@@ -292,8 +292,8 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
       // For metric system
       if (system === 'metric') {
         const kidFriendlyConversions = [
-          { from: 'L', to: 'dL', values: [1, 2, 5, 10] }, // 1L = 10dL
-          { from: 'dL', to: 'L', values: [10, 20, 50] } // 10dL = 1L
+          { from: 'L', to: 'dL', values: [1, 2, 3, 4, 6, 8, 10] }, // 1L = 10dL (avoid 5L)
+          { from: 'dL', to: 'L', values: [10, 20, 30, 40, 60, 80] } // 10dL = 1L (avoid 50dL)
         ];
         
         const conversion = kidFriendlyConversions[Math.floor(Math.random() * kidFriendlyConversions.length)];
@@ -427,9 +427,13 @@ const generateMeasurementProblem = (round: number, system: MeasurementSystem): M
         (correctAnswer < 0.1 && correctAnswer > 0) || // Avoid small decimals like 0.01
         (correctAnswer !== Math.round(correctAnswer) && // If it's not a whole number
          Math.abs(correctAnswer - Math.round(correctAnswer)) > 0.1 && // Not close to a whole number 
-         Math.abs(correctAnswer - Math.round(correctAnswer * 10) / 10) > 0.01) // Not a simple decimal like 0.5
+         Math.abs(correctAnswer - Math.round(correctAnswer * 10) / 10) > 0.01) || // Not a simple decimal like 0.5
+        correctAnswer === 5 || // Avoid the specific answer "5"
+        correctAnswer === 50 || // Avoid the specific answer "50" 
+        correctAnswer === 500 || // Avoid the specific answer "500"
+        correctAnswer === 5000 // Avoid the specific answer "5000"
     ) {
-      console.log(`Generated answer (${correctAnswer}) is either too large or not kid-friendly, regenerating`);
+      console.log(`Generated answer (${correctAnswer}) is either too large or contains the number 5, regenerating`);
       // Try again with a more suitable conversion
       return generateMeasurementProblem(round, system);
     }
