@@ -4,6 +4,7 @@ import { useMathGame } from "./lib/stores/useMathGame";
 import { useChallengeMania } from "./lib/stores/useChallengeMania";
 import { useMeasurementShowdown } from "./lib/stores/useMeasurementShowdown";
 import { useShapeSnap } from "./lib/stores/useShapeSnap";
+import { useMathQuest } from "./lib/stores/useMathQuest";
 import { useGameSelector } from "./lib/stores/useGameSelector";
 
 // Colorful Challenge components
@@ -26,6 +27,11 @@ import SystemSelection from "./components/measurementShowdown/SystemSelection";
 import ShapeSnapBoard from "./components/shapeSnap/ShapeSnapBoard";
 import ShapeSnapScoreboard from "./components/shapeSnap/ShapeSnapScoreboard";
 import ShapeSnapOver from "./components/shapeSnap/ShapeSnapOver";
+
+// Math Quest components
+import MathQuestBoard from "./components/mathQuest/MathQuestBoard";
+import MathQuestScoreboard from "./components/mathQuest/MathQuestScoreboard";
+import MathQuestOver from "./components/mathQuest/MathQuestOver";
 
 import GameHistory from "./components/game/GameHistory";
 
