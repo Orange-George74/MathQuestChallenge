@@ -93,11 +93,21 @@ const ShapeSnapBoard: React.FC = () => {
     card => card[problem.matchingCriteria] === problem.matchingValue
   ).length;
 
-  // Verify and fix the home card
+  // Verify and fix the home card - force-ensure it has valid properties
   const verifiedHomeCard = verifyCard(problem.homeCard);
   
-  // Verify and fix all game cards
-  const verifiedCards = problem.cards.map(verifyCard);
+  // Verify and fix all game cards - critical: prevent any empty or invalid cards
+  // Map each card through our verification function and ensure we have exactly 20 cards
+  const verifiedCards = problem.cards
+    .map((card, index) => {
+      // Force add a console log to help with debugging
+      if (!card || !card.type || !card.color) {
+        console.error(`Found invalid card at index ${index}:`, card);
+      }
+      return verifyCard(card);
+    })
+    // Additional filter to ensure no undefined cards after verification
+    .filter(card => !!card);
 
   return (
     <div className="bg-white/90 rounded-xl p-4 shadow-lg">
@@ -139,29 +149,39 @@ const ShapeSnapBoard: React.FC = () => {
       </div>
       
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-        {/* Ensure we render exactly 20 valid cards */}
-        {verifiedCards.slice(0, 20).map(card => (
-          <ShapeCard 
-            key={card.id} 
-            shape={card} 
-            onClick={() => selectCard(card.id)} 
-          />
-        ))}
-        
-        {/* Add default placeholder cards if we have less than 20 */}
-        {Array.from({ length: Math.max(0, 20 - verifiedCards.length) }).map((_, index) => (
-          <ShapeCard 
-            key={`placeholder-${index}`} 
-            shape={{
-              id: 1000 + index,
-              type: 'circle',
-              color: 'blue',
-              dimension: '2d',
-              isSelected: false
-            }}
-            onClick={() => {}} 
-          />
-        ))}
+        {/* CRITICAL FIX: Create exactly 20 valid cards - guarantee each has required properties */}
+        {Array.from({ length: 20 }).map((_, index) => {
+          // Look up the corresponding verified card if it exists
+          const cardData = index < verifiedCards.length 
+            ? verifiedCards[index] 
+            : null;
+          
+          // If we have a valid card, use it; otherwise create a guaranteed placeholder
+          const finalCard: Shape = cardData || {
+            id: 10000 + index,
+            type: 'circle',
+            color: 'blue',
+            dimension: '2d',
+            isSelected: false
+          };
+          
+          // Triple check that the shape has all required properties
+          if (!finalCard.type || !finalCard.color || !finalCard.dimension) {
+            console.error(`Card at position ${index} is missing critical properties, applying emergency fix`);
+            finalCard.type = finalCard.type || 'circle';
+            finalCard.color = finalCard.color || 'blue';
+            finalCard.dimension = finalCard.dimension || '2d';
+          }
+          
+          // Render the card with guaranteed properties
+          return (
+            <ShapeCard 
+              key={finalCard.id || `pos-${index}`}
+              shape={finalCard}
+              onClick={cardData ? () => selectCard(finalCard.id) : undefined}
+            />
+          );
+        })}
       </div>
     </div>
   );

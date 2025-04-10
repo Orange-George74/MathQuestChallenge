@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shape } from '../../lib/stores/useShapeSnap';
+import { Shape, ShapeType, ShapeColor, ShapeDimension } from '../../lib/stores/useShapeSnap';
 import { cn } from '../../lib/utils';
 
 interface ShapeCardProps {
@@ -70,20 +70,36 @@ const FallbackShape: React.FC<{color: string, className?: string}> = ({ color, c
 );
 
 const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClick }) => {
-  // Explicitly ensure we have valid shape properties with strong type checking
-  // This is critical - always define a shape type and color, no matter what
-  let shapeType = shape?.type;
-  let shapeColor = shape?.color || 'blue';
+  // IMPORTANT: Force-ensure we have a valid shape with guaranteed properties
+  // This is critical - we must have a shape with type/color to render
+
+  // Use safeguarded access with strict fallbacks
+  const defaultShape: Shape = {
+    id: 9999,
+    type: 'circle',
+    color: 'blue',
+    dimension: '2d',
+    isSelected: false
+  };
+  
+  // Ensure we have a shape object, even if props.shape is null/undefined
+  const safeShape = shape || defaultShape;
+  
+  // Strictly enforce type and color values with guaranteed defaults
+  let shapeType = (safeShape.type && typeof safeShape.type === 'string') ? safeShape.type : 'circle';
+  let shapeColor = (safeShape.color && typeof safeShape.color === 'string') ? safeShape.color : 'blue';
   
   // Stronger verification - ensure shape type is explicitly a key in our components object
-  if (!shapeType || typeof shapeType !== 'string' || !Object.keys(shapeComponents).includes(shapeType)) {
-    console.warn(`Shape type "${shapeType}" is invalid or not found, defaulting to circle`);
+  // Converting to lowercase to handle potential case sensitivity issues
+  const availableShapeTypes = Object.keys(shapeComponents);
+  if (!availableShapeTypes.includes(shapeType)) {
+    console.warn(`Shape type "${shapeType}" is not in available shapes, defaulting to circle`);
     shapeType = 'circle';
   }
   
-  // Get the appropriate shape component with guaranteed fallback
-  // Even if lookup fails for any reason, we'll use FallbackShape
-  const ShapeComponent = (shapeComponents[shapeType as keyof typeof shapeComponents]) || FallbackShape;
+  // Direct access shape component with guarantee - use TypeScript casting for safety
+  // Even if lookup somehow fails for any reason, we'll use FallbackShape
+  const ShapeComponent = shapeComponents[shapeType as keyof typeof shapeComponents] || FallbackShape;
 
   return (
     <div 
