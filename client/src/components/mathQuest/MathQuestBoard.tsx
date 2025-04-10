@@ -185,7 +185,7 @@ const MathQuestBoard: React.FC = () => {
   }
   
   return (
-    <div className="bg-white/90 rounded-xl p-4 shadow-lg">
+    <div className="bg-white/90 rounded-xl p-4 shadow-lg min-h-[500px]">
       {/* Albert at the top */}
       <div className="flex items-center justify-center mb-3">
         <div className="flex items-center space-x-3">
@@ -199,7 +199,7 @@ const MathQuestBoard: React.FC = () => {
             }
           />
           
-          <p className="font-medium text-gray-800 text-sm">
+          <p className={`font-bold ${!showResult && !albertThinking ? 'text-red-600' : 'text-gray-800'} text-base`}>
             {getResultMessage()}
           </p>
         </div>

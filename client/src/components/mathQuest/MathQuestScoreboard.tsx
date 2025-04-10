@@ -41,6 +41,11 @@ const MathQuestScoreboard: React.FC = () => {
             </div>
           </div>
           
+          {/* Title for score section */}
+          <div className="text-center mb-2">
+            <div className="text-base text-blue-800 font-medium">101 with Albert</div>
+          </div>
+          
           {/* Score comparison */}
           <div className="flex justify-between items-center">
             <div className="text-center">

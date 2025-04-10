@@ -196,13 +196,24 @@ const generateMathQuestions = (): MathQuestion[] => {
     }
   ];
   
-  // Select 2 questions from each category (to ensure balance)
-  const selectedQuestions: MathQuestion[] = [
-    ...shuffleArray(additionQuestions).slice(0, 2),
-    ...shuffleArray(subtractionQuestions).slice(0, 2),
-    ...shuffleArray(multiplicationQuestions).slice(0, 2),
-    ...shuffleArray(shapeQuestions).slice(0, 2),
+  // Choose just 3 standard math problems (1 from each operation)
+  const mathProblems = [
+    shuffleArray(additionQuestions)[0],
+    shuffleArray(subtractionQuestions)[0],
+    shuffleArray(multiplicationQuestions)[0]
+  ];
+  
+  // Select the rest from geometry and shape questions
+  const geometryProblems = [
+    ...shuffleArray(shapeQuestions).slice(0, 3),
     ...shuffleArray(countingQuestions).slice(0, 2),
+    ...shuffleArray(visualShapeQuestions).slice(0, 2)
+  ];
+  
+  // Combine and shuffle all questions
+  const selectedQuestions: MathQuestion[] = [
+    ...mathProblems,
+    ...geometryProblems
   ];
   
   // Shuffle and return 10 questions
