@@ -70,26 +70,35 @@ const FallbackShape: React.FC<{color: string, className?: string}> = ({ color, c
 );
 
 const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClick }) => {
-  // IMPORTANT: Force-ensure we have a valid shape with guaranteed properties
-  // This is critical - we must have a shape with type/color to render
-
-  // Use safeguarded access with strict fallbacks
+  // CRITICAL OVERHAUL - EMERGENCY PATCH:
+  // Always enforce a guaranteed valid shape with proper rendering properties
+  
+  // Define default perfectly valid shape
   const defaultShape: Shape = {
-    id: 9999,
-    type: 'circle',
-    color: 'blue',
+    id: Math.floor(Math.random() * 100000),
+    type: 'circle', // Circle is the most reliable shape to render
+    color: 'blue',  // Blue is a good contrast color
     dimension: '2d',
     isSelected: false
   };
   
-  // CRITICAL FIX: Ensure we have a VALID shape object, even if props.shape is null/undefined
-  // This is a deeper defensive approach to prevent any empty cards
-  const safeShape = shape || defaultShape;
+  // Create a guaranteed safe shape by merging with defaults for ANY missing property
+  // This ensures ALL required properties exist no matter what was passed
+  const safeShape = {
+    ...defaultShape,     // Start with defaults for everything
+    ...(shape || {}),    // Overlay with provided shape properties (if any)
+    // Force critical properties - these MUST exist:
+    id: (shape && shape.id) || defaultShape.id,
+    type: (shape && shape.type) || defaultShape.type,
+    color: (shape && shape.color) || defaultShape.color,
+    dimension: (shape && shape.dimension) || defaultShape.dimension
+  };
   
-  // ULTRA-DEFENSIVE: Triple-check if the shape object is valid
-  if (!safeShape || typeof safeShape !== 'object') {
-    console.error("Critical error: Shape object is invalid even after safeguard", safeShape);
-    // Force use the default shape in the worst case
+  // Additional emergency check - if somehow we STILL don't have a valid shape after all that
+  if (!safeShape || typeof safeShape !== 'object' || !safeShape.type || !safeShape.color) {
+    console.error("ULTRA-CRITICAL ERROR: Shape object is invalid even after all safeguards", safeShape);
+    
+    // Force use guaranteed circle fallback with no exceptions
     return (
       <div className={cn(
         "relative flex items-center justify-center p-2 rounded-lg shadow-md",
@@ -97,7 +106,9 @@ const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClic
           ? "bg-blue-100 border-4 border-blue-500 w-32 h-32 mx-auto"
           : "bg-white border-2 w-24 h-24"
       )}>
-        <FallbackShape color="blue" className="w-full h-full" />
+        <svg viewBox="0 0 100 100" className="w-full h-full">
+          <circle cx="50" cy="50" r="40" fill="blue" />
+        </svg>
         {isHomeCard && (
           <div className="absolute -bottom-7 left-0 right-0 text-center text-sm font-bold text-blue-800">
             Home Card
@@ -130,7 +141,7 @@ const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClic
         isHomeCard 
           ? "bg-blue-100 border-4 border-blue-500 w-32 h-32 mx-auto"
           : "bg-white border-2 cursor-pointer w-24 h-24 hover:shadow-lg",
-        shape.isSelected && !isHomeCard && "border-4 border-green-500 bg-green-100 scale-110 shadow-lg",
+        safeShape.isSelected && !isHomeCard && "border-4 border-green-500 bg-green-100 scale-110 shadow-lg",
         !isHomeCard && "hover:scale-105"
       )}
       onClick={isHomeCard ? undefined : onClick}

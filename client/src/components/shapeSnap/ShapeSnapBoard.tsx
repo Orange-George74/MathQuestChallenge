@@ -197,12 +197,25 @@ const ShapeSnapBoard: React.FC = () => {
             finalCard.dimension = finalCard.dimension || '2d';
           }
           
-          // Render the card with guaranteed properties
+          // Add console debug for every card to find problematic one
+          console.log(`Card at position ${index}:`, finalCard);
+          
+          // ADDITIONAL EMERGENCY FIX - Ultra-defensive approach
+          // Instead of letting ShapeCard handle invalid states, guarantee shape here
+          const guaranteedShape = {
+            id: finalCard.id || 10000 + index,
+            type: finalCard.type || 'circle',
+            color: finalCard.color || 'blue',
+            dimension: finalCard.dimension || '2d',
+            isSelected: finalCard.isSelected || false
+          };
+          
+          // Render the card with ultra-guaranteed properties
           return (
             <ShapeCard 
-              key={finalCard.id || `pos-${index}`}
-              shape={finalCard}
-              onClick={() => selectCard(finalCard.id)}
+              key={guaranteedShape.id || `pos-${index}`}
+              shape={guaranteedShape}
+              onClick={() => selectCard(guaranteedShape.id)}
             />
           );
         })}
