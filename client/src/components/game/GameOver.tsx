@@ -133,12 +133,15 @@ const GameOver = ({ onContinue }: GameOverProps) => {
         </div>
         
         <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            onClick={restartGame}
-            className="flex-1 py-3 sm:py-4 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg sm:text-xl shadow-md hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105"
-          >
-            Play Again
-          </button>
+          {/* Only show Play Again button if onContinue is not provided */}
+          {!onContinue && (
+            <button
+              onClick={restartGame}
+              className="flex-1 py-3 sm:py-4 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg sm:text-xl shadow-md hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105"
+            >
+              Play Again
+            </button>
+          )}
           
           {onContinue && (
             <button

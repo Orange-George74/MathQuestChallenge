@@ -39,6 +39,7 @@ interface ChallengeManiagame {
   roundStartTime: number | null; // timestamp when the round started
   gameStartTime: number | null; // timestamp when the game started
   totalTimeElapsed: number; // Total seconds taken
+  previousTargetResults: number[]; // Store previous round target results
   
   // Actions
   startGame: () => void;
@@ -64,6 +65,7 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
   roundStartTime: null,
   gameStartTime: null,
   totalTimeElapsed: 0,
+  previousTargetResults: [], // Track previous results to avoid repetition
   
   getGameTitle: (timeElapsed: number) => {
     // Award titles based on time
@@ -126,7 +128,7 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
   
   generateNewRound: () => {
     try {
-      const { currentRound } = get();
+      const { currentRound, previousTargetResults } = get();
       
       // Set round start time
       set({ roundStartTime: Date.now() });
