@@ -44,9 +44,10 @@ interface MathQuestState {
 
 // Generate a batch of math questions
 const generateMathQuestions = (): MathQuestion[] => {
-  // Pre-defined list of kid-friendly questions
-  const kidFriendlyQuestions: MathQuestion[] = [
-    // Addition questions (simple)
+  // Pre-defined list of kid-friendly questions organized by type
+  
+  // Addition questions (max 3)
+  const additionQuestions: MathQuestion[] = [
     {
       id: 0,
       question: "What is 3 + 5?",
@@ -61,78 +62,151 @@ const generateMathQuestions = (): MathQuestion[] => {
       correctAnswer: 0,
       questionType: 'arithmetic'
     },
-    
-    // Subtraction questions (simple)
     {
       id: 2,
+      question: "What is 2 + 7?",
+      options: ["9", "8", "10", "7"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    }
+  ];
+  
+  // Subtraction questions (max 3)
+  const subtractionQuestions: MathQuestion[] = [
+    {
+      id: 3,
       question: "What is 9 - 3?",
       options: ["6", "7", "5", "4"],
       correctAnswer: 0,
       questionType: 'arithmetic'
     },
     {
-      id: 3,
+      id: 4,
       question: "What is 10 - 4?",
       options: ["6", "5", "7", "8"],
       correctAnswer: 0,
       questionType: 'arithmetic'
     },
-    
-    // Shape identification
     {
-      id: 4,
+      id: 5,
+      question: "What is 8 - 5?",
+      options: ["3", "4", "2", "5"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    }
+  ];
+  
+  // Multiplication questions (max 3)
+  const multiplicationQuestions: MathQuestion[] = [
+    {
+      id: 6,
+      question: "What is 2 × 3?",
+      options: ["6", "5", "7", "8"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    },
+    {
+      id: 7,
+      question: "What is 3 × 3?",
+      options: ["9", "6", "12", "8"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    },
+    {
+      id: 8,
+      question: "What is 5 × 2?",
+      options: ["10", "12", "8", "15"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    }
+  ];
+  
+  // Shape identification questions (max 3)
+  const shapeQuestions: MathQuestion[] = [
+    {
+      id: 9,
       question: "A shape with 3 sides is called a...",
       options: ["Triangle", "Square", "Circle", "Rectangle"],
       correctAnswer: 0,
       questionType: 'geometry'
     },
     {
-      id: 5,
+      id: 10,
       question: "A shape with 4 equal sides is called a...",
       options: ["Square", "Rectangle", "Triangle", "Circle"],
       correctAnswer: 0,
       questionType: 'geometry'
     },
-    
-    // Counting
     {
-      id: 6,
+      id: 11,
+      question: "Which shape has no corners?",
+      options: ["Circle", "Square", "Triangle", "Rectangle"],
+      correctAnswer: 0,
+      questionType: 'geometry'
+    }
+  ];
+  
+  // Counting and angle questions (max 3)
+  const countingQuestions: MathQuestion[] = [
+    {
+      id: 12,
       question: "How many corners does a triangle have?",
       options: ["3", "4", "5", "6"],
       correctAnswer: 0,
       questionType: 'geometry'
     },
-    
-    // Fun question
     {
-      id: 7,
+      id: 13,
       question: "How many angles does a circle have?",
       options: ["0", "1", "2", "Many"],
       correctAnswer: 0,
       questionType: 'geometry'
     },
-    
-    // Visual shape
     {
-      id: 8,
+      id: 14,
+      question: "How many sides does a rectangle have?",
+      options: ["4", "3", "5", "6"],
+      correctAnswer: 0,
+      questionType: 'geometry'
+    }
+  ];
+  
+  // Visual composite shape questions (max 3)
+  const visualShapeQuestions: MathQuestion[] = [
+    {
+      id: 15,
       question: "A house shape is made from which two basic shapes?",
       options: ["Square and triangle", "Circle and square", "Triangle and circle", "Rectangle and oval"],
       correctAnswer: 0,
       questionType: 'mixed'
     },
-    
-    // Simple multiplication
     {
-      id: 9,
-      question: "What is 2 × 3?",
-      options: ["6", "5", "7", "8"],
+      id: 16,
+      question: "How many corners does a house shape have?",
+      options: ["5", "4", "6", "7"],
       correctAnswer: 0,
-      questionType: 'arithmetic'
+      questionType: 'mixed'
+    },
+    {
+      id: 17,
+      question: "What shape looks like a circle with a bite taken out?",
+      options: ["Crescent", "Triangle", "Square", "Hexagon"],
+      correctAnswer: 0,
+      questionType: 'mixed'
     }
   ];
   
-  // Shuffle the questions
-  return shuffleArray([...kidFriendlyQuestions]);
+  // Select 2 questions from each category (to ensure balance)
+  const selectedQuestions: MathQuestion[] = [
+    ...shuffleArray(additionQuestions).slice(0, 2),
+    ...shuffleArray(subtractionQuestions).slice(0, 2),
+    ...shuffleArray(multiplicationQuestions).slice(0, 2),
+    ...shuffleArray(shapeQuestions).slice(0, 2),
+    ...shuffleArray(countingQuestions).slice(0, 2),
+  ];
+  
+  // Shuffle and return 10 questions
+  return shuffleArray(selectedQuestions);
 };
 
 // These functions are preserved for future use but not active

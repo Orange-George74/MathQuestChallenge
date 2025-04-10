@@ -4,6 +4,79 @@ import { Button } from '../ui/button';
 import { cn } from '../../lib/utils';
 import AlbertCharacter from './AlbertCharacter';
 
+// SVG shape components for geometry questions
+const TriangleSVG = () => (
+  <svg className="w-24 h-24 mx-auto my-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <polygon 
+      points="50,10 10,90 90,90" 
+      fill="none" 
+      stroke="#3B82F6" 
+      strokeWidth="2"
+    />
+  </svg>
+);
+
+const SquareSVG = () => (
+  <svg className="w-24 h-24 mx-auto my-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect 
+      x="10" 
+      y="10" 
+      width="80" 
+      height="80" 
+      fill="none" 
+      stroke="#3B82F6" 
+      strokeWidth="2"
+    />
+  </svg>
+);
+
+const CircleSVG = () => (
+  <svg className="w-24 h-24 mx-auto my-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle 
+      cx="50" 
+      cy="50" 
+      r="40" 
+      fill="none" 
+      stroke="#3B82F6" 
+      strokeWidth="2"
+    />
+  </svg>
+);
+
+const RectangleSVG = () => (
+  <svg className="w-24 h-24 mx-auto my-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect 
+      x="10" 
+      y="20" 
+      width="80" 
+      height="60" 
+      fill="none" 
+      stroke="#3B82F6" 
+      strokeWidth="2"
+    />
+  </svg>
+);
+
+const HouseSVG = () => (
+  <svg className="w-24 h-24 mx-auto my-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect 
+      x="20" 
+      y="40" 
+      width="60" 
+      height="50" 
+      fill="none" 
+      stroke="#3B82F6" 
+      strokeWidth="2"
+    />
+    <polygon 
+      points="20,40 50,10 80,40" 
+      fill="none" 
+      stroke="#3B82F6" 
+      strokeWidth="2"
+    />
+  </svg>
+);
+
 const MathQuestBoard: React.FC = () => {
   const { 
     currentQuestionIndex,
@@ -58,6 +131,51 @@ const MathQuestBoard: React.FC = () => {
     return 'Neither of you got it right this time.';
   };
   
+  // Determine if we should show a shape for this question
+  const shouldShowShape = () => {
+    if (!currentQuestion) return false;
+    
+    // Show shape based on the question content
+    const q = currentQuestion.question.toLowerCase();
+    return (
+      q.includes('triangle') || 
+      q.includes('square') || 
+      q.includes('circle') || 
+      q.includes('rectangle') || 
+      q.includes('house') ||
+      q.includes('angles') ||
+      q.includes('corners') ||
+      q.includes('sides')
+    );
+  };
+  
+  // Get the appropriate shape SVG
+  const getShapeSVG = () => {
+    if (!currentQuestion) return null;
+    
+    const q = currentQuestion.question.toLowerCase();
+    
+    if (q.includes('triangle')) return <TriangleSVG />;
+    if (q.includes('square')) return <SquareSVG />;
+    if (q.includes('circle')) return <CircleSVG />;
+    if (q.includes('rectangle')) return <RectangleSVG />;
+    if (q.includes('house')) return <HouseSVG />;
+    
+    // Default shapes based on other keywords
+    if (q.includes('angles') || q.includes('corners')) {
+      if (q.includes('3')) return <TriangleSVG />;
+      if (q.includes('4')) return <SquareSVG />;
+      if (q.includes('0')) return <CircleSVG />;
+    }
+    
+    if (q.includes('sides')) {
+      if (q.includes('3')) return <TriangleSVG />;
+      if (q.includes('4')) return <SquareSVG />;
+    }
+    
+    return null;
+  };
+  
   if (!currentQuestion) {
     return (
       <div className="flex items-center justify-center h-60 bg-white/90 rounded-xl p-4 shadow-lg">
@@ -68,21 +186,11 @@ const MathQuestBoard: React.FC = () => {
   
   return (
     <div className="bg-white/90 rounded-xl p-4 shadow-lg">
-      <div className="bg-blue-100 p-3 rounded-lg mb-4">
-        <h2 className="text-xl font-bold text-center text-blue-800 mb-1">
-          Question {currentQuestionIndex + 1} of {questions.length}
-        </h2>
-        <p className="text-lg text-center text-gray-800 font-medium">
-          {currentQuestion.question}
-        </p>
-      </div>
-      
-      {/* Reorganized layout with Albert in the center */}
-      <div className="flex flex-col items-center mb-4">
-        {/* Albert character in the center */}
-        <div className="flex flex-col items-center justify-center mb-3">
+      {/* Albert at the top */}
+      <div className="flex items-center justify-center mb-3">
+        <div className="flex items-center space-x-3">
           <AlbertCharacter 
-            size="md" 
+            size="sm" 
             state={
               albertThinking ? 'thinking' : 
               showResult ? 
@@ -91,21 +199,34 @@ const MathQuestBoard: React.FC = () => {
             }
           />
           
-          <p className="font-medium text-gray-800 mt-2 text-center">
+          <p className="font-medium text-gray-800 text-sm">
             {getResultMessage()}
           </p>
         </div>
+      </div>
+      
+      {/* Question area - more prominently displayed */}
+      <div className="bg-blue-100 p-3 rounded-lg mb-4">
+        <h2 className="text-xl font-bold text-center text-blue-800 mb-1">
+          Question {currentQuestionIndex + 1} of {questions.length}
+        </h2>
+        <p className="text-xl text-center text-gray-800 font-medium mt-2">
+          {currentQuestion.question}
+        </p>
         
-        {/* Score display */}
-        <div className="w-full grid grid-cols-2 gap-3 mt-2">
-          <div className="bg-blue-50 p-2 rounded-lg text-center">
-            <p className="text-sm text-blue-700 font-medium">Your Score</p>
-            <p className="text-2xl font-bold text-blue-700">{playerScore}</p>
-          </div>
-          <div className="bg-green-50 p-2 rounded-lg text-center">
-            <p className="text-sm text-green-700 font-medium">Albert's Score</p>
-            <p className="text-2xl font-bold text-green-700">{albertScore}</p>
-          </div>
+        {/* Shape illustration if applicable */}
+        {shouldShowShape() && getShapeSVG()}
+      </div>
+      
+      {/* Score display */}
+      <div className="w-full grid grid-cols-2 gap-3 mb-4">
+        <div className="bg-blue-50 p-2 rounded-lg text-center">
+          <p className="text-sm text-blue-700 font-medium">Your Score</p>
+          <p className="text-2xl font-bold text-blue-700">{playerScore}</p>
+        </div>
+        <div className="bg-green-50 p-2 rounded-lg text-center">
+          <p className="text-sm text-green-700 font-medium">Albert's Score</p>
+          <p className="text-2xl font-bold text-green-700">{albertScore}</p>
         </div>
       </div>
       
