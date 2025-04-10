@@ -64,40 +64,46 @@ const generateShapes = (): Shape[] => {
   const shapeTypes: ShapeType[] = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent'];
   const colors: ShapeColor[] = ['red', 'blue', 'green', 'pink', 'purple', 'orange'];
   
-  // Generate a diverse set of 20 shapes with unique combinations
   let id = 1;
   
-  // Generate at least one of each shape type
+  // First, ensure we include at least one of each shape type
   for (const type of shapeTypes) {
     const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    // All shapes are 2D now
-    const dimension: ShapeDimension = '2d';
-    
     shapes.push({
       id: id++,
       type,
       color: randomColor,
-      dimension
+      dimension: '2d'
     });
   }
   
-  // Fill remaining slots with random combinations (to reach 20 shapes total)
-  while (shapes.length < 20) {
-    const type = shapeTypes[Math.floor(Math.random() * shapeTypes.length)];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    const dimension: ShapeDimension = '2d';
+  // Then fill remaining slots with different combinations to reach exactly 20
+  const remainingCount = 20 - shapes.length;
+  
+  for (let i = 0; i < remainingCount; i++) {
+    // Cycle through shape types to ensure variety
+    const type = shapeTypes[i % shapeTypes.length];
+    // Cycle through colors for variety
+    const color = colors[(i + 3) % colors.length]; // offset by 3 for better distribution
     
-    // Avoid exact duplicates
-    const isDuplicate = shapes.some(
-      shape => shape.type === type && shape.color === color
-    );
-    
-    if (!isDuplicate) {
+    shapes.push({
+      id: id++,
+      type,
+      color,
+      dimension: '2d'
+    });
+  }
+  
+  // Final verification
+  if (shapes.length !== 20) {
+    console.error(`Error: Generated ${shapes.length} shapes instead of 20!`);
+    // Add additional shapes if we somehow have less than 20
+    while (shapes.length < 20) {
       shapes.push({
         id: id++,
-        type,
-        color,
-        dimension
+        type: 'circle',
+        color: 'blue',
+        dimension: '2d'
       });
     }
   }
@@ -118,9 +124,15 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     matchingCriteria = 'color';
   }
   
-  // Select a random shape as the home card
-  const homeCardIndex = Math.floor(Math.random() * allShapes.length);
-  const homeCard = { ...allShapes[homeCardIndex] };
+  // Select a random shape as the home card - ensure it's a valid shape
+  // Sort shapes by ID to ensure consistency
+  const sortedShapes = [...allShapes].sort((a, b) => a.id - b.id);
+  // Always use one of the first 10 shapes to ensure we have a known valid shape type
+  const homeCardIndex = Math.floor(Math.random() * 10);
+  const homeCard = { ...sortedShapes[homeCardIndex] };
+  
+  // Log the home card for debugging
+  console.log("Home card:", homeCard);
   
   // Determine the matching value based on the criteria
   const matchingValue = homeCard[matchingCriteria] as string;

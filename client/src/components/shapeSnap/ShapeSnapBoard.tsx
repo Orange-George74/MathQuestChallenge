@@ -82,12 +82,17 @@ const ShapeSnapBoard: React.FC = () => {
       </div>
       
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-        {problem.cards.map(card => (
+        {/* Ensure we render exactly 20 cards */}
+        {problem.cards.slice(0, 20).map(card => (
           <ShapeCard 
             key={card.id} 
             shape={card} 
             onClick={() => selectCard(card.id)} 
           />
+        ))}
+        {/* Add empty placeholder cards if we have less than 20 */}
+        {Array.from({ length: Math.max(0, 20 - problem.cards.length) }).map((_, index) => (
+          <div key={`empty-${index}`} className="w-24 h-24 border-2 border-gray-200 rounded-lg"></div>
         ))}
       </div>
     </div>
