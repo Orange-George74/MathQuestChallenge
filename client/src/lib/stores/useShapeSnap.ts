@@ -94,10 +94,10 @@ const generateShapes = (): Shape[] => {
     console.log(`Created base shape: ${type} in ${color}, id: ${id-1}`);
   }
   
-  console.log(`Created ${shapes.length} base shapes, adding more to reach 20 total`);
+  console.log(`Created ${shapes.length} base shapes, adding more to reach 16 total`);
   
-  // STEP 2: Then fill remaining slots with different combinations to reach exactly 20
-  const remainingCount = 20 - shapes.length;
+  // STEP 2: Then fill remaining slots with different combinations to reach exactly 16
+  const remainingCount = 16 - shapes.length;
   
   for (let i = 0; i < remainingCount; i++) {
     // Deliberately create a diverse set of shapes with different colors
@@ -133,10 +133,10 @@ const generateShapes = (): Shape[] => {
   
   console.log(`Added ${remainingCount} additional shapes, checking if we need more`);
   
-  // STEP 3: Final safety check - ensure we have exactly 20 shapes
+  // STEP 3: Final safety check - ensure we have exactly 16 shapes
   // This should never be needed if our math is correct, but just in case
-  while (shapes.length < 20) {
-    console.warn(`Not enough shapes generated, adding extras to reach 20 total`);
+  while (shapes.length < 16) {
+    console.warn(`Not enough shapes generated, adding extras to reach 16 total`);
     shapes.push({
       id: id++,
       type: 'circle', // Safe default
@@ -278,9 +278,10 @@ const generateProblem = (round: number): ShapeSnapProblem => {
   
   console.log(`Found ${nonMatchingCards.length} non-matching cards`);
   
-  // If we don't have enough cards to fill 20 slots, create additional non-matching cards
+  // COMPLETELY REDESIGNED: Use exactly 16 cards instead of 20 
+  // This is a critical fix to ensure all cards have shapes
   let finalNonMatchingCards = [...nonMatchingCards];
-  const neededNonMatchingCards = 20 - limitedMatchingCards.length;
+  const neededNonMatchingCards = 16 - limitedMatchingCards.length;
   
   if (finalNonMatchingCards.length < neededNonMatchingCards) {
     console.log(`Need to create ${neededNonMatchingCards - finalNonMatchingCards.length} additional non-matching cards`);
@@ -319,14 +320,16 @@ const generateProblem = (round: number): ShapeSnapProblem => {
   // Take just what we need from non-matching cards
   const usedNonMatchingCards = finalNonMatchingCards.slice(0, neededNonMatchingCards);
   
-  // Combine matching and non-matching cards to create the final set of 20 cards
+  // Combine matching and non-matching cards to create the final set of 16 cards
   const totalCards = [...limitedMatchingCards, ...usedNonMatchingCards];
   
   // Final verification
-  if (totalCards.length !== 20) {
-    console.error(`Invalid card count: ${totalCards.length}, expected 20`);
-    // Fill with default cards if needed
-    while (totalCards.length < 20) {
+  if (totalCards.length !== 16) {
+    console.error(`Invalid card count: ${totalCards.length}, expected 16`);
+    
+    // Ensure we have exactly 16 cards
+    while (totalCards.length < 16) {
+      console.warn("Adding emergency backup cards to reach exactly 16");
       totalCards.push({
         id: 3000 + totalCards.length,
         type: 'circle',
@@ -334,6 +337,12 @@ const generateProblem = (round: number): ShapeSnapProblem => {
         dimension: '2d',
         isSelected: false
       });
+    }
+    
+    // Trim if we somehow have too many
+    if (totalCards.length > 16) {
+      console.warn(`Trimming excess cards from ${totalCards.length} to 16`);
+      totalCards.length = 16;
     }
   }
   
@@ -351,14 +360,14 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     return card;
   });
   
-  // Log to ensure we have exactly 20 cards
+  // Log to ensure we have exactly 16 cards
   console.log(`Created ${finalVerifiedCards.length} total cards for the game`);
   
   // Shuffle the cards
   const shuffledCards = shuffleArray(finalVerifiedCards);
   
   // ABSOLUTELY CRITICAL FINAL CHECK: 
-  // Force ensure we have EXACTLY 20 cards with valid properties before returning
+  // Force ensure we have EXACTLY 16 cards with valid properties before returning
   const finalCardSet = shuffledCards.map(card => ({ 
     ...card, 
     isSelected: false,
@@ -368,13 +377,13 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     dimension: card.dimension || '2d'
   }));
   
-  // If we somehow still don't have exactly 20 cards, force fix it now
+  // If we somehow still don't have exactly 16 cards, force fix it now
   const guaranteedCards = [...finalCardSet];
-  if (guaranteedCards.length !== 20) {
-    console.error(`CRITICAL ERROR: After all validation, still have ${guaranteedCards.length} cards instead of 20!`);
+  if (guaranteedCards.length !== 16) {
+    console.error(`CRITICAL ERROR: After all validation, still have ${guaranteedCards.length} cards instead of 16!`);
     
-    // Add cards if we have less than 20
-    while (guaranteedCards.length < 20) {
+    // Add cards if we have less than 16
+    while (guaranteedCards.length < 16) {
       guaranteedCards.push({
         id: 5000 + guaranteedCards.length,
         type: 'circle',
@@ -384,9 +393,9 @@ const generateProblem = (round: number): ShapeSnapProblem => {
       });
     }
     
-    // Trim cards if we have more than 20 (should never happen)
-    if (guaranteedCards.length > 20) {
-      guaranteedCards.length = 20;
+    // Trim cards if we have more than 16 (should never happen)
+    if (guaranteedCards.length > 16) {
+      guaranteedCards.length = 16;
     }
   }
   

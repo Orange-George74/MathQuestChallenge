@@ -97,7 +97,7 @@ const ShapeSnapBoard: React.FC = () => {
   const verifiedHomeCard = verifyCard(problem.homeCard);
   
   // Verify and fix all game cards - critical: prevent any empty or invalid cards
-  // Map each card through our verification function and ensure we have exactly 20 cards
+  // Map each card through our verification function and ensure we have exactly 16 cards
   const verifiedCards = problem.cards
     .map((card, index) => {
       // Force add a console log to help with debugging
@@ -148,9 +148,9 @@ const ShapeSnapBoard: React.FC = () => {
         </div>
       </div>
       
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-        {/* CRITICAL FIX: Create exactly 20 valid cards - guarantee each has required properties */}
-        {Array.from({ length: 20 }).map((_, index) => {
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-3">
+        {/* MODIFIED TO 4x4 GRID: Create exactly 16 valid cards - guarantee each has required properties */}
+        {Array.from({ length: 16 }).map((_, index) => {
           // Look up the corresponding verified card if it exists
           const cardData = index < verifiedCards.length 
             ? verifiedCards[index] 
