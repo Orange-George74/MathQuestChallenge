@@ -9,7 +9,7 @@ const GAME_TYPES = [
   { id: 'colorful', name: 'The Colorful Challenge', completed: true },
   { id: 'mania', name: 'Challenge Mania', completed: true },
   { id: 'measurement', name: 'Measurement Showdown', completed: false },
-  { id: 'shape', name: 'Shape Shifter', completed: false },
+  { id: 'shape', name: 'Shape Snap', completed: false },
   { id: 'word', name: 'Word Problem Wizard', completed: false }
 ];
 

@@ -43,8 +43,8 @@ const ShapeSnapOver: React.FC<ShapeSnapOverProps> = ({ onContinue }) => {
       <div className="bg-yellow-50 p-4 rounded-lg mb-6">
         <h3 className="font-bold text-yellow-800 mb-2">What you learned</h3>
         <ul className="list-disc pl-5 text-gray-700 space-y-1">
-          <li>How to identify and categorize 2D and 3D shapes</li>
-          <li>Shape attributes like type, color, and dimension</li>
+          <li>How to identify and categorize different shapes</li>
+          <li>Shape attributes like type and color</li>
           <li>Classification of shapes based on common characteristics</li>
           <li>Building pattern recognition skills</li>
         </ul>

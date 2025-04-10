@@ -360,8 +360,8 @@ function App() {
                           based on a specific attribute.
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Click on cards that match the home card by sharing the same shape type, color, or dimension 
-                          (2D or 3D). The matching criteria will be shown at the top of the game board.
+                          Click on cards that match the home card by sharing the same shape type or color. 
+                          The matching criteria will be shown at the top of the game board.
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                           <div className="bg-blue-50 p-2 rounded">
