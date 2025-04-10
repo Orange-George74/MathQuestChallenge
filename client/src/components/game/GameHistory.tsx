@@ -12,7 +12,7 @@ const GAME_TYPES = [
   { id: 'mania', name: 'Challenge Mania', completed: true },
   { id: 'measurement', name: 'Measurement Showdown', completed: false },
   { id: 'shape', name: 'Shape Snap', completed: false },
-  { id: 'mathQuest', name: 'Math Quest with Albert', completed: false }
+  { id: 'mathQuest', name: '101 with Albert', completed: false }
 ];
 
 const GameHistory: React.FC = () => {

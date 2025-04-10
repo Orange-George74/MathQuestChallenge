@@ -49,11 +49,11 @@ const MathQuestScoreboard: React.FC = () => {
           {/* Score comparison */}
           <div className="flex justify-between items-center">
             <div className="text-center">
-              <div className="text-sm text-blue-700 font-medium">Your Score</div>
+              <div className="text-sm text-green-700 font-medium">Your Score</div>
               <div className={cn(
                 "text-2xl font-bold",
-                playerWinning ? "text-blue-700" : 
-                tied ? "text-purple-600" : "text-blue-700"
+                playerWinning ? "text-green-700" : 
+                tied ? "text-purple-600" : "text-green-700"
               )}>
                 {playerScore}
               </div>
@@ -64,11 +64,11 @@ const MathQuestScoreboard: React.FC = () => {
             </div>
             
             <div className="text-center">
-              <div className="text-sm text-green-700 font-medium">Albert's Score</div>
+              <div className="text-sm text-blue-700 font-medium">Albert's Score</div>
               <div className={cn(
                 "text-2xl font-bold",
-                !playerWinning && !tied ? "text-green-700" : 
-                tied ? "text-purple-600" : "text-green-700"
+                !playerWinning && !tied ? "text-blue-700" : 
+                tied ? "text-purple-600" : "text-blue-700"
               )}>
                 {albertScore}
               </div>

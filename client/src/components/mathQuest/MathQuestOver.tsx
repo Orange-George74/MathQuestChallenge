@@ -78,13 +78,13 @@ const MathQuestOver: React.FC<MathQuestOverProps> = ({ onContinue }) => {
           <p className="text-sm text-gray-600">Final Score Comparison</p>
           <div className="flex justify-around items-center">
             <div>
-              <p className="text-xs text-blue-700 font-medium">You</p>
-              <p className="text-lg font-bold text-blue-700">{playerScore}</p>
+              <p className="text-xs text-green-700 font-medium">You</p>
+              <p className="text-lg font-bold text-green-700">{playerScore}</p>
             </div>
             <div className="text-gray-400">vs</div>
             <div>
-              <p className="text-xs text-green-700 font-medium">Albert</p>
-              <p className="text-lg font-bold text-green-700">{albertScore}</p>
+              <p className="text-xs text-blue-700 font-medium">Albert</p>
+              <p className="text-lg font-bold text-blue-700">{albertScore}</p>
             </div>
           </div>
         </div>
