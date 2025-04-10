@@ -1,6 +1,5 @@
 import React from 'react';
 import { useShapeSnap } from '../../lib/stores/useShapeSnap';
-import { formatTime } from '../../lib/utils';
 import { Button } from '../ui/button';
 
 interface ShapeSnapOverProps {
@@ -8,7 +7,7 @@ interface ShapeSnapOverProps {
 }
 
 const ShapeSnapOver: React.FC<ShapeSnapOverProps> = ({ onContinue }) => {
-  const { score, correctPicks, incorrectPicks, timeSpent, gameHistory } = useShapeSnap();
+  const { score, gameHistory } = useShapeSnap();
   
   // Get the latest game result (should be the first in the array)
   const latestResult = gameHistory.length > 0 ? gameHistory[0] : null;
@@ -26,27 +25,17 @@ const ShapeSnapOver: React.FC<ShapeSnapOverProps> = ({ onContinue }) => {
         <p className="text-3xl font-bold text-green-600 mb-2">
           {score} points
         </p>
-        <p className="text-gray-600">
-          Time: {formatTime(timeSpent)}
-        </p>
       </div>
       
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-green-50 p-3 rounded-lg text-center">
-          <p className="text-sm text-gray-600">Correct Picks</p>
-          <p className="text-xl font-bold text-green-600">{correctPicks}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div className="bg-green-50 p-4 rounded-lg text-center">
+          <p className="text-sm text-gray-600">Completed Rounds</p>
+          <p className="text-xl font-bold text-green-600">10/10</p>
         </div>
-        <div className="bg-red-50 p-3 rounded-lg text-center">
-          <p className="text-sm text-gray-600">Incorrect Picks</p>
-          <p className="text-xl font-bold text-red-600">{incorrectPicks}</p>
-        </div>
-        <div className="bg-blue-50 p-3 rounded-lg text-center">
-          <p className="text-sm text-gray-600">Accuracy</p>
+        <div className="bg-blue-50 p-4 rounded-lg text-center">
+          <p className="text-sm text-gray-600">Average Score per Round</p>
           <p className="text-xl font-bold text-blue-600">
-            {correctPicks + incorrectPicks === 0 
-              ? '0%' 
-              : `${Math.round((correctPicks / (correctPicks + incorrectPicks)) * 100)}%`
-            }
+            {Math.round(score / 10)} points
           </p>
         </div>
       </div>

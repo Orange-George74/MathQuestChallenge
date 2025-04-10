@@ -1,15 +1,12 @@
 import React from 'react';
 import { useShapeSnap } from '../../lib/stores/useShapeSnap';
-import { formatTime } from '../../lib/utils';
+import { Button } from '../ui/button';
 
 const ShapeSnapScoreboard: React.FC = () => {
   const { 
     currentRound, 
     roundsCompleted,
-    score, 
-    correctPicks, 
-    incorrectPicks,
-    timeSpent
+    score
   } = useShapeSnap();
 
   return (
@@ -27,41 +24,23 @@ const ShapeSnapScoreboard: React.FC = () => {
         </div>
       </div>
       
-      <div className="grid grid-cols-2 gap-3 mb-3">
-        <div className="bg-purple-50 p-3 rounded-lg text-center">
-          <p className="text-sm text-gray-600">Time</p>
-          <p className="text-2xl font-bold text-purple-700">{formatTime(timeSpent)}</p>
-        </div>
-        <div className="bg-orange-50 p-3 rounded-lg text-center">
-          <p className="text-sm text-gray-600">Rounds Complete</p>
-          <p className="text-2xl font-bold text-orange-600">{roundsCompleted} <span className="text-sm text-gray-600">/ 10</span></p>
-        </div>
+      <div className="bg-orange-50 p-3 rounded-lg text-center mb-3">
+        <p className="text-sm text-gray-600">Rounds Complete</p>
+        <p className="text-2xl font-bold text-orange-600">{roundsCompleted} <span className="text-sm text-gray-600">/ 10</span></p>
       </div>
       
-      <div className="flex justify-between items-center px-3 py-2 bg-gray-50 rounded-lg">
-        <div className="text-center">
-          <p className="text-xs text-gray-600">Correct Picks</p>
-          <p className="text-lg font-bold text-green-600">{correctPicks}</p>
-        </div>
-        <div className="text-center">
-          <p className="text-xs text-gray-600">Incorrect Picks</p>
-          <p className="text-lg font-bold text-red-600">{incorrectPicks}</p>
-        </div>
-        <div className="text-center">
-          <p className="text-xs text-gray-600">Accuracy</p>
-          <p className="text-lg font-bold text-blue-600">
-            {correctPicks + incorrectPicks === 0 
-              ? '0%' 
-              : `${Math.round((correctPicks / (correctPicks + incorrectPicks)) * 100)}%`
-            }
-          </p>
-        </div>
+      <div className="flex justify-center">
+        <Button
+          className="bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg"
+        >
+          <span className="mr-1">✨</span> Help
+        </Button>
       </div>
       
       <div className="mt-3 p-2 bg-yellow-50 rounded-lg">
         <p className="text-xs text-center text-gray-700">
-          <span className="font-semibold">Goal:</span> Match all shapes with the home card 
-          and complete all 10 rounds. +10 points per round, -1 point per incorrect pick.
+          <span className="font-semibold">Goal:</span> Find all matching shapes and press Check. 
+          +10 points per correct round, -5 points per round if incorrect.
         </p>
       </div>
     </div>

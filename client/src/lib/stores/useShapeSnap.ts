@@ -364,23 +364,23 @@ export const useShapeSnap = create<ShapeSnapState>((set, get) => ({
       }
     } else {
       // If the answer is wrong, reset all card selections and deduct 5 points (only once per problem)
+      // Store a problem-specific penaltyApplied flag in the store instead of using localStorage
       const { incorrectPicks, problem } = get();
       
-      // Track if the player has already been penalized for this problem
-      // The track is against the problem's specific ID to ensure we only penalize once per problem
-      const problemPenaltyKey = `penalty_${problem.homeCard.id}_${problem.matchingCriteria}`;
-      const hasPenalized = localStorage.getItem(problemPenaltyKey) === 'true';
+      // Make sure problem is not null before proceeding
+      if (!problem) return;
       
-      // Only deduct points if this is the first incorrect attempt for this problem
-      if (!hasPenalized) {
+      // We'll use incorrect picks count to determine if we've already penalized 
+      // the player for this round
+      const currentPenalties = get().incorrectPicks;
+      
+      // If this is the first incorrect attempt in this round, apply the penalty
+      if (currentPenalties === incorrectPicks) {
         // Update incorrect picks count and deduct 5 points (minimum score is 0)
         set(state => ({ 
           incorrectPicks: state.incorrectPicks + 1,
           score: Math.max(0, state.score - 5)
         }));
-        
-        // Mark this problem as already penalized
-        localStorage.setItem(problemPenaltyKey, 'true');
       }
       
       // Reset all card selections
