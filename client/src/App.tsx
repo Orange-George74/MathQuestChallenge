@@ -3,6 +3,7 @@ import { useAudioStore } from "./lib/stores/useAudioStore";
 import { useMathGame } from "./lib/stores/useMathGame";
 import { useChallengeMania } from "./lib/stores/useChallengeMania";
 import { useMeasurementShowdown } from "./lib/stores/useMeasurementShowdown";
+import { useShapeSnap } from "./lib/stores/useShapeSnap";
 import { useGameSelector } from "./lib/stores/useGameSelector";
 
 // Colorful Challenge components
@@ -20,6 +21,11 @@ import MeasurementShowdownBoard from "./components/measurementShowdown/Measureme
 import MeasurementShowdownScoreboard from "./components/measurementShowdown/MeasurementShowdownScoreboard";
 import MeasurementShowdownOver from "./components/measurementShowdown/MeasurementShowdownOver";
 import SystemSelection from "./components/measurementShowdown/SystemSelection";
+
+// Shape Snap components
+import ShapeSnapBoard from "./components/shapeSnap/ShapeSnapBoard";
+import ShapeSnapScoreboard from "./components/shapeSnap/ShapeSnapScoreboard";
+import ShapeSnapOver from "./components/shapeSnap/ShapeSnapOver";
 
 import GameHistory from "./components/game/GameHistory";
 
@@ -49,6 +55,13 @@ function App() {
     restartGame: resetMeasurement
   } = useMeasurementShowdown();
   
+  // Shape Snap state
+  const {
+    gamePhase: shapeSnapPhase,
+    startGame: startShapeSnap,
+    restartGame: resetShapeSnap
+  } = useShapeSnap();
+  
   const { initializeAudio, toggleMute, isMuted } = useAudioStore();
 
   // Initialize audio when component mounts
@@ -67,7 +80,8 @@ function App() {
   const gamePhase = 
     activeGame === 'colorfulChallenge' ? colorfulPhase : 
     activeGame === 'challengeMania' ? maniaPhase : 
-    measurementPhase;
+    activeGame === 'measurementShowdown' ? measurementPhase :
+    shapeSnapPhase;
   
   // Log the current game phase and audio state to debug
   console.log("Current game phase:", gamePhase);
@@ -85,18 +99,24 @@ function App() {
       setActiveGame('measurementShowdown');
       resetMania();
       setGameCycleCompleted(false);
-    } else {
-      // Third game complete, back to first - full cycle completed
-      setActiveGame('colorfulChallenge');
+    } else if (activeGame === 'measurementShowdown') {
+      // Third game complete, move to fourth
+      setActiveGame('shapeSnap');
       resetMeasurement();
+      setGameCycleCompleted(false);
+    } else {
+      // Fourth game complete, back to first - full cycle completed
+      setActiveGame('colorfulChallenge');
+      resetShapeSnap();
       
-      // This indicates we've completed all 3 games
+      // This indicates we've completed all 4 games
       setGameCycleCompleted(true);
       
       // Clear all game histories when a complete cycle is done
       useMathGame.setState({ gameHistory: [] });
       useChallengeMania.setState({ gameHistory: [] });
       useMeasurementShowdown.setState({ gameHistory: [] });
+      useShapeSnap.setState({ gameHistory: [] });
       
       console.log("Game cycle completed - all histories cleared");
     }
@@ -106,12 +126,14 @@ function App() {
   const gameNumber = 
     activeGame === 'colorfulChallenge' ? '1/5' : 
     activeGame === 'challengeMania' ? '2/5' : 
-    '3/5';
+    activeGame === 'measurementShowdown' ? '3/5' :
+    '4/5';
     
   const gameTitle = 
     activeGame === 'colorfulChallenge' ? 'MathQuest: The Colorful Challenge' : 
     activeGame === 'challengeMania' ? 'MathQuest: Challenge Mania' : 
-    'MathQuest: Measurement Showdown';
+    activeGame === 'measurementShowdown' ? 'MathQuest: Measurement Showdown' :
+    'MathQuest: Shape Snap';
   
   // Function to handle starting the current game
   const startGame = () => {
@@ -119,7 +141,7 @@ function App() {
       startColorful();
     } else if (activeGame === 'challengeMania') {
       startMania();
-    } else {
+    } else if (activeGame === 'measurementShowdown') {
       // For Measurement Showdown, go to unit selection phase first
       resetMeasurement(); // Reset first to clear any previous state
       // Use the proper setState method through the store reference
@@ -130,6 +152,9 @@ function App() {
         incorrect: 0,
         score: 0
       });
+    } else if (activeGame === 'shapeSnap') {
+      // For Shape Snap, start the game directly
+      startShapeSnap();
     }
   };
   

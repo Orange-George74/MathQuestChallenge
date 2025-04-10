@@ -154,8 +154,14 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     const baseShape = allShapes[Math.floor(Math.random() * allShapes.length)];
     const newShape = { ...baseShape, id: allShapes.length + matchingCards.length + 1 };
     
-    // Modify the shape to match the criteria
-    newShape[matchingCriteria] = matchingValue as any;
+    // Modify the shape to match the criteria - type-safe approach
+    if (matchingCriteria === 'type') {
+      newShape.type = matchingValue as ShapeType;
+    } else if (matchingCriteria === 'color') {
+      newShape.color = matchingValue as ShapeColor;
+    } else if (matchingCriteria === 'dimension') {
+      newShape.dimension = matchingValue as ShapeDimension;
+    }
     
     matchingCards.push(newShape);
   }
