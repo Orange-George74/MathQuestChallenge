@@ -207,10 +207,7 @@ const MathQuestBoard: React.FC = () => {
       
       {/* Question area - more prominently displayed */}
       <div className="bg-blue-100 p-3 rounded-lg mb-4">
-        <h2 className="text-xl font-bold text-center text-blue-800 mb-1">
-          Question {currentQuestionIndex + 1} of {questions.length}
-        </h2>
-        <p className="text-xl text-center text-gray-800 font-medium mt-2">
+        <p className="text-xl text-center text-gray-800 font-medium">
           {currentQuestion.question}
         </p>
         

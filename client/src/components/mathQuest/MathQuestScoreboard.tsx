@@ -25,9 +25,7 @@ const MathQuestScoreboard: React.FC = () => {
       <div className="text-center mb-3">
         <h2 className="text-xl font-bold text-blue-800">101 with Albert</h2>
         <p className="text-gray-600">
-          {questions.length > 0 ? 
-            `Question ${currentQuestionIndex + 1} of ${questions.length}` : 
-            'Race to 101 points!'}
+          Race to 101 points!
         </p>
       </div>
       
