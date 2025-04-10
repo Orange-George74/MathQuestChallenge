@@ -152,12 +152,18 @@ const ShapeSnapBoard: React.FC = () => {
         {/* MODIFIED TO 4x4 GRID: Create exactly 16 valid cards - guarantee each has required properties */}
         {Array.from({ length: 16 }).map((_, index) => {
           // Look up the corresponding verified card if it exists
-          const cardData = index < verifiedCards.length 
-            ? verifiedCards[index] 
-            : null;
+          const cardData = index < verifiedCards.length ? verifiedCards[index] : null;
           
+          // ENHANCED VALIDATION: Verify card has ALL required properties before using it
+          const hasValidProperties = cardData && 
+                                    cardData.type && 
+                                    typeof cardData.type === 'string' &&
+                                    cardData.color && 
+                                    typeof cardData.color === 'string';
+                                    
+          // Only use the data if it passes enhanced validation
           // If we have a valid card, use it; otherwise create a guaranteed placeholder
-          const finalCard: Shape = cardData || {
+          const finalCard: Shape = hasValidProperties ? cardData : {
             id: 10000 + index,
             type: 'circle',
             color: 'blue',
@@ -178,7 +184,7 @@ const ShapeSnapBoard: React.FC = () => {
             <ShapeCard 
               key={finalCard.id || `pos-${index}`}
               shape={finalCard}
-              onClick={cardData ? () => selectCard(finalCard.id) : undefined}
+              onClick={() => selectCard(finalCard.id)}
             />
           );
         })}

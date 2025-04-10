@@ -82,8 +82,30 @@ const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClic
     isSelected: false
   };
   
-  // Ensure we have a shape object, even if props.shape is null/undefined
+  // CRITICAL FIX: Ensure we have a VALID shape object, even if props.shape is null/undefined
+  // This is a deeper defensive approach to prevent any empty cards
   const safeShape = shape || defaultShape;
+  
+  // ULTRA-DEFENSIVE: Triple-check if the shape object is valid
+  if (!safeShape || typeof safeShape !== 'object') {
+    console.error("Critical error: Shape object is invalid even after safeguard", safeShape);
+    // Force use the default shape in the worst case
+    return (
+      <div className={cn(
+        "relative flex items-center justify-center p-2 rounded-lg shadow-md",
+        isHomeCard 
+          ? "bg-blue-100 border-4 border-blue-500 w-32 h-32 mx-auto"
+          : "bg-white border-2 w-24 h-24"
+      )}>
+        <FallbackShape color="blue" className="w-full h-full" />
+        {isHomeCard && (
+          <div className="absolute -bottom-7 left-0 right-0 text-center text-sm font-bold text-blue-800">
+            Home Card
+          </div>
+        )}
+      </div>
+    );
+  }
   
   // Strictly enforce type and color values with guaranteed defaults
   let shapeType = (safeShape.type && typeof safeShape.type === 'string') ? safeShape.type : 'circle';
