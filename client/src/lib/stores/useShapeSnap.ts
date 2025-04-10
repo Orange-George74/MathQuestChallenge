@@ -66,25 +66,12 @@ const generateShapes = (): Shape[] => {
   
   let id = 1;
   
-  // First, ensure we include at least one of each shape type
+  // First, ensure we include at least one of each shape type with different colors
+  // This guarantees at least one of each shape type is available
   for (const type of shapeTypes) {
-    const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    shapes.push({
-      id: id++,
-      type,
-      color: randomColor,
-      dimension: '2d'
-    });
-  }
-  
-  // Then fill remaining slots with different combinations to reach exactly 20
-  const remainingCount = 20 - shapes.length;
-  
-  for (let i = 0; i < remainingCount; i++) {
-    // Cycle through shape types to ensure variety
-    const type = shapeTypes[i % shapeTypes.length];
-    // Cycle through colors for variety
-    const color = colors[(i + 3) % colors.length]; // offset by 3 for better distribution
+    // Deterministically assign a color to each shape type to ensure variety
+    const colorIndex = (id - 1) % colors.length;
+    const color = colors[colorIndex];
     
     shapes.push({
       id: id++,
@@ -94,21 +81,72 @@ const generateShapes = (): Shape[] => {
     });
   }
   
-  // Final verification
-  if (shapes.length !== 20) {
-    console.error(`Error: Generated ${shapes.length} shapes instead of 20!`);
-    // Add additional shapes if we somehow have less than 20
-    while (shapes.length < 20) {
+  // Then fill remaining slots with different combinations to reach exactly 20
+  const remainingCount = 20 - shapes.length;
+  
+  for (let i = 0; i < remainingCount; i++) {
+    // Deliberately create a diverse set of shapes with different colors
+    const typeIndex = i % shapeTypes.length;
+    const colorIndex = (i + 3) % colors.length; // offset by 3 for better distribution
+    
+    const type = shapeTypes[typeIndex];
+    const color = colors[colorIndex];
+    
+    // Add one more verification step
+    if (!type || !color) {
+      console.error(`Error: Invalid shape type or color at index ${i}`);
+      // Use safe defaults
       shapes.push({
         id: id++,
         type: 'circle',
         color: 'blue',
         dimension: '2d'
       });
+    } else {
+      shapes.push({
+        id: id++,
+        type,
+        color,
+        dimension: '2d'
+      });
     }
   }
   
-  return shapes;
+  // Final verification that we have exactly 20 shapes with valid properties
+  while (shapes.length < 20) {
+    console.warn(`Added extra shapes to reach 20 total`);
+    shapes.push({
+      id: id++,
+      type: 'circle',
+      color: 'blue',
+      dimension: '2d'
+    });
+  }
+  
+  // Verify each shape has required properties
+  const verifiedShapes = shapes.map(shape => {
+    // Create a copy to avoid mutation
+    const verifiedShape = { ...shape };
+    
+    // Ensure all required properties are present
+    if (!verifiedShape.type || !shapeTypes.includes(verifiedShape.type)) {
+      console.warn(`Fixed invalid shape type on ID ${verifiedShape.id}`);
+      verifiedShape.type = 'circle';
+    }
+    
+    if (!verifiedShape.color || !colors.includes(verifiedShape.color)) {
+      console.warn(`Fixed invalid color on ID ${verifiedShape.id}`);
+      verifiedShape.color = 'blue';
+    }
+    
+    if (!verifiedShape.dimension) {
+      verifiedShape.dimension = '2d';
+    }
+    
+    return verifiedShape;
+  });
+  
+  return verifiedShapes;
 };
 
 // Generate a new problem for a round

@@ -62,16 +62,26 @@ const shapeComponents: Record<string, React.FC<{color: string, className?: strin
   )
 };
 
+// Fallback shape in case of any rendering issues
+const FallbackShape: React.FC<{color: string, className?: string}> = ({ color, className }) => (
+  <svg viewBox="0 0 100 100" className={className}>
+    <circle cx="50" cy="50" r="40" fill={color} />
+  </svg>
+);
+
 const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClick }) => {
-  // Always use a valid shape component - circle as default
+  // Always ensure we have a valid shape type
   let shapeType = shape.type;
+  let shapeColor = shape.color || 'blue'; // Ensure we always have a color
+  
   // Ensure we're using a known shape type
-  if (!shapeComponents[shapeType]) {
+  if (!shapeType || !shapeComponents[shapeType]) {
     console.warn(`Shape type "${shapeType}" not found, defaulting to circle`);
     shapeType = 'circle';
   }
   
-  const ShapeComponent = shapeComponents[shapeType];
+  // Get the appropriate shape component or use fallback if something goes wrong
+  const ShapeComponent = shapeComponents[shapeType] || FallbackShape;
 
   return (
     <div 
@@ -87,7 +97,7 @@ const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClic
     >
       {/* Always render a shape - guaranteed to exist now */}
       <ShapeComponent 
-        color={shape.color || 'blue'} 
+        color={shapeColor}
         className="w-full h-full" 
       />
       

@@ -1,7 +1,36 @@
 import React, { useEffect } from 'react';
-import { useShapeSnap } from '../../lib/stores/useShapeSnap';
+import { Shape, useShapeSnap } from '../../lib/stores/useShapeSnap';
 import ShapeCard from './ShapeCard';
 import { Button } from '../ui/button';
+
+// Valid shape types for verification
+const validShapeTypes = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent'];
+const validShapeColors = ['red', 'blue', 'green', 'pink', 'purple', 'orange'];
+
+// Helper to verify and fix a card if needed
+const verifyCard = (card: Shape): Shape => {
+  // Create a copy of the card to avoid mutating the original
+  const fixedCard = { ...card };
+  
+  // Ensure the card has a valid type
+  if (!fixedCard.type || !validShapeTypes.includes(fixedCard.type)) {
+    console.warn(`Card with ID ${fixedCard.id} has invalid type: ${fixedCard.type}, setting to circle`);
+    fixedCard.type = 'circle';
+  }
+  
+  // Ensure the card has a valid color
+  if (!fixedCard.color || !validShapeColors.includes(fixedCard.color)) {
+    console.warn(`Card with ID ${fixedCard.id} has invalid color: ${fixedCard.color}, setting to blue`);
+    fixedCard.color = 'blue';
+  }
+  
+  // Ensure dimension is set
+  if (!fixedCard.dimension) {
+    fixedCard.dimension = '2d';
+  }
+  
+  return fixedCard;
+};
 
 const ShapeSnapBoard: React.FC = () => {
   const { 
@@ -45,6 +74,12 @@ const ShapeSnapBoard: React.FC = () => {
     card => card[problem.matchingCriteria] === problem.matchingValue
   ).length;
 
+  // Verify and fix the home card
+  const verifiedHomeCard = verifyCard(problem.homeCard);
+  
+  // Verify and fix all game cards
+  const verifiedCards = problem.cards.map(verifyCard);
+
   return (
     <div className="bg-white/90 rounded-xl p-4 shadow-lg">
       <h2 className="text-xl font-bold text-blue-800 text-center mb-4 bg-yellow-100 py-2 px-4 rounded-lg shadow-sm inline-block mx-auto">
@@ -62,15 +97,8 @@ const ShapeSnapBoard: React.FC = () => {
         
         {/* Home card in center */}
         <div className="flex-1 flex justify-center">
-          {/* Ensure home card is never empty, use default if needed */}
           <ShapeCard 
-            shape={{
-              ...problem.homeCard,
-              // If type is somehow undefined or invalid, use circle as fallback
-              type: problem.homeCard.type || 'circle',
-              // If color is missing, use blue as fallback
-              color: problem.homeCard.color || 'blue'
-            }} 
+            shape={verifiedHomeCard}
             isHomeCard={true} 
           />
         </div>
@@ -92,16 +120,17 @@ const ShapeSnapBoard: React.FC = () => {
       </div>
       
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-        {/* Ensure we render exactly 20 cards */}
-        {problem.cards.slice(0, 20).map(card => (
+        {/* Ensure we render exactly 20 valid cards */}
+        {verifiedCards.slice(0, 20).map(card => (
           <ShapeCard 
             key={card.id} 
             shape={card} 
             onClick={() => selectCard(card.id)} 
           />
         ))}
+        
         {/* Add default placeholder cards if we have less than 20 */}
-        {Array.from({ length: Math.max(0, 20 - problem.cards.length) }).map((_, index) => (
+        {Array.from({ length: Math.max(0, 20 - verifiedCards.length) }).map((_, index) => (
           <ShapeCard 
             key={`placeholder-${index}`} 
             shape={{
