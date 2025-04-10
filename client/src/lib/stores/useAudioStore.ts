@@ -26,10 +26,18 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
   isLoaded: false,
   
   initializeAudio: () => {
-    // Create audio elements - even if already loaded, reinitialize them
-    // This helps prevent audio issues after browser autoplay policy blocks initial load
+    // First, stop any existing audio from playing to prevent multiple tracks
+    const { backgroundMusic: existingMusic, isMuted } = get();
+    if (existingMusic) {
+      try {
+        existingMusic.pause();
+        existingMusic.src = '';
+      } catch (e) {
+        console.log("Error stopping existing audio:", e);
+      }
+    }
     
-    // Create audio elements
+    // Create new audio elements
     const backgroundMusic = new Audio('/sounds/background.mp3');
     backgroundMusic.loop = true;
     backgroundMusic.volume = 0.3;
@@ -40,27 +48,34 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
     const successSound = new Audio('/sounds/success.mp3');
     successSound.volume = 0.5;
     
-    // Set state
+    // Set state but preserve current mute settings
     set({
       backgroundMusic,
       hitSound,
       successSound,
       isLoaded: true,
-      // Reset to unmuted when initializing
-      isMuted: false
+      // Keep the current mute state instead of resetting it
+      // isMuted: existing mute state remains unchanged
     });
     
-    // Attempt to start playing background music with user interaction
-    // We'll try to play after a slight delay
-    setTimeout(() => {
-      try {
-        backgroundMusic.play()
-          .then(() => console.log("Background music playing successfully"))
-          .catch(error => console.log("Background music play prevented:", error));
-      } catch (error) {
-        console.log("Error playing background music:", error);
-      }
-    }, 100);
+    // Apply current mute state to the new audio elements
+    backgroundMusic.muted = get().isMuted;
+    hitSound.muted = get().isMuted;
+    successSound.muted = get().isMuted;
+    
+    // Only try to play if not muted
+    if (!get().isMuted) {
+      // Attempt to play with a slight delay
+      setTimeout(() => {
+        try {
+          backgroundMusic.play()
+            .then(() => console.log("Background music playing successfully"))
+            .catch(error => console.log("Background music play prevented:", error));
+        } catch (error) {
+          console.log("Error playing background music:", error);
+        }
+      }, 100);
+    }
   },
   
   toggleMute: () => {
@@ -108,12 +123,19 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
       // Always set the muted property to match the current state
       backgroundMusic.muted = isMuted;
       
-      // Try to play the music regardless of mute state
-      // This allows for easy unmuting later
-      backgroundMusic.play().catch(error => {
-        console.log("Background music play prevented:", error);
-        // This might happen due to autoplay restrictions
-      });
+      // Only play if it's not already playing to avoid duplicate sounds
+      if (backgroundMusic.paused) {
+        // Reset to beginning to ensure consistent experience
+        backgroundMusic.currentTime = 0;
+        
+        // Try to play the music
+        backgroundMusic.play().catch(error => {
+          console.log("Background music play prevented:", error);
+          // This might happen due to autoplay restrictions
+        });
+      } else {
+        console.log("Background music is already playing");
+      }
     }
   },
   

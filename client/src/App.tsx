@@ -64,10 +64,30 @@ function App() {
   
   const { initializeAudio, toggleMute, isMuted } = useAudioStore();
 
-  // Initialize audio when component mounts
+  // Initialize audio when component mounts, but only once
   useEffect(() => {
-    initializeAudio();
-  }, [initializeAudio]);
+    // Check if audio is already loaded to prevent duplicate initialization
+    const { isLoaded } = useAudioStore.getState();
+    if (!isLoaded) {
+      console.log("Initializing audio system");
+      initializeAudio();
+    } else {
+      console.log("Audio system already initialized");
+    }
+    
+    // Clean up function to prevent memory leaks
+    return () => {
+      const { backgroundMusic } = useAudioStore.getState();
+      if (backgroundMusic) {
+        try {
+          backgroundMusic.pause();
+          backgroundMusic.src = '';
+        } catch (e) {
+          console.log("Error cleaning up audio:", e);
+        }
+      }
+    };
+  }, []);
 
   // Force reset measurement game phase if it's stuck
   useEffect(() => {
@@ -218,13 +238,11 @@ function App() {
                     </p>
                     <button
                       onClick={() => {
-                        // Try to play background music on user interaction
-                        const { backgroundMusic, isMuted, playBackgroundMusic } = useAudioStore.getState();
-                        if (backgroundMusic && !isMuted) {
-                          backgroundMusic.play().catch(err => 
-                            console.log("Audio play blocked:", err)
-                          );
-                        }
+                        // Use the store's playBackgroundMusic method which has proper checks
+                        const { playBackgroundMusic } = useAudioStore.getState();
+                        playBackgroundMusic();
+                        
+                        // Start the game
                         startGame();
                       }}
                       className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg sm:text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
