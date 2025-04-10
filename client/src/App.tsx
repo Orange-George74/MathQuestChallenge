@@ -241,7 +241,8 @@ function App() {
                 ) : activeGame === 'measurementShowdown' ? (
                   <MeasurementShowdownScoreboard />
                 ) : (
-                  <ShapeSnapScoreboard />
+                  // Only show ShapeSnapScoreboard when game is in playing phase, not in ready phase
+                  gamePhase === 'playing' && <ShapeSnapScoreboard />
                 )}
                 
                 {/* Make "How to Play" section more prominent */}
@@ -357,7 +358,7 @@ function App() {
                                   <span className="px-1 bg-red-100 rounded">red</span>
                                   <span className="px-1 bg-blue-100 rounded">blue</span>
                                   <span className="px-1 bg-green-100 rounded">green</span>
-                                  <span className="px-1 bg-yellow-100 rounded">yellow</span>
+                                  <span className="px-1 bg-pink-100 rounded">pink</span>
                                   <span className="px-1 bg-purple-100 rounded">purple</span>
                                   <span className="px-1 bg-orange-100 rounded">orange</span>
                                 </div>
@@ -375,8 +376,9 @@ function App() {
                         <div className="bg-green-50 p-2 rounded mb-2">
                           <h3 className="font-bold text-green-700 text-sm mb-1">Scoring:</h3>
                           <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
-                            <li>10 points for completing each round (100 points total)</li>
-                            <li>-1 point penalty for each incorrect selection</li>
+                            <li>+10 points for each correct round</li>
+                            <li>-5 points penalty for incorrect answers (once per round)</li>
+                            <li>Use the Check Answer button when you've selected all matching cards</li>
                             <li>Complete all 10 rounds to finish the game</li>
                           </ul>
                         </div>
