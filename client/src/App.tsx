@@ -162,12 +162,7 @@ function App() {
     }
   };
   
-  // For testing purposes, set the active game to Math Quest on initial load
-  // Remove this useEffect when done testing
-  useEffect(() => {
-    // This will activate Math Quest for testing purposes
-    setActiveGame('mathQuest');
-  }, []);
+
   
   // Get current game number and title
   const gameNumber = 
@@ -294,43 +289,7 @@ function App() {
                     >
                       START GAME
                     </button>
-                    
-                    {/* Game selector for testing */}
-                    <div className="mt-4 border-t border-gray-200 pt-4">
-                      <h3 className="font-bold text-gray-700 mb-2 text-center">Game Selector (For Testing)</h3>
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-                        <button
-                          onClick={() => switchToGame('colorfulChallenge')}
-                          className={`px-2 py-1 text-xs rounded ${activeGame === 'colorfulChallenge' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
-                        >
-                          Game 1
-                        </button>
-                        <button
-                          onClick={() => switchToGame('challengeMania')}
-                          className={`px-2 py-1 text-xs rounded ${activeGame === 'challengeMania' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
-                        >
-                          Game 2
-                        </button>
-                        <button
-                          onClick={() => switchToGame('measurementShowdown')}
-                          className={`px-2 py-1 text-xs rounded ${activeGame === 'measurementShowdown' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
-                        >
-                          Game 3
-                        </button>
-                        <button
-                          onClick={() => switchToGame('shapeSnap')}
-                          className={`px-2 py-1 text-xs rounded ${activeGame === 'shapeSnap' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
-                        >
-                          Game 4
-                        </button>
-                        <button
-                          onClick={() => switchToGame('mathQuest')}
-                          className={`px-2 py-1 text-xs rounded ${activeGame === 'mathQuest' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
-                        >
-                          Game 5: Albert
-                        </button>
-                      </div>
-                    </div>
+
                   </div>
                 ) : gamePhase === 'unit-selection' && activeGame === 'measurementShowdown' ? (
                   <SystemSelection />
