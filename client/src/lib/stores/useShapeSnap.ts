@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { shuffleArray } from '../math';
 
 export type ShapeType = 'triangle' | 'square' | 'circle' | 'rectangle' | 'oval' | 'hexagon' | 'cube' | 'sphere' | 'pyramid' | 'cone';
-export type ShapeColor = 'red' | 'blue' | 'green' | 'yellow' | 'purple' | 'orange';
+export type ShapeColor = 'red' | 'blue' | 'green' | 'pink' | 'purple' | 'orange';
 export type ShapeDimension = '2d' | '3d';
 
 export interface Shape {
@@ -61,7 +61,7 @@ interface ShapeSnapState {
 const generateShapes = (): Shape[] => {
   const shapes: Shape[] = [];
   const shapeTypes: ShapeType[] = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'cube', 'sphere', 'pyramid', 'cone'];
-  const colors: ShapeColor[] = ['red', 'blue', 'green', 'yellow', 'purple', 'orange'];
+  const colors: ShapeColor[] = ['red', 'blue', 'green', 'pink', 'purple', 'orange'];
   
   // Generate a diverse set of 20 shapes with unique combinations
   let id = 1;
