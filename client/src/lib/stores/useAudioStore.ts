@@ -67,35 +67,32 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
     const { isMuted, backgroundMusic, hitSound, successSound } = get();
     const newMutedState = !isMuted;
     
-    // Thoroughly handle audio states for complete muting
+    // Properly handle audio states for muting
     if (backgroundMusic) {
       if (newMutedState) {
-        // When muting, we pause all audio completely
-        backgroundMusic.pause();
-        backgroundMusic.currentTime = 0;
+        // When muting, we don't stop the music, just mute it
+        // This way when unmuted, it continues from where it left off
+        backgroundMusic.muted = true;
       } else {
-        // Try to resume background music if unmuting
-        backgroundMusic.play().catch(error => {
-          console.log("Background music play prevented:", error);
-        });
+        // When unmuting, restore sound but don't restart
+        backgroundMusic.muted = false;
+        
+        // If it wasn't playing, try to start it
+        if (backgroundMusic.paused) {
+          backgroundMusic.play().catch(error => {
+            console.log("Background music play prevented:", error);
+          });
+        }
       }
     }
     
-    // Make sure all sound effects are silenced if muted
+    // Make sure all sound effects are properly muted/unmuted
     if (hitSound) {
       hitSound.muted = newMutedState;
-      if (newMutedState) {
-        hitSound.pause();
-        hitSound.currentTime = 0;
-      }
     }
     
     if (successSound) {
       successSound.muted = newMutedState;
-      if (newMutedState) {
-        successSound.pause();
-        successSound.currentTime = 0;
-      }
     }
     
     // Update state after changing the audio elements
@@ -108,14 +105,15 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
     const { backgroundMusic, isMuted } = get();
     
     if (backgroundMusic) {
-      if (isMuted) {
-        backgroundMusic.pause();
-      } else {
-        backgroundMusic.play().catch(error => {
-          console.log("Background music play prevented:", error);
-          // This might happen due to autoplay restrictions
-        });
-      }
+      // Always set the muted property to match the current state
+      backgroundMusic.muted = isMuted;
+      
+      // Try to play the music regardless of mute state
+      // This allows for easy unmuting later
+      backgroundMusic.play().catch(error => {
+        console.log("Background music play prevented:", error);
+        // This might happen due to autoplay restrictions
+      });
     }
   },
   

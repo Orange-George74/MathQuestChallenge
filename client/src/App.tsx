@@ -173,17 +173,8 @@ function App() {
           </div>
           <button
             onClick={() => {
+              // Simply toggle mute state - our improved toggle function handles the rest
               toggleMute();
-              // If we're unmuting, also try to play the background music
-              const { isMuted, backgroundMusic } = useAudioStore.getState();
-              if (isMuted && backgroundMusic) {
-                // We're about to unmute, so try to play the music again
-                setTimeout(() => {
-                  backgroundMusic.play().catch(err => 
-                    console.log("Audio play blocked on unmute:", err)
-                  );
-                }, 100);
-              }
             }}
             className="p-2 sm:p-3 rounded-full bg-purple-200/90 hover:bg-purple-300/90 transition-colors shadow-md"
             aria-label={isMuted ? "Unmute" : "Mute"}
