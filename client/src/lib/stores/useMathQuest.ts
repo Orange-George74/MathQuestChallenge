@@ -46,155 +46,241 @@ interface MathQuestState {
 const generateMathQuestions = (): MathQuestion[] => {
   // Pre-defined list of kid-friendly questions organized by type
   
-  // Addition questions (max 3)
-  const additionQuestions: MathQuestion[] = [
-    {
+  // Helper function to create randomized answer options
+const createRandomizedOptions = (correctAnswer: string, otherOptions: string[]): [string[], number] => {
+  // Combine all options
+  const allOptions = [correctAnswer, ...otherOptions];
+  
+  // Shuffle the options
+  const shuffledOptions = shuffleArray([...allOptions]);
+  
+  // Find the index of the correct answer in the shuffled array
+  const correctIndex = shuffledOptions.indexOf(correctAnswer);
+  
+  return [shuffledOptions, correctIndex];
+};
+
+// Addition questions (max 3)
+const additionQuestions: MathQuestion[] = [
+  (() => {
+    const correctAnswer = "8";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["7", "9", "6"]);
+    return {
       id: 0,
       question: "What is 3 + 5?",
-      options: ["8", "7", "9", "6"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "10";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["9", "11", "8"]);
+    return {
       id: 1,
       question: "What is 4 + 6?",
-      options: ["10", "9", "11", "8"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "9";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["8", "10", "7"]);
+    return {
       id: 2,
       question: "What is 2 + 7?",
-      options: ["9", "8", "10", "7"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    }
-  ];
-  
-  // Subtraction questions (max 3)
-  const subtractionQuestions: MathQuestion[] = [
-    {
+    };
+  })()
+];
+
+// Subtraction questions (max 3)
+const subtractionQuestions: MathQuestion[] = [
+  (() => {
+    const correctAnswer = "6";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["7", "5", "4"]);
+    return {
       id: 3,
       question: "What is 9 - 3?",
-      options: ["6", "7", "5", "4"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "6";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["5", "7", "8"]);
+    return {
       id: 4,
       question: "What is 10 - 4?",
-      options: ["6", "5", "7", "8"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "3";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["4", "2", "5"]);
+    return {
       id: 5,
       question: "What is 8 - 5?",
-      options: ["3", "4", "2", "5"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    }
-  ];
-  
-  // Multiplication questions (max 3)
-  const multiplicationQuestions: MathQuestion[] = [
-    {
+    };
+  })()
+];
+
+// Multiplication questions (max 3)
+const multiplicationQuestions: MathQuestion[] = [
+  (() => {
+    const correctAnswer = "6";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["5", "7", "8"]);
+    return {
       id: 6,
       question: "What is 2 × 3?",
-      options: ["6", "5", "7", "8"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "9";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["6", "12", "8"]);
+    return {
       id: 7,
       question: "What is 3 × 3?",
-      options: ["9", "6", "12", "8"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "10";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["12", "8", "15"]);
+    return {
       id: 8,
       question: "What is 5 × 2?",
-      options: ["10", "12", "8", "15"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'arithmetic'
-    }
-  ];
-  
-  // Shape identification questions (max 3)
-  const shapeQuestions: MathQuestion[] = [
-    {
+    };
+  })()
+];
+
+// Shape identification questions (max 3)
+const shapeQuestions: MathQuestion[] = [
+  (() => {
+    const correctAnswer = "Triangle";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["Square", "Circle", "Rectangle"]);
+    return {
       id: 9,
       question: "A shape with 3 sides is called a...",
-      options: ["Triangle", "Square", "Circle", "Rectangle"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'geometry'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "Square";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["Rectangle", "Triangle", "Circle"]);
+    return {
       id: 10,
       question: "A shape with 4 equal sides is called a...",
-      options: ["Square", "Rectangle", "Triangle", "Circle"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'geometry'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "Circle";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["Square", "Triangle", "Rectangle"]);
+    return {
       id: 11,
       question: "Which shape has no corners?",
-      options: ["Circle", "Square", "Triangle", "Rectangle"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'geometry'
-    }
-  ];
-  
-  // Counting and angle questions (max 3)
-  const countingQuestions: MathQuestion[] = [
-    {
+    };
+  })()
+];
+
+// Counting and angle questions (max 3)
+const countingQuestions: MathQuestion[] = [
+  (() => {
+    const correctAnswer = "3";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["4", "5", "6"]);
+    return {
       id: 12,
       question: "How many corners does a triangle have?",
-      options: ["3", "4", "5", "6"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'geometry'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "0";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["1", "2", "Many"]);
+    return {
       id: 13,
       question: "How many angles does a circle have?",
-      options: ["0", "1", "2", "Many"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'geometry'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "4";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["3", "5", "6"]);
+    return {
       id: 14,
       question: "How many sides does a rectangle have?",
-      options: ["4", "3", "5", "6"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'geometry'
-    }
-  ];
-  
-  // Visual composite shape questions (max 3)
-  const visualShapeQuestions: MathQuestion[] = [
-    {
+    };
+  })()
+];
+
+// Visual composite shape questions (max 3)
+const visualShapeQuestions: MathQuestion[] = [
+  (() => {
+    const correctAnswer = "Square and triangle";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["Circle and square", "Triangle and circle", "Rectangle and oval"]);
+    return {
       id: 15,
       question: "A house shape is made from which two basic shapes?",
-      options: ["Square and triangle", "Circle and square", "Triangle and circle", "Rectangle and oval"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'mixed'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "5";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["4", "6", "7"]);
+    return {
       id: 16,
       question: "How many corners does a house shape have?",
-      options: ["5", "4", "6", "7"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'mixed'
-    },
-    {
+    };
+  })(),
+  (() => {
+    const correctAnswer = "Crescent";
+    const [options, correctIndex] = createRandomizedOptions(correctAnswer, ["Triangle", "Square", "Hexagon"]);
+    return {
       id: 17,
       question: "What shape looks like a circle with a bite taken out?",
-      options: ["Crescent", "Triangle", "Square", "Hexagon"],
-      correctAnswer: 0,
+      options,
+      correctAnswer: correctIndex,
       questionType: 'mixed'
-    }
-  ];
+    };
+  })()
+];
   
   // Choose just 3 standard math problems (1 from each operation)
   const mathProblems = [
