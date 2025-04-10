@@ -357,9 +357,45 @@ const generateProblem = (round: number): ShapeSnapProblem => {
   // Shuffle the cards
   const shuffledCards = shuffleArray(finalVerifiedCards);
   
+  // ABSOLUTELY CRITICAL FINAL CHECK: 
+  // Force ensure we have EXACTLY 20 cards with valid properties before returning
+  const finalCardSet = shuffledCards.map(card => ({ 
+    ...card, 
+    isSelected: false,
+    // Guarantee every card has a type and color
+    type: card.type || 'circle',
+    color: card.color || 'blue', 
+    dimension: card.dimension || '2d'
+  }));
+  
+  // If we somehow still don't have exactly 20 cards, force fix it now
+  const guaranteedCards = [...finalCardSet];
+  if (guaranteedCards.length !== 20) {
+    console.error(`CRITICAL ERROR: After all validation, still have ${guaranteedCards.length} cards instead of 20!`);
+    
+    // Add cards if we have less than 20
+    while (guaranteedCards.length < 20) {
+      guaranteedCards.push({
+        id: 5000 + guaranteedCards.length,
+        type: 'circle',
+        color: 'blue',
+        dimension: '2d',
+        isSelected: false
+      });
+    }
+    
+    // Trim cards if we have more than 20 (should never happen)
+    if (guaranteedCards.length > 20) {
+      guaranteedCards.length = 20;
+    }
+  }
+  
+  // Final debugging count
+  console.log(`FINAL VERIFICATION: Returning exactly ${guaranteedCards.length} cards`);
+  
   return {
     homeCard,
-    cards: shuffledCards.map(card => ({ ...card, isSelected: false })),
+    cards: guaranteedCards,
     matchingCriteria,
     matchingValue
   };
