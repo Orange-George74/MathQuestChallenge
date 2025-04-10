@@ -104,7 +104,8 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
       selectedCards: [],
       roundStartTime: now,
       gameStartTime: now,
-      totalTimeElapsed: 0
+      totalTimeElapsed: 0,
+      previousTargetResults: [] // Reset previous target results when starting a new game
     });
     
     get().generateNewRound();
@@ -122,7 +123,8 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
       incorrect: 0,
       roundStartTime: null,
       gameStartTime: null,
-      totalTimeElapsed: 0
+      totalTimeElapsed: 0,
+      previousTargetResults: [] // Reset previous target results when restarting the game
     });
   },
   
@@ -291,11 +293,82 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
         targetResult = 12;
       }
       
+      // Check if this target result is the same as the previous round's result
+      // If so, modify it to ensure variety
+      if (previousTargetResults.length > 0 && 
+          targetResult === previousTargetResults[previousTargetResults.length - 1]) {
+        
+        console.log("Avoiding duplicate target:", targetResult);
+        
+        // Change one of the card values to create a different result
+        if (operation === '+') {
+          // For addition, just increase one card by 1
+          cards[firstCardIndex].value += 1;
+          targetResult = cards[firstCardIndex].value + cards[secondCardIndex].value;
+        } else if (operation === '-') {
+          // For subtraction, adjust to ensure we still get a positive result
+          const max = Math.max(cards[firstCardIndex].value, cards[secondCardIndex].value);
+          const min = Math.min(cards[firstCardIndex].value, cards[secondCardIndex].value);
+          
+          if (max > min + 1) {
+            // Can safely subtract 1 from max
+            if (cards[firstCardIndex].value === max) {
+              cards[firstCardIndex].value -= 1;
+            } else {
+              cards[secondCardIndex].value -= 1;
+            }
+            targetResult = Math.max(cards[firstCardIndex].value, cards[secondCardIndex].value) - 
+                          Math.min(cards[firstCardIndex].value, cards[secondCardIndex].value);
+          } else {
+            // Add 1 to max instead
+            if (cards[firstCardIndex].value === max) {
+              cards[firstCardIndex].value += 1;
+            } else {
+              cards[secondCardIndex].value += 1;
+            }
+            targetResult = Math.max(cards[firstCardIndex].value, cards[secondCardIndex].value) - 
+                          Math.min(cards[firstCardIndex].value, cards[secondCardIndex].value);
+          }
+        } else if (operation === '×') {
+          // For multiplication, add 1 to a factor
+          cards[firstCardIndex].value += 1;
+          targetResult = cards[firstCardIndex].value * cards[secondCardIndex].value;
+          
+          // Make sure it's still kid-friendly
+          if (targetResult > 25) {
+            cards[firstCardIndex].value -= 1;
+            cards[secondCardIndex].value -= 1;
+            targetResult = cards[firstCardIndex].value * cards[secondCardIndex].value;
+          }
+        } else if (operation === '÷') {
+          // For division, this is trickier as we need to maintain divisibility
+          // Let's try to find a simple alternative
+          const possibleDivisors = [2, 3, 4, 5];
+          
+          for (const divisor of possibleDivisors) {
+            if (divisor !== cards[secondCardIndex].value && 
+                cards[firstCardIndex].value % divisor === 0) {
+              cards[secondCardIndex].value = divisor;
+              targetResult = cards[firstCardIndex].value / cards[secondCardIndex].value;
+              break;
+            }
+          }
+        }
+        
+        console.log("New target result:", targetResult);
+      }
+      
+      // Update the previousTargetResults array
+      const updatedPreviousResults = [...previousTargetResults, targetResult];
+      // Keep only the last 5 results
+      const limitedResults = updatedPreviousResults.slice(-5);
+      
       set({ 
         cards, 
         currentOperation: operation, 
         targetResult, 
-        selectedCards: []
+        selectedCards: [],
+        previousTargetResults: limitedResults
       });
     } catch (error) {
       console.error("Error in generateNewRound:", error);
@@ -311,7 +384,8 @@ export const useChallengeMania = create<ChallengeManiagame>((set, get) => ({
         cards: fallbackCards,
         currentOperation: '+',
         targetResult: 10,
-        selectedCards: []
+        selectedCards: [],
+        previousTargetResults: [...get().previousTargetResults, 10]
       });
     }
   },
