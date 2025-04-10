@@ -133,6 +133,9 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     shape => shape.id !== homeCard.id && shape[matchingCriteria] === matchingValue
   );
   
+  // Log the number of shapes to debug
+  console.log(`Generated ${allShapes.length} shapes for all shapes`);
+  
   // Ensure we have at least 2 more matching cards (plus home card = 3 total minimum)
   while (matchingCards.length < 2) {
     // Create a new matching card
@@ -161,6 +164,9 @@ const generateProblem = (round: number): ShapeSnapProblem => {
   
   // Combine matching and non-matching cards to create the final set of 20 cards
   const totalCards = [...limitedMatchingCards, ...nonMatchingCards.slice(0, 20 - limitedMatchingCards.length)];
+  
+  // Log to ensure we have exactly 20 cards
+  console.log(`Created ${totalCards.length} total cards for the game`);
   
   // Shuffle the cards
   const shuffledCards = shuffleArray(totalCards);

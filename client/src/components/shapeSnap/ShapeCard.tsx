@@ -63,7 +63,11 @@ const shapeComponents: Record<string, React.FC<{color: string, className?: strin
 };
 
 const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClick }) => {
-  const ShapeComponent = shapeComponents[shape.type];
+  // Default to circle if shape type doesn't exist
+  const ShapeComponent = shapeComponents[shape.type] || shapeComponents.circle;
+
+  // Debug shape rendering issues
+  console.log("Rendering shape:", shape.type, "exists:", !!shapeComponents[shape.type]);
 
   return (
     <div 
@@ -77,10 +81,12 @@ const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClic
       )}
       onClick={isHomeCard ? undefined : onClick}
     >
-      <ShapeComponent 
-        color={shape.color} 
-        className="w-full h-full" 
-      />
+      {ShapeComponent && (
+        <ShapeComponent 
+          color={shape.color} 
+          className="w-full h-full" 
+        />
+      )}
       
       {isHomeCard && (
         <div className="absolute -bottom-7 left-0 right-0 text-center text-sm font-bold text-blue-800">

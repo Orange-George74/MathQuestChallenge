@@ -67,14 +67,14 @@ const ShapeSnapBoard: React.FC = () => {
         
         {/* Right side info with check button */}
         <div className="flex flex-col items-center w-1/4 gap-2">
-          <div className="bg-purple-200 p-3 rounded-lg text-center w-full border-2 border-purple-400 shadow-md">
-            <p className="text-sm font-semibold text-purple-700">Find</p>
-            <p className="text-3xl font-bold text-purple-800">{matchingCardsCount}</p>
-            <p className="text-sm font-semibold text-purple-700">matching cards</p>
+          <div className="bg-purple-200 p-2 rounded-lg text-center w-full border-2 border-purple-400 shadow-md">
+            <p className="text-xs font-semibold text-purple-700">Find</p>
+            <p className="text-2xl font-bold text-purple-800">{matchingCardsCount}</p>
+            <p className="text-xs font-semibold text-purple-700">matching cards</p>
           </div>
           <Button
             onClick={checkAnswer}
-            className="w-full py-2 px-3 bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold rounded-lg shadow-lg hover:shadow-xl"
+            className="w-full py-3 px-4 bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
           >
             Check Answer
           </Button>
