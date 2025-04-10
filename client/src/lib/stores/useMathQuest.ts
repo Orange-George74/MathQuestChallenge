@@ -44,32 +44,100 @@ interface MathQuestState {
 
 // Generate a batch of math questions
 const generateMathQuestions = (): MathQuestion[] => {
-  const questionTypes: QuestionType[] = ['arithmetic', 'geometry', 'mixed'];
-  const questions: MathQuestion[] = [];
-  
-  // Generate 10 questions (2-3 of each type)
-  for (let i = 0; i < 10; i++) {
-    const questionType = questionTypes[i % 3];
+  // Pre-defined list of kid-friendly questions
+  const kidFriendlyQuestions: MathQuestion[] = [
+    // Addition questions (simple)
+    {
+      id: 0,
+      question: "What is 3 + 5?",
+      options: ["8", "7", "9", "6"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    },
+    {
+      id: 1,
+      question: "What is 4 + 6?",
+      options: ["10", "9", "11", "8"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    },
     
-    // Generate question based on type
-    if (questionType === 'arithmetic') {
-      questions.push(generateArithmeticQuestion(i));
-    } else if (questionType === 'geometry') {
-      questions.push(generateGeometryQuestion(i));
-    } else {
-      // Mixed questions can be either arithmetic or simple word problems
-      questions.push(Math.random() < 0.5 ? 
-        generateArithmeticQuestion(i) : 
-        generateGeometryQuestion(i));
+    // Subtraction questions (simple)
+    {
+      id: 2,
+      question: "What is 9 - 3?",
+      options: ["6", "7", "5", "4"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    },
+    {
+      id: 3,
+      question: "What is 10 - 4?",
+      options: ["6", "5", "7", "8"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
+    },
+    
+    // Shape identification
+    {
+      id: 4,
+      question: "A shape with 3 sides is called a...",
+      options: ["Triangle", "Square", "Circle", "Rectangle"],
+      correctAnswer: 0,
+      questionType: 'geometry'
+    },
+    {
+      id: 5,
+      question: "A shape with 4 equal sides is called a...",
+      options: ["Square", "Rectangle", "Triangle", "Circle"],
+      correctAnswer: 0,
+      questionType: 'geometry'
+    },
+    
+    // Counting
+    {
+      id: 6,
+      question: "How many corners does a triangle have?",
+      options: ["3", "4", "5", "6"],
+      correctAnswer: 0,
+      questionType: 'geometry'
+    },
+    
+    // Fun question
+    {
+      id: 7,
+      question: "How many angles does a circle have?",
+      options: ["0", "1", "2", "Many"],
+      correctAnswer: 0,
+      questionType: 'geometry'
+    },
+    
+    // Visual shape
+    {
+      id: 8,
+      question: "A house shape is made from which two basic shapes?",
+      options: ["Square and triangle", "Circle and square", "Triangle and circle", "Rectangle and oval"],
+      correctAnswer: 0,
+      questionType: 'mixed'
+    },
+    
+    // Simple multiplication
+    {
+      id: 9,
+      question: "What is 2 × 3?",
+      options: ["6", "5", "7", "8"],
+      correctAnswer: 0,
+      questionType: 'arithmetic'
     }
-  }
+  ];
   
-  return questions;
+  // Shuffle the questions
+  return shuffleArray([...kidFriendlyQuestions]);
 };
 
-// Generate an arithmetic question
+// These functions are preserved for future use but not active
 const generateArithmeticQuestion = (id: number): MathQuestion => {
-  const operations = ['+', '-', '×', '÷'];
+  const operations = ['+', '-'];
   const operationIndex = Math.floor(Math.random() * operations.length);
   const operation = operations[operationIndex];
   
@@ -77,33 +145,20 @@ const generateArithmeticQuestion = (id: number): MathQuestion => {
   
   switch (operation) {
     case '+':
-      num1 = Math.floor(Math.random() * 50) + 1;
-      num2 = Math.floor(Math.random() * 50) + 1;
+      num1 = Math.floor(Math.random() * 10) + 1; // Simpler numbers (1-10)
+      num2 = Math.floor(Math.random() * 10) + 1;
       answer = num1 + num2;
       question = `What is ${num1} + ${num2}?`;
       break;
     case '-':
-      num1 = Math.floor(Math.random() * 50) + 50; // Ensure positive result
-      num2 = Math.floor(Math.random() * num1);
+      num2 = Math.floor(Math.random() * 5) + 1; // Smaller subtraction (1-5)
+      num1 = Math.floor(Math.random() * 5) + 5; // First number 5-10
       answer = num1 - num2;
       question = `What is ${num1} - ${num2}?`;
       break;
-    case '×':
-      num1 = Math.floor(Math.random() * 12) + 1;
-      num2 = Math.floor(Math.random() * 12) + 1;
-      answer = num1 * num2;
-      question = `What is ${num1} × ${num2}?`;
-      break;
-    case '÷':
-      num2 = Math.floor(Math.random() * 12) + 1;
-      const factor = Math.floor(Math.random() * 12) + 1;
-      num1 = num2 * factor; // Ensure clean division
-      answer = factor;
-      question = `What is ${num1} ÷ ${num2}?`;
-      break;
     default:
-      num1 = Math.floor(Math.random() * 20) + 1;
-      num2 = Math.floor(Math.random() * 20) + 1;
+      num1 = Math.floor(Math.random() * 5) + 1;
+      num2 = Math.floor(Math.random() * 5) + 1;
       answer = num1 + num2;
       question = `What is ${num1} + ${num2}?`;
   }
@@ -113,7 +168,7 @@ const generateArithmeticQuestion = (id: number): MathQuestion => {
   
   // Generate 3 wrong options that are close to the answer
   while (options.length < 4) {
-    const offset = Math.floor(Math.random() * 10) - 5; // -5 to +4
+    const offset = Math.floor(Math.random() * 5) - 2; // -2 to +2 (smaller range)
     const wrongAnswer = answer + offset;
     
     // Ensure no duplicates and no negative answers
@@ -135,77 +190,44 @@ const generateArithmeticQuestion = (id: number): MathQuestion => {
   };
 };
 
-// Generate a geometry question
+// This is kept for reference but we're using the predefined questions
 const generateGeometryQuestion = (id: number): MathQuestion => {
-  const questionTypes = [
-    'rectangle-area',
-    'triangle-area',
-    'perimeter',
-    'square-area',
-    'angles'
+  // Simple geometry questions for kids
+  const questions = [
+    {
+      question: "How many sides does a triangle have?",
+      answer: "3",
+      options: ["3", "4", "5", "6"]
+    },
+    {
+      question: "How many sides does a square have?",
+      answer: "4",
+      options: ["3", "4", "5", "6"]
+    },
+    {
+      question: "Which shape has no corners?",
+      answer: "Circle",
+      options: ["Circle", "Square", "Triangle", "Rectangle"]
+    },
+    {
+      question: "How many corners does a rectangle have?",
+      answer: "4",
+      options: ["3", "4", "5", "6"]
+    }
   ];
   
-  const type = questionTypes[Math.floor(Math.random() * questionTypes.length)];
-  let question, answer, options;
-  
-  switch (type) {
-    case 'rectangle-area':
-      const width = Math.floor(Math.random() * 10) + 2;
-      const height = Math.floor(Math.random() * 10) + 2;
-      answer = width * height;
-      question = `What is the area of a rectangle with width ${width} and height ${height}?`;
-      break;
-    case 'triangle-area':
-      const base = Math.floor(Math.random() * 10) + 2;
-      const triangleHeight = Math.floor(Math.random() * 10) + 2;
-      answer = Math.floor((base * triangleHeight) / 2);
-      question = `What is the area of a triangle with base ${base} and height ${triangleHeight}?`;
-      break;
-    case 'perimeter':
-      const side1 = Math.floor(Math.random() * 10) + 2;
-      const side2 = Math.floor(Math.random() * 10) + 2;
-      answer = 2 * (side1 + side2);
-      question = `What is the perimeter of a rectangle with sides ${side1} and ${side2}?`;
-      break;
-    case 'square-area':
-      const side = Math.floor(Math.random() * 10) + 2;
-      answer = side * side;
-      question = `What is the area of a square with side length ${side}?`;
-      break;
-    case 'angles':
-      const angle1 = Math.floor(Math.random() * 80) + 10;
-      const angle2 = Math.floor(Math.random() * 80) + 10;
-      answer = 180 - angle1 - angle2;
-      question = `If two angles in a triangle measure ${angle1}° and ${angle2}°, what is the third angle?`;
-      break;
-    default:
-      const radius = Math.floor(Math.random() * 10) + 1;
-      answer = Math.floor(2 * Math.PI * radius);
-      question = `What is the approximate circumference of a circle with radius ${radius}? (Use 3.14 for π)`;
-  }
-  
-  // Generate 4 options with one correct answer
-  options = [answer.toString()];
-  
-  // Generate 3 wrong options that are close to the answer
-  while (options.length < 4) {
-    const offset = Math.floor(Math.random() * 10) - 5; // -5 to +4
-    const wrongAnswer = answer + offset;
-    
-    // Ensure no duplicates and no negative answers
-    if (!options.includes(wrongAnswer.toString()) && wrongAnswer > 0) {
-      options.push(wrongAnswer.toString());
-    }
-  }
+  // Pick a random question
+  const randomIndex = Math.floor(Math.random() * questions.length);
+  const selectedQuestion = questions[randomIndex];
   
   // Shuffle the options
-  options = shuffleArray(options);
-  const correctAnswer = options.indexOf(answer.toString());
+  const shuffledOptions = shuffleArray([...selectedQuestion.options]);
+  const correctAnswer = shuffledOptions.indexOf(selectedQuestion.answer);
   
   return {
     id,
-    question,
-    options,
+    question: selectedQuestion.question,
+    options: shuffledOptions,
     correctAnswer,
     questionType: 'geometry'
   };

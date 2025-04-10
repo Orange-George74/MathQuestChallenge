@@ -46,7 +46,7 @@ const MathQuestOver: React.FC<MathQuestOverProps> = ({ onContinue }) => {
   return (
     <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg w-full max-w-2xl mx-auto">
       <h2 className="text-2xl sm:text-3xl font-bold text-center text-blue-800 mb-3">
-        Math Quest Complete!
+        101 with Albert Complete!
       </h2>
       
       <p className={`text-center text-xl font-bold mb-6 ${outcomeClass}`}>
@@ -57,11 +57,8 @@ const MathQuestOver: React.FC<MathQuestOverProps> = ({ onContinue }) => {
         <p className="text-lg font-bold text-blue-800 mb-2">
           {latestResult?.title || 'Math Explorer'}
         </p>
-        <p className="text-3xl font-bold text-green-600 mb-2">
+        <p className="text-3xl font-bold text-blue-700 mb-2">
           {playerScore} points
-        </p>
-        <p className="text-sm text-gray-600">
-          Time: {formatTime(timer)}
         </p>
       </div>
       
@@ -77,17 +74,17 @@ const MathQuestOver: React.FC<MathQuestOverProps> = ({ onContinue }) => {
           </div>
         </div>
         
-        <div className="bg-purple-50 p-4 rounded-lg text-center">
+        <div className="bg-blue-50 p-4 rounded-lg text-center">
           <p className="text-sm text-gray-600">Final Score Comparison</p>
           <div className="flex justify-around items-center">
             <div>
-              <p className="text-xs text-gray-500">You</p>
-              <p className="text-lg font-bold text-purple-700">{playerScore}</p>
+              <p className="text-xs text-blue-700 font-medium">You</p>
+              <p className="text-lg font-bold text-blue-700">{playerScore}</p>
             </div>
             <div className="text-gray-400">vs</div>
             <div>
-              <p className="text-xs text-gray-500">Albert</p>
-              <p className="text-lg font-bold text-blue-700">{albertScore}</p>
+              <p className="text-xs text-green-700 font-medium">Albert</p>
+              <p className="text-lg font-bold text-green-700">{albertScore}</p>
             </div>
           </div>
         </div>
@@ -96,10 +93,10 @@ const MathQuestOver: React.FC<MathQuestOverProps> = ({ onContinue }) => {
       <div className="bg-yellow-50 p-4 rounded-lg mb-6">
         <h3 className="font-bold text-yellow-800 mb-2">What you learned</h3>
         <ul className="list-disc pl-5 text-gray-700 space-y-1">
-          <li>Basic arithmetic operations (addition, subtraction, multiplication, division)</li>
-          <li>Geometry concepts (area, perimeter, angles)</li>
-          <li>Problem-solving and critical thinking skills</li>
-          <li>Speed and accuracy in mathematical calculations</li>
+          <li>Basic addition and subtraction</li>
+          <li>Identifying geometric shapes</li>
+          <li>Counting corners and angles</li>
+          <li>Simple problem-solving skills</li>
         </ul>
       </div>
       
