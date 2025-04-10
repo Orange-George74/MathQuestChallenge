@@ -237,8 +237,8 @@ const MathQuestBoard: React.FC = () => {
               // Highlighting with green for user's answer and blue for Albert's
               showResult && index === correctAnswer ? "bg-gray-100 border-2 border-yellow-500 font-bold" : // Correct answer highlighted in yellow
               showResult && index === playerAnswer && playerAnswer !== correctAnswer ? "bg-red-50 border-2 border-red-300" : // Wrong player answer
-              playerAnswer === index ? "bg-green-100 border-2 border-green-500" : // User selected (green)
-              showResult && index === albertAnswer ? "bg-blue-100 border-2 border-blue-500" : // Albert's answer (blue)
+              playerAnswer === index ? "bg-green-100 border-2 border-green-600" : // User selected (green)
+              showResult && index === albertAnswer ? "bg-blue-100 border-2 border-blue-600" : // Albert's answer (blue)
               "bg-gray-100 border-2 border-gray-300 hover:bg-gray-200", // Unselected
               showResult || playerAnswer !== -1 ? "cursor-default" : "cursor-pointer hover:translate-y-[-2px]"
             )}
@@ -251,10 +251,10 @@ const MathQuestBoard: React.FC = () => {
             {showResult && (
               <div className="mt-2 flex justify-center gap-2">
                 {playerAnswer === index && (
-                  <span className="bg-green-200 text-green-800 px-2 py-1 rounded text-xs">You</span>
+                  <span className="bg-green-200 text-green-800 font-medium px-2 py-1 rounded text-xs">You</span>
                 )}
                 {albertAnswer === index && (
-                  <span className="bg-blue-200 text-blue-800 px-2 py-1 rounded text-xs">Albert</span>
+                  <span className="bg-blue-200 text-blue-800 font-medium px-2 py-1 rounded text-xs">Albert</span>
                 )}
                 {index === correctAnswer && (
                   <span className="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">✓ Correct</span>
