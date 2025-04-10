@@ -159,8 +159,8 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     shape => shape.id !== homeCard.id && shape[matchingCriteria] !== matchingValue
   );
   
-  // Combine matching and non-matching cards to create the final set of cards
-  const totalCards = [...limitedMatchingCards, ...nonMatchingCards.slice(0, 19 - limitedMatchingCards.length)];
+  // Combine matching and non-matching cards to create the final set of 20 cards
+  const totalCards = [...limitedMatchingCards, ...nonMatchingCards.slice(0, 20 - limitedMatchingCards.length)];
   
   // Shuffle the cards
   const shuffledCards = shuffleArray(totalCards);

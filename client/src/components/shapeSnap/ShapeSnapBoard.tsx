@@ -36,9 +36,6 @@ const ShapeSnapBoard: React.FC = () => {
     } else if (criteria === 'color') {
       // Capitalize the color name
       return `all ${value.charAt(0).toUpperCase() + value.slice(1)} shapes`;
-    } else if (criteria === 'dimension') {
-      // Format dimension
-      return value === '2d' ? 'all 2D shapes' : 'all 3D shapes';
     }
     return value;
   };
@@ -70,10 +67,10 @@ const ShapeSnapBoard: React.FC = () => {
         
         {/* Right side info with check button */}
         <div className="flex flex-col items-center w-1/4 gap-2">
-          <div className="bg-purple-50 p-3 rounded-lg text-center w-full">
-            <p className="text-sm text-gray-600">Find</p>
-            <p className="text-2xl font-bold text-purple-700">{matchingCardsCount}</p>
-            <p className="text-sm text-gray-600">matching cards</p>
+          <div className="bg-purple-200 p-3 rounded-lg text-center w-full border-2 border-purple-400 shadow-md">
+            <p className="text-sm font-semibold text-purple-700">Find</p>
+            <p className="text-3xl font-bold text-purple-800">{matchingCardsCount}</p>
+            <p className="text-sm font-semibold text-purple-700">matching cards</p>
           </div>
           <Button
             onClick={checkAnswer}
