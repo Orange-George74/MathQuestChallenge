@@ -182,7 +182,7 @@ function App() {
     activeGame === 'challengeMania' ? 'MathQuest: Challenge Mania' : 
     activeGame === 'measurementShowdown' ? 'MathQuest: Measurement Showdown' :
     activeGame === 'shapeSnap' ? 'MathQuest: Shape Snap' :
-    'MathQuest: Math Quest with Albert';
+    'MathQuest: 101 with Albert';
     
   // Add buttons to quickly switch between games for testing
   const switchToGame = (game: GameType) => {
@@ -491,14 +491,13 @@ function App() {
                     ) : (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Math Quest with Albert the AI is a fun math game where you compete against 
-                          Albert, an AI character with glasses and curly hair. You'll both answer a series 
-                          of math questions, trying to earn the highest score!
+                          "101 with Albert" is a fun math game where you compete against a friendly math student named Albert!
+                          You'll both answer a series of fun math and geometry questions, trying to earn the highest score!
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Each round presents a new math problem with four possible answers. You'll select 
-                          your answer first, then Albert will make his choice. After both selections, 
-                          you'll see who was correct!
+                          Each round presents a simple math problem with four possible answers. You'll select 
+                          your answer first, then Albert will make his choice. Watch his face change as he thinks!
+                          After both selections, you'll see who got it right.
                         </p>
                         <div className="bg-blue-50 p-3 rounded-lg mb-3">
                           <h3 className="font-bold text-blue-800 mb-2">Scoring:</h3>
@@ -509,7 +508,7 @@ function App() {
                           </ul>
                         </div>
                         <p className="text-sm sm:text-base text-gray-700 font-semibold">
-                          Complete all 10 rounds to see if you can outscore Albert!
+                          Complete all 10 rounds to see if you can get to 101 points before Albert!
                         </p>
                       </>
                     )}

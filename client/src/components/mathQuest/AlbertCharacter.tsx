@@ -28,12 +28,12 @@ const AlbertCharacter: React.FC<AlbertCharacterProps> = ({
           faceColor: 'text-blue-700',
           expression: (
             <>
-              {/* Thinking expression - eyes looking up */}
-              <circle cx="9" cy="12" r="1.5" />
-              <circle cx="15" cy="12" r="1.5" />
+              {/* Thinking expression - softer eyes looking up */}
+              <path d="M8 11.5c.5-1 1.5-1 2.5 0" strokeWidth="1.2" />
+              <path d="M13.5 11.5c.5-1 1.5-1 2.5 0" strokeWidth="1.2" />
               <line x1="9" y1="10" x2="15" y2="10" strokeWidth="0.75" />
-              {/* Neutral mouth */}
-              <line x1="10" y1="16" x2="14" y2="16" strokeWidth="1.5" strokeLinecap="round" />
+              {/* Slightly puzzled but friendly mouth */}
+              <path d="M10 16.5c1 0.25 3 0.25 4 0" strokeWidth="1.5" strokeLinecap="round" />
             </>
           )
         };
@@ -43,11 +43,11 @@ const AlbertCharacter: React.FC<AlbertCharacterProps> = ({
           faceColor: 'text-green-700',
           expression: (
             <>
-              {/* Happy eyes */}
-              <path d="M7.5 12c.5-1 1.5-1 3 0" />
-              <path d="M13.5 12c.5-1 1.5-1 3 0" />
-              {/* Smile */}
-              <path d="M8 16c1.5 1.5 6.5 1.5 8 0" strokeWidth="1.5" />
+              {/* Happy eyes - curved up more */}
+              <path d="M7.5 12c.5-1.2 1.5-1.2 3 0" strokeWidth="1.2" />
+              <path d="M13.5 12c.5-1.2 1.5-1.2 3 0" strokeWidth="1.2" />
+              {/* Big smile */}
+              <path d="M8 16c2 1.75 6 1.75 8 0" strokeWidth="1.5" strokeLinecap="round" />
             </>
           )
         };
@@ -57,11 +57,11 @@ const AlbertCharacter: React.FC<AlbertCharacterProps> = ({
           faceColor: 'text-red-700',
           expression: (
             <>
-              {/* Sad eyes */}
-              <circle cx="9" cy="12" r="1.5" />
-              <circle cx="15" cy="12" r="1.5" />
-              {/* Frown */}
-              <path d="M8 17c1.5-1 6.5-1 8 0" strokeWidth="1.5" />
+              {/* Sad but friendlier eyes */}
+              <path d="M8 13c.75 .5 2.25 .5 3 0" strokeWidth="1.2" />
+              <path d="M13 13c.75 .5 2.25 .5 3 0" strokeWidth="1.2" />
+              {/* Slight frown but not too sad */}
+              <path d="M8 17c1.5-.75 6.5-.75 8 0" strokeWidth="1.5" strokeLinecap="round" />
             </>
           )
         };
@@ -71,11 +71,11 @@ const AlbertCharacter: React.FC<AlbertCharacterProps> = ({
           faceColor: 'text-blue-700',
           expression: (
             <>
-              {/* Normal eyes */}
-              <circle cx="9" cy="12" r="1.5" />
-              <circle cx="15" cy="12" r="1.5" />
-              {/* Slight smile */}
-              <path d="M9 16c1.5 1 4.5 1 6 0" strokeWidth="1.5" />
+              {/* Friendlier eyes - slightly curved */}
+              <path d="M7.5 12c.5-.75 1.5-.75 3 0" strokeWidth="1.2" />
+              <path d="M13.5 12c.5-.75 1.5-.75 3 0" strokeWidth="1.2" />
+              {/* Wider, friendlier smile */}
+              <path d="M8 16c2 1.25 6 1.25 8 0" strokeWidth="1.5" strokeLinecap="round" />
             </>
           )
         };
