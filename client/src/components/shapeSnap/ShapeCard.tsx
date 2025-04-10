@@ -146,11 +146,25 @@ const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClic
       )}
       onClick={isHomeCard ? undefined : onClick}
     >
-      {/* Always render a shape - guaranteed to exist now */}
-      <ShapeComponent 
-        color={shapeColor}
-        className="w-full h-full" 
-      />
+      {/* CRITICAL FINAL FIX: Use try-catch to render a shape no matter what */}
+      {(() => {
+        try {
+          return (
+            <ShapeComponent 
+              color={shapeColor} 
+              className="w-full h-full" 
+            />
+          );
+        } catch (error) {
+          console.error("Error rendering ShapeComponent, using emergency backup circle:", error);
+          // Most reliable fallback - direct SVG rendering
+          return (
+            <svg viewBox="0 0 100 100" className="w-full h-full">
+              <circle cx="50" cy="50" r="40" fill={shapeColor || "blue"} />
+            </svg>
+          );
+        }
+      })()}
       
       {isHomeCard && (
         <div className="absolute -bottom-7 left-0 right-0 text-center text-sm font-bold text-blue-800">

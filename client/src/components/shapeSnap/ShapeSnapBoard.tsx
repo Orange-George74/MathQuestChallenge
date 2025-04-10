@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Shape, useShapeSnap, ShapeType, ShapeColor, ShapeDimension } from '../../lib/stores/useShapeSnap';
 import ShapeCard from './ShapeCard';
+import GuaranteedShapeCard from './GuaranteedShapeCard';
 import { Button } from '../ui/button';
 
 // Valid shape types for verification
@@ -144,9 +145,10 @@ const ShapeSnapBoard: React.FC = () => {
         
         {/* Home card in center */}
         <div className="flex-1 flex justify-center">
-          <ShapeCard 
+          <GuaranteedShapeCard 
             shape={verifiedHomeCard}
-            isHomeCard={true} 
+            isHomeCard={true}
+            index={999} 
           />
         </div>
         
@@ -211,10 +213,12 @@ const ShapeSnapBoard: React.FC = () => {
           };
           
           // Render the card with ultra-guaranteed properties
+          // New solution: Use the GuaranteedShapeCard component that handles all recovery scenarios
           return (
-            <ShapeCard 
+            <GuaranteedShapeCard 
               key={guaranteedShape.id || `pos-${index}`}
               shape={guaranteedShape}
+              index={index}
               onClick={() => selectCard(guaranteedShape.id)}
             />
           );
