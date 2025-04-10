@@ -68,6 +68,13 @@ function App() {
     restartGame: resetShapeSnap
   } = useShapeSnap();
   
+  // Math Quest state
+  const {
+    gamePhase: mathQuestPhase,
+    startGame: startMathQuest,
+    restartGame: resetMathQuest
+  } = useMathQuest();
+  
   const { initializeAudio, toggleMute, isMuted } = useAudioStore();
 
   // Initialize audio when component mounts, but only once
@@ -107,7 +114,8 @@ function App() {
     activeGame === 'colorfulChallenge' ? colorfulPhase : 
     activeGame === 'challengeMania' ? maniaPhase : 
     activeGame === 'measurementShowdown' ? measurementPhase :
-    shapeSnapPhase;
+    activeGame === 'shapeSnap' ? shapeSnapPhase :
+    mathQuestPhase;
   
   // Log the current game phase and audio state to debug
   console.log("Current game phase:", gamePhase);
@@ -130,12 +138,17 @@ function App() {
       setActiveGame('shapeSnap');
       resetMeasurement();
       setGameCycleCompleted(false);
-    } else {
-      // Fourth game complete, back to first - full cycle completed
-      setActiveGame('colorfulChallenge');
+    } else if (activeGame === 'shapeSnap') {
+      // Fourth game complete, move to fifth
+      setActiveGame('mathQuest');
       resetShapeSnap();
+      setGameCycleCompleted(false);
+    } else {
+      // Fifth game complete, back to first - full cycle completed
+      setActiveGame('colorfulChallenge');
+      resetMathQuest();
       
-      // This indicates we've completed all 4 games
+      // This indicates we've completed all 5 games
       setGameCycleCompleted(true);
       
       // Clear all game histories when a complete cycle is done
@@ -143,6 +156,7 @@ function App() {
       useChallengeMania.setState({ gameHistory: [] });
       useMeasurementShowdown.setState({ gameHistory: [] });
       useShapeSnap.setState({ gameHistory: [] });
+      useMathQuest.setState({ gameHistory: [] });
       
       console.log("Game cycle completed - all histories cleared");
     }
@@ -153,13 +167,15 @@ function App() {
     activeGame === 'colorfulChallenge' ? '1/5' : 
     activeGame === 'challengeMania' ? '2/5' : 
     activeGame === 'measurementShowdown' ? '3/5' :
-    '4/5';
+    activeGame === 'shapeSnap' ? '4/5' :
+    '5/5';
     
   const gameTitle = 
     activeGame === 'colorfulChallenge' ? 'MathQuest: The Colorful Challenge' : 
     activeGame === 'challengeMania' ? 'MathQuest: Challenge Mania' : 
     activeGame === 'measurementShowdown' ? 'MathQuest: Measurement Showdown' :
-    'MathQuest: Shape Snap';
+    activeGame === 'shapeSnap' ? 'MathQuest: Shape Snap' :
+    'MathQuest: Math Quest with Albert';
   
   // Function to handle starting the current game
   const startGame = () => {
@@ -181,6 +197,9 @@ function App() {
     } else if (activeGame === 'shapeSnap') {
       // For Shape Snap, start the game directly
       startShapeSnap();
+    } else if (activeGame === 'mathQuest') {
+      // For Math Quest, start the game directly
+      startMathQuest();
     }
   };
   
@@ -228,8 +247,10 @@ function App() {
               <ChallengeManiaOver onContinue={handleGameCompletion} />
             ) : activeGame === 'measurementShowdown' ? (
               <MeasurementShowdownOver onContinue={handleGameCompletion} />
-            ) : (
+            ) : activeGame === 'shapeSnap' ? (
               <ShapeSnapOver onContinue={handleGameCompletion} />
+            ) : (
+              <MathQuestOver onContinue={handleGameCompletion} />
             )
           ) : (
             <>
@@ -265,8 +286,10 @@ function App() {
                     <ChallengeManiaBoard />
                   ) : activeGame === 'measurementShowdown' ? (
                     <MeasurementShowdownBoard />
-                  ) : (
+                  ) : activeGame === 'shapeSnap' ? (
                     <ShapeSnapBoard />
+                  ) : (
+                    <MathQuestBoard />
                   )
                 )}
 
@@ -276,9 +299,12 @@ function App() {
                   <ChallengeManiaScoreboard />
                 ) : activeGame === 'measurementShowdown' ? (
                   <MeasurementShowdownScoreboard />
-                ) : (
+                ) : activeGame === 'shapeSnap' ? (
                   // Only show ShapeSnapScoreboard when game is in playing phase, not in ready phase
                   gamePhase === 'playing' && <ShapeSnapScoreboard />
+                ) : (
+                  // Show MathQuestScoreboard when game is in playing phase
+                  gamePhase === 'playing' && <MathQuestScoreboard />
                 )}
                 
                 {/* Make "How to Play" section more prominent */}
@@ -358,7 +384,7 @@ function App() {
                           Game includes 10 rounds: 4 length problems, 3 weight problems, and 3 volume problems.
                         </p>
                       </>
-                    ) : (
+                    ) : activeGame === 'shapeSnap' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
                           Learn about shapes and their attributes! In this game, you'll see a home card and 
@@ -406,6 +432,30 @@ function App() {
                             <li>Complete all 10 rounds to finish the game</li>
                           </ul>
                         </div>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
+                          Math Quest with Albert the AI is a fun math game where you compete against 
+                          Albert, an AI character with glasses and curly hair. You'll both answer a series 
+                          of math questions, trying to earn the highest score!
+                        </p>
+                        <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
+                          Each round presents a new math problem with four possible answers. You'll select 
+                          your answer first, then Albert will make his choice. After both selections, 
+                          you'll see who was correct!
+                        </p>
+                        <div className="bg-blue-50 p-3 rounded-lg mb-3">
+                          <h3 className="font-bold text-blue-800 mb-2">Scoring:</h3>
+                          <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm">
+                            <li>+10 points for each correct answer</li>
+                            <li>+5 bonus points when both you and Albert get the same correct answer</li>
+                            <li>No points for incorrect answers</li>
+                          </ul>
+                        </div>
+                        <p className="text-sm sm:text-base text-gray-700 font-semibold">
+                          Complete all 10 rounds to see if you can outscore Albert!
+                        </p>
                       </>
                     )}
                   </div>
