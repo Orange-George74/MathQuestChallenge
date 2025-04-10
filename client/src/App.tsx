@@ -162,9 +162,12 @@ function App() {
     }
   };
   
-  // For testing purposes, let's set the active game to Math Quest
-  // Comment or remove the next line when done testing
-  // setActiveGame('mathQuest');
+  // For testing purposes, set the active game to Math Quest on initial load
+  // Remove this useEffect when done testing
+  useEffect(() => {
+    // This will activate Math Quest for testing purposes
+    setActiveGame('mathQuest');
+  }, []);
   
   // Get current game number and title
   const gameNumber = 
