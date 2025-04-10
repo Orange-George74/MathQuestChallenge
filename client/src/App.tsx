@@ -163,6 +163,14 @@ function App() {
   };
   
 
+  // Set initial active game to colorfulChallenge (Game 1) if not set
+  useEffect(() => {
+    // This ensures the app starts with the first game 
+    // after removing the testing setup that was switching to mathQuest
+    if (activeGame !== 'colorfulChallenge') {
+      setActiveGame('colorfulChallenge');
+    }
+  }, []);
   
   // Get current game number and title
   const gameNumber = 
