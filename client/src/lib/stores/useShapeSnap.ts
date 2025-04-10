@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { shuffleArray } from '../math';
 
-export type ShapeType = 'triangle' | 'square' | 'circle' | 'rectangle' | 'oval' | 'hexagon' | 'cube' | 'sphere' | 'pyramid' | 'cone';
+export type ShapeType = 'triangle' | 'square' | 'circle' | 'rectangle' | 'oval' | 'hexagon' | 'star' | 'diamond' | 'heart' | 'crescent';
 export type ShapeColor = 'red' | 'blue' | 'green' | 'pink' | 'purple' | 'orange';
 export type ShapeDimension = '2d' | '3d';
 
@@ -60,7 +60,8 @@ interface ShapeSnapState {
 // Helper function to generate a collection of shapes for the game
 const generateShapes = (): Shape[] => {
   const shapes: Shape[] = [];
-  const shapeTypes: ShapeType[] = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'cube', 'sphere', 'pyramid', 'cone'];
+  // Only 2D shapes for simplicity, as requested
+  const shapeTypes: ShapeType[] = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent'];
   const colors: ShapeColor[] = ['red', 'blue', 'green', 'pink', 'purple', 'orange'];
   
   // Generate a diverse set of 20 shapes with unique combinations
@@ -69,11 +70,8 @@ const generateShapes = (): Shape[] => {
   // Generate at least one of each shape type
   for (const type of shapeTypes) {
     const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    // Assign appropriate dimension based on shape type
-    let dimension: ShapeDimension = '2d';
-    if (type === 'cube' || type === 'sphere' || type === 'pyramid' || type === 'cone') {
-      dimension = '3d';
-    }
+    // All shapes are 2D now
+    const dimension: ShapeDimension = '2d';
     
     shapes.push({
       id: id++,
@@ -83,19 +81,15 @@ const generateShapes = (): Shape[] => {
     });
   }
   
-  // Fill remaining slots with random combinations
+  // Fill remaining slots with random combinations (to reach 20 shapes total)
   while (shapes.length < 20) {
     const type = shapeTypes[Math.floor(Math.random() * shapeTypes.length)];
     const color = colors[Math.floor(Math.random() * colors.length)];
-    // Assign appropriate dimension based on shape type
-    let dimension: ShapeDimension = '2d';
-    if (type === 'cube' || type === 'sphere' || type === 'pyramid' || type === 'cone') {
-      dimension = '3d';
-    }
+    const dimension: ShapeDimension = '2d';
     
     // Avoid exact duplicates
     const isDuplicate = shapes.some(
-      shape => shape.type === type && shape.color === color && shape.dimension === dimension
+      shape => shape.type === type && shape.color === color
     );
     
     if (!isDuplicate) {
@@ -116,15 +110,12 @@ const generateProblem = (round: number): ShapeSnapProblem => {
   // Generate a collection of shapes
   const allShapes = generateShapes();
   
-  // Determine the matching criteria based on the round
-  // Alternate between type, color, and dimension to ensure variety
+  // Since we only have 2D shapes now, only alternate between type and color
   let matchingCriteria: MatchCriteria;
-  if (round % 3 === 1) {
+  if (round % 2 === 1) {
     matchingCriteria = 'type';
-  } else if (round % 3 === 2) {
-    matchingCriteria = 'color';
   } else {
-    matchingCriteria = 'dimension';
+    matchingCriteria = 'color';
   }
   
   // Select a random shape as the home card

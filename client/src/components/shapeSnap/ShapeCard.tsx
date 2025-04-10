@@ -40,30 +40,24 @@ const shapeComponents: Record<string, React.FC<{color: string, className?: strin
       <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" fill={color} />
     </svg>
   ),
-  // 3D shapes with pseudo-3D effect
-  cube: ({ color, className }) => (
+  star: ({ color, className }) => (
     <svg viewBox="0 0 100 100" className={className}>
-      <polygon points="30,30 70,30 70,70 30,70" fill={color} />
-      <polygon points="30,30 50,10 90,10 70,30" fill={color} opacity="0.8" />
-      <polygon points="70,30 90,10 90,50 70,70" fill={color} opacity="0.6" />
+      <polygon points="50,10 61,39 92,39 67,58 77,87 50,70 23,87 33,58 8,39 39,39" fill={color} />
     </svg>
   ),
-  sphere: ({ color, className }) => (
+  diamond: ({ color, className }) => (
     <svg viewBox="0 0 100 100" className={className}>
-      <circle cx="50" cy="50" r="40" fill={color} />
-      <ellipse cx="35" cy="35" rx="15" ry="10" fill="white" opacity="0.3" />
+      <polygon points="50,10 90,50 50,90 10,50" fill={color} />
     </svg>
   ),
-  pyramid: ({ color, className }) => (
+  heart: ({ color, className }) => (
     <svg viewBox="0 0 100 100" className={className}>
-      <polygon points="50,10 10,80 90,80" fill={color} />
-      <polygon points="50,10 90,80 50,80" fill={color} opacity="0.7" />
+      <path d="M50,85 C50,85 15,65 15,40 C15,20 30,10 50,30 C70,10 85,20 85,40 C85,65 50,85 50,85 Z" fill={color} />
     </svg>
   ),
-  cone: ({ color, className }) => (
+  crescent: ({ color, className }) => (
     <svg viewBox="0 0 100 100" className={className}>
-      <ellipse cx="50" cy="80" rx="40" ry="10" fill={color} opacity="0.8" />
-      <polygon points="50,10 90,80 10,80" fill={color} />
+      <path d="M50,10 A40,40 0 1,0 50,90 A30,30 0 1,1 50,10 Z" fill={color} />
     </svg>
   )
 };
@@ -78,7 +72,7 @@ const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClic
         isHomeCard 
           ? "bg-blue-100 border-4 border-blue-500 w-32 h-32 mx-auto"
           : "bg-white border-2 cursor-pointer w-24 h-24 hover:shadow-lg",
-        shape.isSelected && !isHomeCard && "border-4 border-green-500 scale-105",
+        shape.isSelected && !isHomeCard && "border-4 border-green-500 bg-green-100 scale-110 shadow-lg",
         !isHomeCard && "hover:scale-105"
       )}
       onClick={isHomeCard ? undefined : onClick}

@@ -50,7 +50,7 @@ const ShapeSnapBoard: React.FC = () => {
 
   return (
     <div className="bg-white/90 rounded-xl p-4 shadow-lg">
-      <h2 className="text-xl font-bold text-blue-800 text-center mb-4">
+      <h2 className="text-xl font-bold text-blue-800 text-center mb-4 bg-yellow-100 py-2 px-4 rounded-lg shadow-sm inline-block mx-auto">
         Round {currentRound}: Find {formatCriteria(problem.matchingCriteria, problem.matchingValue)}
       </h2>
       

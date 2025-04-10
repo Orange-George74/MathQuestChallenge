@@ -343,33 +343,21 @@ function App() {
                               <span className="px-1 bg-gray-100 rounded">rectangle</span>
                               <span className="px-1 bg-gray-100 rounded">oval</span>
                               <span className="px-1 bg-gray-100 rounded">hexagon</span>
-                              <span className="px-1 bg-gray-100 rounded">cube</span>
-                              <span className="px-1 bg-gray-100 rounded">sphere</span>
-                              <span className="px-1 bg-gray-100 rounded">pyramid</span>
-                              <span className="px-1 bg-gray-100 rounded">cone</span>
+                              <span className="px-1 bg-gray-100 rounded">star</span>
+                              <span className="px-1 bg-gray-100 rounded">diamond</span>
+                              <span className="px-1 bg-gray-100 rounded">heart</span>
+                              <span className="px-1 bg-gray-100 rounded">crescent</span>
                             </div>
                           </div>
                           <div className="bg-purple-50 p-2 rounded">
-                            <h3 className="font-bold text-purple-700 text-sm mb-1">Colors & Dimensions</h3>
-                            <div className="grid grid-cols-2 gap-1">
-                              <div>
-                                <h4 className="text-xs font-semibold">Colors:</h4>
-                                <div className="flex flex-wrap gap-1 text-xs text-gray-700">
-                                  <span className="px-1 bg-red-100 rounded">red</span>
-                                  <span className="px-1 bg-blue-100 rounded">blue</span>
-                                  <span className="px-1 bg-green-100 rounded">green</span>
-                                  <span className="px-1 bg-pink-100 rounded">pink</span>
-                                  <span className="px-1 bg-purple-100 rounded">purple</span>
-                                  <span className="px-1 bg-orange-100 rounded">orange</span>
-                                </div>
-                              </div>
-                              <div>
-                                <h4 className="text-xs font-semibold">Dimensions:</h4>
-                                <div className="flex flex-wrap gap-1 text-xs text-gray-700">
-                                  <span className="px-1 bg-gray-100 rounded">2D</span>
-                                  <span className="px-1 bg-gray-100 rounded">3D</span>
-                                </div>
-                              </div>
+                            <h3 className="font-bold text-purple-700 text-sm mb-1">Colors</h3>
+                            <div className="flex flex-wrap gap-1 text-xs text-gray-700">
+                              <span className="px-1 bg-red-100 rounded">red</span>
+                              <span className="px-1 bg-blue-100 rounded">blue</span>
+                              <span className="px-1 bg-green-100 rounded">green</span>
+                              <span className="px-1 bg-pink-100 rounded">pink</span>
+                              <span className="px-1 bg-purple-100 rounded">purple</span>
+                              <span className="px-1 bg-orange-100 rounded">orange</span>
                             </div>
                           </div>
                         </div>
