@@ -215,20 +215,10 @@ function App() {
                     </p>
                     <button
                       onClick={startGame}
-                      className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg sm:text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all mb-3"
+                      className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg sm:text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
                     >
                       START GAME
                     </button>
-                    
-                    {/* Debug buttons to directly access specific games */}
-                    <div className="flex flex-wrap gap-2 justify-center">
-                      <button 
-                        onClick={() => setActiveGame('shapeSnap')}
-                        className="py-2 px-4 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700"
-                      >
-                        Go to Shape Snap
-                      </button>
-                    </div>
                   </div>
                 ) : gamePhase === 'unit-selection' && activeGame === 'measurementShowdown' ? (
                   <SystemSelection />
