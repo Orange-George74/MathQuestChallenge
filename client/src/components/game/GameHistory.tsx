@@ -44,6 +44,13 @@ const GameHistory: React.FC = () => {
   const shapeSnapScore = shapeSnapHistory.length > 0 ? shapeSnapHistory[0].score : 0;
   const mathQuestScore = mathQuestHistory.length > 0 ? mathQuestHistory[0].score : 0;
   const totalScore = colorfulScore + maniaScore + measurementScore + shapeSnapScore + mathQuestScore;
+  
+  // Check if all games have been completed
+  const allGamesCompleted = colorfulHistory.length > 0 && 
+                           maniaHistory.length > 0 && 
+                           measurementHistory.length > 0 && 
+                           shapeSnapHistory.length > 0 && 
+                           mathQuestHistory.length > 0;
 
   return (
     <div className="bg-white rounded-lg shadow-lg p-3 sm:p-6">
@@ -113,6 +120,28 @@ const GameHistory: React.FC = () => {
             style={{ width: `${Math.min(100, (totalScore / 500) * 100)}%` }}
           ></div>
         </div>
+        
+        {/* Show congratulatory message when all games are completed */}
+        {allGamesCompleted && (
+          <div className="mt-4 text-center">
+            <div className="bg-yellow-100 border-2 border-yellow-300 rounded-lg p-3">
+              <h3 className="font-bold text-xl text-yellow-800 mb-2">Congratulations!</h3>
+              <p className="text-gray-700">
+                You've completed all 5 math games! Your dedication to learning is outstanding!
+              </p>
+              <p className="text-gray-700 mt-2">
+                We hope you enjoyed learning and exploring mathematics through these games. 
+                Remember, the more you practice, the better you'll get!
+              </p>
+              <button 
+                onClick={() => window.location.reload()}
+                className="mt-3 px-4 py-2 bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold rounded-lg shadow hover:shadow-lg"
+              >
+                Play Again
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
