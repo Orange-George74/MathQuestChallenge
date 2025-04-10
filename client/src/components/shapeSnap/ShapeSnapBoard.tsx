@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Shape, useShapeSnap } from '../../lib/stores/useShapeSnap';
+import { Shape, useShapeSnap, ShapeType, ShapeColor, ShapeDimension } from '../../lib/stores/useShapeSnap';
 import ShapeCard from './ShapeCard';
 import { Button } from '../ui/button';
 
@@ -93,8 +93,26 @@ const ShapeSnapBoard: React.FC = () => {
     card => card[problem.matchingCriteria] === problem.matchingValue
   ).length;
 
-  // Verify and fix the home card - force-ensure it has valid properties
-  const verifiedHomeCard = verifyCard(problem.homeCard);
+  // CRITICAL FIX: Extra-defensive home card verification
+  console.log("Original home card:", problem.homeCard);
+  
+  // Ensure the home card always has a shape - this is critical!
+  let verifiedHomeCard = verifyCard(problem.homeCard);
+  
+  // Force double-check the home card
+  if (!verifiedHomeCard || !verifiedHomeCard.type || !verifiedHomeCard.color) {
+    console.error("CRITICAL: Home card has invalid properties even after verification", verifiedHomeCard);
+    // Create a guaranteed valid home card as fallback
+    verifiedHomeCard = {
+      id: 99999,
+      type: 'circle', // Using string literal value directly
+      color: 'blue',  // Using string literal value directly
+      dimension: '2d',
+      isSelected: false
+    };
+  }
+  
+  console.log("Verified home card:", verifiedHomeCard);
   
   // Verify and fix all game cards - critical: prevent any empty or invalid cards
   // Map each card through our verification function and ensure we have exactly 16 cards

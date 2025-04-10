@@ -192,11 +192,30 @@ const generateProblem = (round: number): ShapeSnapProblem => {
   console.log(`Round ${round} matching criteria: ${matchingCriteria}`);
   
   // Select a random shape as the home card - ensure it's a valid shape
-  // Sort shapes by ID to ensure consistency
+  // CRITICAL BUG FIX: Avoid crescent shape type for home card as it has rendering issues
   const sortedShapes = [...allShapes].sort((a, b) => a.id - b.id);
-  // Always use one of the first 10 shapes to ensure we have a known valid shape type
-  const homeCardIndex = Math.floor(Math.random() * Math.min(10, sortedShapes.length));
-  const homeCard = { ...sortedShapes[homeCardIndex] };
+  
+  // Filter out problematic shape types for home card to prevent empty home card issue
+  const safeHomeCardShapes = sortedShapes.filter(shape => 
+    shape.type !== 'crescent' // Avoid problematic shape
+  );
+  
+  // If we have safe shapes, use one, otherwise fall back to a guaranteed shape
+  let homeCard: Shape;
+  
+  if (safeHomeCardShapes.length > 0) {
+    // Use a random safe shape for home card
+    const homeCardIndex = Math.floor(Math.random() * safeHomeCardShapes.length);
+    homeCard = { ...safeHomeCardShapes[homeCardIndex] };
+  } else {
+    // Create a guaranteed valid home card as fallback
+    homeCard = {
+      id: 9999,
+      type: 'circle', // Guaranteed to render properly
+      color: 'blue',
+      dimension: '2d'
+    };
+  }
   
   // Critical validation of home card
   if (!homeCard.type || !homeCard.color || !homeCard.dimension) {

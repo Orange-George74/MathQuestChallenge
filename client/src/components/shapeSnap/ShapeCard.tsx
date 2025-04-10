@@ -57,7 +57,7 @@ const shapeComponents: Record<string, React.FC<{color: string, className?: strin
   ),
   crescent: ({ color, className }) => (
     <svg viewBox="0 0 100 100" className={className}>
-      <path d="M50,10 A40,40 0 1,0 50,90 A30,30 0 1,1 50,10 Z" fill={color} />
+      <path d="M30,15 A40,40 0 0,1 70,85 A30,30 0 0,0 30,15" fill={color} />
     </svg>
   )
 };
