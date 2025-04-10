@@ -172,7 +172,19 @@ function App() {
             <p className="text-orange-500 font-bold text-lg sm:text-xl">Orange Web3 Classroom</p>
           </div>
           <button
-            onClick={toggleMute}
+            onClick={() => {
+              toggleMute();
+              // If we're unmuting, also try to play the background music
+              const { isMuted, backgroundMusic } = useAudioStore.getState();
+              if (isMuted && backgroundMusic) {
+                // We're about to unmute, so try to play the music again
+                setTimeout(() => {
+                  backgroundMusic.play().catch(err => 
+                    console.log("Audio play blocked on unmute:", err)
+                  );
+                }, 100);
+              }
+            }}
             className="p-2 sm:p-3 rounded-full bg-purple-200/90 hover:bg-purple-300/90 transition-colors shadow-md"
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
@@ -214,7 +226,16 @@ function App() {
                       Press the START GAME button below to begin!
                     </p>
                     <button
-                      onClick={startGame}
+                      onClick={() => {
+                        // Try to play background music on user interaction
+                        const { backgroundMusic, isMuted, playBackgroundMusic } = useAudioStore.getState();
+                        if (backgroundMusic && !isMuted) {
+                          backgroundMusic.play().catch(err => 
+                            console.log("Audio play blocked:", err)
+                          );
+                        }
+                        startGame();
+                      }}
                       className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg sm:text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
                     >
                       START GAME

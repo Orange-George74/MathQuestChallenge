@@ -26,7 +26,8 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
   isLoaded: false,
   
   initializeAudio: () => {
-    if (get().isLoaded) return;
+    // Create audio elements - even if already loaded, reinitialize them
+    // This helps prevent audio issues after browser autoplay policy blocks initial load
     
     // Create audio elements
     const backgroundMusic = new Audio('/sounds/background.mp3');
@@ -44,11 +45,22 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
       backgroundMusic,
       hitSound,
       successSound,
-      isLoaded: true
+      isLoaded: true,
+      // Reset to unmuted when initializing
+      isMuted: false
     });
     
-    // Start playing background music
-    get().playBackgroundMusic();
+    // Attempt to start playing background music with user interaction
+    // We'll try to play after a slight delay
+    setTimeout(() => {
+      try {
+        backgroundMusic.play()
+          .then(() => console.log("Background music playing successfully"))
+          .catch(error => console.log("Background music play prevented:", error));
+      } catch (error) {
+        console.log("Error playing background music:", error);
+      }
+    }, 100);
   },
   
   toggleMute: () => {

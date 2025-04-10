@@ -62,7 +62,17 @@ const ShapeSnapBoard: React.FC = () => {
         
         {/* Home card in center */}
         <div className="flex-1 flex justify-center">
-          <ShapeCard shape={problem.homeCard} isHomeCard={true} />
+          {/* Ensure home card is never empty, use default if needed */}
+          <ShapeCard 
+            shape={{
+              ...problem.homeCard,
+              // If type is somehow undefined or invalid, use circle as fallback
+              type: problem.homeCard.type || 'circle',
+              // If color is missing, use blue as fallback
+              color: problem.homeCard.color || 'blue'
+            }} 
+            isHomeCard={true} 
+          />
         </div>
         
         {/* Right side info with check button */}
@@ -90,9 +100,19 @@ const ShapeSnapBoard: React.FC = () => {
             onClick={() => selectCard(card.id)} 
           />
         ))}
-        {/* Add empty placeholder cards if we have less than 20 */}
+        {/* Add default placeholder cards if we have less than 20 */}
         {Array.from({ length: Math.max(0, 20 - problem.cards.length) }).map((_, index) => (
-          <div key={`empty-${index}`} className="w-24 h-24 border-2 border-gray-200 rounded-lg"></div>
+          <ShapeCard 
+            key={`placeholder-${index}`} 
+            shape={{
+              id: 1000 + index,
+              type: 'circle',
+              color: 'blue',
+              dimension: '2d',
+              isSelected: false
+            }}
+            onClick={() => {}} 
+          />
         ))}
       </div>
     </div>
