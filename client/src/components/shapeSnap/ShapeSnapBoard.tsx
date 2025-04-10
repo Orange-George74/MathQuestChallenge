@@ -7,19 +7,38 @@ import { Button } from '../ui/button';
 const validShapeTypes = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent'];
 const validShapeColors = ['red', 'blue', 'green', 'pink', 'purple', 'orange'];
 
-// Helper to verify and fix a card if needed
+// Helper to verify and fix a card if needed - more robust version
 const verifyCard = (card: Shape): Shape => {
-  // Create a copy of the card to avoid mutating the original
+  // Defensive copy - ensure we're not working with null or undefined
+  if (!card) {
+    console.error("Received undefined or null card object");
+    // Return a default valid card as fallback
+    return {
+      id: Math.floor(Math.random() * 10000) + 1000, // Random high ID to avoid collisions 
+      type: 'circle',
+      color: 'blue',
+      dimension: '2d',
+      isSelected: false
+    };
+  }
+  
+  // Create a proper copy of the card to avoid mutating the original
   const fixedCard = { ...card };
   
-  // Ensure the card has a valid type
-  if (!fixedCard.type || !validShapeTypes.includes(fixedCard.type)) {
+  // Ensure the card has a valid ID
+  if (!fixedCard.id) {
+    console.warn(`Card missing ID, assigning random ID`);
+    fixedCard.id = Math.floor(Math.random() * 10000) + 1000;
+  }
+  
+  // Ensure the card has a valid type - strict checking
+  if (!fixedCard.type || typeof fixedCard.type !== 'string' || !validShapeTypes.includes(fixedCard.type)) {
     console.warn(`Card with ID ${fixedCard.id} has invalid type: ${fixedCard.type}, setting to circle`);
     fixedCard.type = 'circle';
   }
   
-  // Ensure the card has a valid color
-  if (!fixedCard.color || !validShapeColors.includes(fixedCard.color)) {
+  // Ensure the card has a valid color - strict checking
+  if (!fixedCard.color || typeof fixedCard.color !== 'string' || !validShapeColors.includes(fixedCard.color)) {
     console.warn(`Card with ID ${fixedCard.id} has invalid color: ${fixedCard.color}, setting to blue`);
     fixedCard.color = 'blue';
   }

@@ -70,18 +70,20 @@ const FallbackShape: React.FC<{color: string, className?: string}> = ({ color, c
 );
 
 const ShapeCard: React.FC<ShapeCardProps> = ({ shape, isHomeCard = false, onClick }) => {
-  // Always ensure we have a valid shape type
-  let shapeType = shape.type;
-  let shapeColor = shape.color || 'blue'; // Ensure we always have a color
+  // Explicitly ensure we have valid shape properties with strong type checking
+  // This is critical - always define a shape type and color, no matter what
+  let shapeType = shape?.type;
+  let shapeColor = shape?.color || 'blue';
   
-  // Ensure we're using a known shape type
-  if (!shapeType || !shapeComponents[shapeType]) {
-    console.warn(`Shape type "${shapeType}" not found, defaulting to circle`);
+  // Stronger verification - ensure shape type is explicitly a key in our components object
+  if (!shapeType || typeof shapeType !== 'string' || !Object.keys(shapeComponents).includes(shapeType)) {
+    console.warn(`Shape type "${shapeType}" is invalid or not found, defaulting to circle`);
     shapeType = 'circle';
   }
   
-  // Get the appropriate shape component or use fallback if something goes wrong
-  const ShapeComponent = shapeComponents[shapeType] || FallbackShape;
+  // Get the appropriate shape component with guaranteed fallback
+  // Even if lookup fails for any reason, we'll use FallbackShape
+  const ShapeComponent = (shapeComponents[shapeType as keyof typeof shapeComponents]) || FallbackShape;
 
   return (
     <div 

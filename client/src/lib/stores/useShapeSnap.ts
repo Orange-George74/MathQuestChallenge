@@ -58,51 +58,70 @@ interface ShapeSnapState {
 }
 
 // Helper function to generate a collection of shapes for the game
+// Improved with stronger type safety and error prevention
 const generateShapes = (): Shape[] => {
+  // This array will hold our final collection of shapes
   const shapes: Shape[] = [];
-  // Only 2D shapes for simplicity, as requested
+  
+  // Define our set of valid shape types and colors with explicit typing
   const shapeTypes: ShapeType[] = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent'];
   const colors: ShapeColor[] = ['red', 'blue', 'green', 'pink', 'purple', 'orange'];
   
+  // Start ID counter for unique identification
   let id = 1;
   
-  // First, ensure we include at least one of each shape type with different colors
+  console.log("Generating shape collection - making sure each type is represented");
+  
+  // STEP 1: First, ensure we include at least one of each shape type with different colors
   // This guarantees at least one of each shape type is available
   for (const type of shapeTypes) {
     // Deterministically assign a color to each shape type to ensure variety
     const colorIndex = (id - 1) % colors.length;
     const color = colors[colorIndex];
     
-    shapes.push({
+    // Create a valid shape with guaranteed properties
+    const newShape: Shape = {
       id: id++,
-      type,
-      color,
+      type, // This is guaranteed to be a valid ShapeType
+      color, // This is guaranteed to be a valid ShapeColor
       dimension: '2d'
-    });
+    };
+    
+    // Add this shape to our collection
+    shapes.push(newShape);
+    
+    // Log for verification
+    console.log(`Created base shape: ${type} in ${color}, id: ${id-1}`);
   }
   
-  // Then fill remaining slots with different combinations to reach exactly 20
+  console.log(`Created ${shapes.length} base shapes, adding more to reach 20 total`);
+  
+  // STEP 2: Then fill remaining slots with different combinations to reach exactly 20
   const remainingCount = 20 - shapes.length;
   
   for (let i = 0; i < remainingCount; i++) {
     // Deliberately create a diverse set of shapes with different colors
+    // Using modulo to wrap around our arrays safely
     const typeIndex = i % shapeTypes.length;
     const colorIndex = (i + 3) % colors.length; // offset by 3 for better distribution
     
+    // Get specific shape type and color from our valid arrays
+    // This guarantees we select valid values as long as our arrays aren't empty
     const type = shapeTypes[typeIndex];
     const color = colors[colorIndex];
     
-    // Add one more verification step
+    // Verify we got valid values (defensive programming)
     if (!type || !color) {
-      console.error(`Error: Invalid shape type or color at index ${i}`);
-      // Use safe defaults
+      console.error(`Error: Couldn't get valid shape type or color at index ${i}`);
+      // Use safe defaults that we know exist in our components
       shapes.push({
         id: id++,
-        type: 'circle',
-        color: 'blue',
+        type: 'circle', // Safe default
+        color: 'blue',  // Safe default
         dimension: '2d'
       });
     } else {
+      // Create shape with verified values
       shapes.push({
         id: id++,
         type,
@@ -112,31 +131,36 @@ const generateShapes = (): Shape[] => {
     }
   }
   
-  // Final verification that we have exactly 20 shapes with valid properties
+  console.log(`Added ${remainingCount} additional shapes, checking if we need more`);
+  
+  // STEP 3: Final safety check - ensure we have exactly 20 shapes
+  // This should never be needed if our math is correct, but just in case
   while (shapes.length < 20) {
-    console.warn(`Added extra shapes to reach 20 total`);
+    console.warn(`Not enough shapes generated, adding extras to reach 20 total`);
     shapes.push({
       id: id++,
-      type: 'circle',
-      color: 'blue',
+      type: 'circle', // Safe default
+      color: 'blue',  // Safe default
       dimension: '2d'
     });
   }
   
-  // Verify each shape has required properties
-  const verifiedShapes = shapes.map(shape => {
+  console.log(`Generated ${shapes.length} shapes, performing final validation`);
+  
+  // STEP 4: Final verification of each shape to guarantee valid properties
+  const verifiedShapes = shapes.map((shape, index) => {
     // Create a copy to avoid mutation
     const verifiedShape = { ...shape };
     
-    // Ensure all required properties are present
-    if (!verifiedShape.type || !shapeTypes.includes(verifiedShape.type)) {
-      console.warn(`Fixed invalid shape type on ID ${verifiedShape.id}`);
-      verifiedShape.type = 'circle';
+    // Extra thorough checking of each property
+    if (!verifiedShape.type || typeof verifiedShape.type !== 'string' || !shapeTypes.includes(verifiedShape.type)) {
+      console.warn(`Fixed invalid shape type on shape #${index} (ID ${verifiedShape.id})`);
+      verifiedShape.type = 'circle'; // Safe default
     }
     
-    if (!verifiedShape.color || !colors.includes(verifiedShape.color)) {
-      console.warn(`Fixed invalid color on ID ${verifiedShape.id}`);
-      verifiedShape.color = 'blue';
+    if (!verifiedShape.color || typeof verifiedShape.color !== 'string' || !colors.includes(verifiedShape.color)) {
+      console.warn(`Fixed invalid color on shape #${index} (ID ${verifiedShape.id})`);
+      verifiedShape.color = 'blue'; // Safe default
     }
     
     if (!verifiedShape.dimension) {
@@ -146,11 +170,14 @@ const generateShapes = (): Shape[] => {
     return verifiedShape;
   });
   
+  console.log(`Verification complete, returning ${verifiedShapes.length} shapes`);
   return verifiedShapes;
 };
 
 // Generate a new problem for a round
 const generateProblem = (round: number): ShapeSnapProblem => {
+  console.log(`Generating problem for round ${round}`);
+  
   // Generate a collection of shapes
   const allShapes = generateShapes();
   
@@ -162,18 +189,30 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     matchingCriteria = 'color';
   }
   
+  console.log(`Round ${round} matching criteria: ${matchingCriteria}`);
+  
   // Select a random shape as the home card - ensure it's a valid shape
   // Sort shapes by ID to ensure consistency
   const sortedShapes = [...allShapes].sort((a, b) => a.id - b.id);
   // Always use one of the first 10 shapes to ensure we have a known valid shape type
-  const homeCardIndex = Math.floor(Math.random() * 10);
+  const homeCardIndex = Math.floor(Math.random() * Math.min(10, sortedShapes.length));
   const homeCard = { ...sortedShapes[homeCardIndex] };
+  
+  // Critical validation of home card
+  if (!homeCard.type || !homeCard.color || !homeCard.dimension) {
+    console.error("Invalid home card detected, creating failsafe home card");
+    // Create a guaranteed valid home card
+    homeCard.type = 'circle';
+    homeCard.color = 'blue';
+    homeCard.dimension = '2d';
+  }
   
   // Log the home card for debugging
   console.log("Home card:", homeCard);
   
   // Determine the matching value based on the criteria
   const matchingValue = homeCard[matchingCriteria] as string;
+  console.log(`Matching value: ${matchingValue}`);
   
   // Create a set of cards that includes matching and non-matching cards
   // Ensure there are between 3-7 matching cards (including the home card)
@@ -183,43 +222,140 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     shape => shape.id !== homeCard.id && shape[matchingCriteria] === matchingValue
   );
   
-  // Log the number of shapes to debug
-  console.log(`Generated ${allShapes.length} shapes for all shapes`);
+  console.log(`Found ${matchingCards.length} naturally matching cards`);
   
   // Ensure we have at least 2 more matching cards (plus home card = 3 total minimum)
   while (matchingCards.length < 2) {
+    console.log(`Adding artificial matching card, current count: ${matchingCards.length}`);
+    
     // Create a new matching card
     const baseShape = allShapes[Math.floor(Math.random() * allShapes.length)];
-    const newShape = { ...baseShape, id: allShapes.length + matchingCards.length + 1 };
+    const newShape = { 
+      ...baseShape, 
+      id: allShapes.length + matchingCards.length + 1000 // Use high ID to avoid collisions
+    };
     
-    // Modify the shape to match the criteria - type-safe approach
+    // Modify the shape to match the criteria - type-safe approach with validation
     if (matchingCriteria === 'type') {
-      newShape.type = matchingValue as ShapeType;
+      // Make sure the matching value is a valid shape type
+      if (['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent'].includes(matchingValue)) {
+        newShape.type = matchingValue as ShapeType;
+      } else {
+        console.error(`Invalid matching value for type: ${matchingValue}, defaulting to circle`);
+        newShape.type = 'circle';
+      }
     } else if (matchingCriteria === 'color') {
-      newShape.color = matchingValue as ShapeColor;
+      // Make sure the matching value is a valid color
+      if (['red', 'blue', 'green', 'pink', 'purple', 'orange'].includes(matchingValue)) {
+        newShape.color = matchingValue as ShapeColor;
+      } else {
+        console.error(`Invalid matching value for color: ${matchingValue}, defaulting to blue`);
+        newShape.color = 'blue';
+      }
     } else if (matchingCriteria === 'dimension') {
       newShape.dimension = matchingValue as ShapeDimension;
     }
     
+    // Double-check the card has valid properties before adding
+    if (!newShape.type || !newShape.color) {
+      console.error("Generated a card with missing properties, fixing");
+      newShape.type = newShape.type || 'circle';
+      newShape.color = newShape.color || 'blue';
+    }
+    
     matchingCards.push(newShape);
+    console.log(`Added matching card with ${matchingCriteria}: ${newShape[matchingCriteria]}`);
   }
   
   // Limit to maximum 6 matching cards (plus home card = 7 total maximum)
   const limitedMatchingCards = matchingCards.slice(0, 6);
+  console.log(`Using ${limitedMatchingCards.length} matching cards`);
   
   // Get non-matching cards
   const nonMatchingCards = allShapes.filter(
     shape => shape.id !== homeCard.id && shape[matchingCriteria] !== matchingValue
   );
   
+  console.log(`Found ${nonMatchingCards.length} non-matching cards`);
+  
+  // If we don't have enough cards to fill 20 slots, create additional non-matching cards
+  let finalNonMatchingCards = [...nonMatchingCards];
+  const neededNonMatchingCards = 20 - limitedMatchingCards.length;
+  
+  if (finalNonMatchingCards.length < neededNonMatchingCards) {
+    console.log(`Need to create ${neededNonMatchingCards - finalNonMatchingCards.length} additional non-matching cards`);
+    
+    // Determine values that would make a card non-matching
+    const allPossibleValues = matchingCriteria === 'type' 
+      ? ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent']
+      : ['red', 'blue', 'green', 'pink', 'purple', 'orange'];
+    
+    const nonMatchingValues = allPossibleValues.filter(value => value !== matchingValue);
+    
+    // Generate additional non-matching cards
+    while (finalNonMatchingCards.length < neededNonMatchingCards) {
+      // Create a base card
+      const baseCard = {
+        id: 2000 + finalNonMatchingCards.length,
+        type: 'circle' as ShapeType,
+        color: 'blue' as ShapeColor,
+        dimension: '2d' as ShapeDimension,
+      };
+      
+      // Make it non-matching
+      if (matchingCriteria === 'type') {
+        const randomType = nonMatchingValues[Math.floor(Math.random() * nonMatchingValues.length)];
+        baseCard.type = randomType as ShapeType;
+      } else if (matchingCriteria === 'color') {
+        const randomColor = nonMatchingValues[Math.floor(Math.random() * nonMatchingValues.length)];
+        baseCard.color = randomColor as ShapeColor;
+      }
+      
+      finalNonMatchingCards.push(baseCard);
+      console.log(`Created additional non-matching card with ${matchingCriteria}: ${baseCard[matchingCriteria]}`);
+    }
+  }
+  
+  // Take just what we need from non-matching cards
+  const usedNonMatchingCards = finalNonMatchingCards.slice(0, neededNonMatchingCards);
+  
   // Combine matching and non-matching cards to create the final set of 20 cards
-  const totalCards = [...limitedMatchingCards, ...nonMatchingCards.slice(0, 20 - limitedMatchingCards.length)];
+  const totalCards = [...limitedMatchingCards, ...usedNonMatchingCards];
+  
+  // Final verification
+  if (totalCards.length !== 20) {
+    console.error(`Invalid card count: ${totalCards.length}, expected 20`);
+    // Fill with default cards if needed
+    while (totalCards.length < 20) {
+      totalCards.push({
+        id: 3000 + totalCards.length,
+        type: 'circle',
+        color: 'blue',
+        dimension: '2d',
+        isSelected: false
+      });
+    }
+  }
+  
+  // Verify every card has proper properties
+  const finalVerifiedCards = totalCards.map((card, index) => {
+    if (!card.type || !card.color) {
+      console.error(`Card #${index} missing properties, fixing`);
+      return {
+        ...card,
+        type: card.type || 'circle',
+        color: card.color || 'blue',
+        dimension: card.dimension || '2d'
+      };
+    }
+    return card;
+  });
   
   // Log to ensure we have exactly 20 cards
-  console.log(`Created ${totalCards.length} total cards for the game`);
+  console.log(`Created ${finalVerifiedCards.length} total cards for the game`);
   
   // Shuffle the cards
-  const shuffledCards = shuffleArray(totalCards);
+  const shuffledCards = shuffleArray(finalVerifiedCards);
   
   return {
     homeCard,
