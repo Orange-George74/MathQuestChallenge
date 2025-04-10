@@ -822,9 +822,30 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
         }
       }
       
+      // Make sure we don't have any duplicates in the answer array
+      // This fix ensures that we don't show the same answer twice (like in the case of "1 L" appearing twice)
+      const uniqueIncorrectAnswers = Array.from(new Set(incorrectAnswers));
+      
+      // If removing duplicates left us with fewer than 3 incorrect answers, generate more
+      while (uniqueIncorrectAnswers.length < 3) {
+        // Generate a new unique incorrect answer that's different from the correct answer and any existing answers
+        let newIncorrectAnswer = correctAnswer * (Math.random() < 0.5 ? 0.5 : 2);
+        newIncorrectAnswer = Number(newIncorrectAnswer.toFixed(2));
+        
+        // Only add if it's not a duplicate and is a reasonable value
+        if (!uniqueIncorrectAnswers.includes(newIncorrectAnswer) && 
+            newIncorrectAnswer !== correctAnswer &&
+            newIncorrectAnswer > 0) {
+          uniqueIncorrectAnswers.push(newIncorrectAnswer);
+        }
+      }
+      
       // Combine all answers and shuffle
-      const allAnswers = [correctAnswer, ...incorrectAnswers];
+      const allAnswers = [correctAnswer, ...uniqueIncorrectAnswers];
       const shuffledAnswers = allAnswers.sort(() => Math.random() - 0.5);
+      
+      // Log for debugging 
+      console.log("Final answer options:", shuffledAnswers);
       
       console.log(`Problem generated successfully. Correct answer: ${correctAnswer}`);
       
@@ -847,6 +868,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
         type: 'length' as MeasurementType,
         visual: 'ruler'
       };
+      // Ensure all fallback answers are unique
       const fallbackAnswers = [400, 40, 4, 4000]; 
       
       set({ problem: fallbackProblem, answers: fallbackAnswers });
@@ -904,6 +926,7 @@ export const useMeasurementShowdown = create<MeasurementShowdownState>((set, get
               type: 'length' as MeasurementType,
               visual: 'ruler'
             };
+            // Ensure all fallback answers are unique
             set({ 
               problem: fallbackProblem, 
               answers: [400, 40, 4, 4000]
