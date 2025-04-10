@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type GameType = 'colorfulChallenge' | 'challengeMania' | 'measurementShowdown';
+export type GameType = 'colorfulChallenge' | 'challengeMania' | 'measurementShowdown' | 'shapeSnap';
 
 interface GameSelectorState {
   activeGame: GameType;
@@ -8,6 +8,6 @@ interface GameSelectorState {
 }
 
 export const useGameSelector = create<GameSelectorState>((set) => ({
-  activeGame: 'measurementShowdown', // Default to Measurement Showdown for now
+  activeGame: 'colorfulChallenge', // Default to Colorful Challenge as the first game
   setActiveGame: (game) => set({ activeGame: game }),
 }));
