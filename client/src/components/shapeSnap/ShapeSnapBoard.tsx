@@ -53,9 +53,6 @@ const ShapeSnapBoard: React.FC = () => {
       <h2 className="text-xl font-bold text-blue-800 text-center mb-4">
         Round {currentRound}: Find {formatCriteria(problem.matchingCriteria, problem.matchingValue)}
       </h2>
-      <p className="text-sm text-gray-600 text-center mb-4">
-        Click on all shapes that match the home card's {problem.matchingCriteria}.
-      </p>
       
       <div className="flex justify-between items-center mb-6">
         {/* Left side info */}
@@ -71,15 +68,23 @@ const ShapeSnapBoard: React.FC = () => {
           <ShapeCard shape={problem.homeCard} isHomeCard={true} />
         </div>
         
-        {/* Right side info */}
-        <div className="bg-purple-50 p-3 rounded-lg text-center w-1/4">
-          <p className="text-sm text-gray-600">Find</p>
-          <p className="text-2xl font-bold text-purple-700">{matchingCardsCount}</p>
-          <p className="text-sm text-gray-600">matching cards</p>
+        {/* Right side info with check button */}
+        <div className="flex flex-col items-center w-1/4 gap-2">
+          <div className="bg-purple-50 p-3 rounded-lg text-center w-full">
+            <p className="text-sm text-gray-600">Find</p>
+            <p className="text-2xl font-bold text-purple-700">{matchingCardsCount}</p>
+            <p className="text-sm text-gray-600">matching cards</p>
+          </div>
+          <Button
+            onClick={checkAnswer}
+            className="w-full py-2 px-3 bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold rounded-lg shadow-lg hover:shadow-xl"
+          >
+            Check Answer
+          </Button>
         </div>
       </div>
       
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
         {problem.cards.map(card => (
           <ShapeCard 
             key={card.id} 
@@ -87,15 +92,6 @@ const ShapeSnapBoard: React.FC = () => {
             onClick={() => selectCard(card.id)} 
           />
         ))}
-      </div>
-      
-      <div className="flex justify-center">
-        <Button
-          onClick={checkAnswer}
-          className="py-3 px-8 text-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold rounded-lg shadow-lg hover:shadow-xl"
-        >
-          Check Answer
-        </Button>
       </div>
     </div>
   );
