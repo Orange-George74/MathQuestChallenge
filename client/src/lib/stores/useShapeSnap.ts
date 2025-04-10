@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { shuffleArray } from '../math';
 
-// Define shape properties, types, and categories
 export type ShapeType = 'triangle' | 'square' | 'circle' | 'rectangle' | 'oval' | 'hexagon' | 'cube' | 'sphere' | 'pyramid' | 'cone';
 export type ShapeColor = 'red' | 'blue' | 'green' | 'yellow' | 'purple' | 'orange';
 export type ShapeDimension = '2d' | '3d';
@@ -44,7 +43,6 @@ interface ShapeSnapState {
   score: number;
   roundsCompleted: number;
   timeSpent: number;
-  timerRunning: boolean;
   timerStartTime: number;
   gameHistory: GameResult[];
   currentGameId: number;
@@ -54,12 +52,9 @@ interface ShapeSnapState {
   restartGame: () => void;
   selectCard: (id: number) => void;
   checkRoundCompletion: () => void;
-  endRound: () => void;
   generateNewProblem: () => void;
   getGameTitle: (correctPicks: number, incorrectPicks: number) => string;
-  startTimer: () => void;
-  stopTimer: () => void;
-  updateTimer: () => void;
+  checkAnswer: () => void;
 }
 
 // Helper function to generate a collection of shapes for the game
@@ -67,7 +62,6 @@ const generateShapes = (): Shape[] => {
   const shapes: Shape[] = [];
   const shapeTypes: ShapeType[] = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'cube', 'sphere', 'pyramid', 'cone'];
   const colors: ShapeColor[] = ['red', 'blue', 'green', 'yellow', 'purple', 'orange'];
-  const dimensions: ShapeDimension[] = ['2d', '3d'];
   
   // Generate a diverse set of 20 shapes with unique combinations
   let id = 1;
@@ -141,15 +135,15 @@ const generateProblem = (round: number): ShapeSnapProblem => {
   const matchingValue = homeCard[matchingCriteria] as string;
   
   // Create a set of cards that includes matching and non-matching cards
-  // Ensure there are between 4-6 matching cards (including the home card)
+  // Ensure there are between 3-7 matching cards (including the home card)
   
   // First, count how many cards naturally match the criteria
   const matchingCards = allShapes.filter(
     shape => shape.id !== homeCard.id && shape[matchingCriteria] === matchingValue
   );
   
-  // Ensure we have at least 3 more matching cards (plus home card = 4 total minimum)
-  while (matchingCards.length < 3) {
+  // Ensure we have at least 2 more matching cards (plus home card = 3 total minimum)
+  while (matchingCards.length < 2) {
     // Create a new matching card
     const baseShape = allShapes[Math.floor(Math.random() * allShapes.length)];
     const newShape = { ...baseShape, id: allShapes.length + matchingCards.length + 1 };
@@ -166,8 +160,8 @@ const generateProblem = (round: number): ShapeSnapProblem => {
     matchingCards.push(newShape);
   }
   
-  // Limit to maximum 5 matching cards (plus home card = 6 total maximum)
-  const limitedMatchingCards = matchingCards.slice(0, 5);
+  // Limit to maximum 6 matching cards (plus home card = 7 total maximum)
+  const limitedMatchingCards = matchingCards.slice(0, 6);
   
   // Get non-matching cards
   const nonMatchingCards = allShapes.filter(
@@ -198,7 +192,6 @@ export const useShapeSnap = create<ShapeSnapState>((set, get) => ({
   score: 0,
   roundsCompleted: 0,
   timeSpent: 0,
-  timerRunning: false,
   timerStartTime: 0,
   gameHistory: [],
   currentGameId: 1,
@@ -217,9 +210,6 @@ export const useShapeSnap = create<ShapeSnapState>((set, get) => ({
     
     // Generate the first problem
     get().generateNewProblem();
-    
-    // Start the timer
-    get().startTimer();
   },
   
   restartGame: () => {
@@ -232,8 +222,7 @@ export const useShapeSnap = create<ShapeSnapState>((set, get) => ({
       incorrectPicks: 0,
       score: 0,
       roundsCompleted: 0,
-      timeSpent: 0,
-      timerRunning: false
+      timeSpent: 0
     });
   },
   
@@ -263,15 +252,12 @@ export const useShapeSnap = create<ShapeSnapState>((set, get) => ({
     // Check if the card matches the criteria
     const isMatch = updatedCards[cardIndex][problem.matchingCriteria] === problem.matchingValue;
     
-    // Update correct/incorrect picks based on selection state
+    // Update correct/incorrect picks counter
     if (updatedCards[cardIndex].isSelected) {
       if (isMatch) {
         set(state => ({ correctPicks: state.correctPicks + 1 }));
       } else {
-        set(state => ({ 
-          incorrectPicks: state.incorrectPicks + 1,
-          score: Math.max(0, state.score - 1) // Deduct 1 point for incorrect pick, minimum 0
-        }));
+        set(state => ({ incorrectPicks: state.incorrectPicks + 1 }));
       }
     } else {
       // If deselecting, reverse the previous count update
@@ -281,81 +267,11 @@ export const useShapeSnap = create<ShapeSnapState>((set, get) => ({
         set(state => ({ incorrectPicks: state.incorrectPicks - 1 }));
       }
     }
-    
-    // Check if the round is complete
-    get().checkRoundCompletion();
   },
   
   checkRoundCompletion: () => {
-    const { problem } = get();
-    if (!problem) return;
-    
-    // Check if all matching cards are selected
-    const matchingCards = problem.cards.filter(
-      card => card[problem.matchingCriteria] === problem.matchingValue
-    );
-    
-    const allMatchingSelected = matchingCards.every(card => card.isSelected);
-    
-    // Check if any non-matching cards are selected
-    const nonMatchingCards = problem.cards.filter(
-      card => card[problem.matchingCriteria] !== problem.matchingValue
-    );
-    
-    const noNonMatchingSelected = nonMatchingCards.every(card => !card.isSelected);
-    
-    // If all matching cards are selected and no non-matching cards are selected, the round is complete
-    if (allMatchingSelected && noNonMatchingSelected) {
-      get().endRound();
-    }
-  },
-  
-  endRound: () => {
-    const { currentRound, roundsCompleted } = get();
-    
-    // Award 10 points for completing the round
-    set(state => ({
-      score: state.score + 10,
-      roundsCompleted: state.roundsCompleted + 1
-    }));
-    
-    // If all 10 rounds are completed, end the game
-    if (roundsCompleted + 1 >= 10) {
-      get().stopTimer();
-      
-      // Calculate final score and save game result
-      const { correctPicks, incorrectPicks, score, timeSpent, gameHistory, currentGameId } = get();
-      
-      const title = get().getGameTitle(correctPicks, incorrectPicks);
-      
-      // Create game result
-      const gameResult: GameResult = {
-        id: currentGameId,
-        correctPicks,
-        incorrectPicks,
-        title,
-        score,
-        timeSpent
-      };
-      
-      // Add to game history (keep most recent 10)
-      const updatedHistory = [gameResult, ...gameHistory].slice(0, 10);
-      
-      // Update state with history and end game
-      set({
-        gamePhase: 'ended',
-        gameHistory: updatedHistory,
-        currentGameId: currentGameId + 1
-      });
-    } else {
-      // Move to the next round
-      set({
-        currentRound: currentRound + 1
-      });
-      
-      // Generate a new problem for the next round
-      get().generateNewProblem();
-    }
+    // This is now handled by the checkAnswer method
+    return;
   },
   
   generateNewProblem: () => {
@@ -365,47 +281,120 @@ export const useShapeSnap = create<ShapeSnapState>((set, get) => ({
   },
   
   getGameTitle: (correctPicks: number, incorrectPicks: number): string => {
-    // Calculate accuracy percentage
-    const totalPicks = correctPicks + incorrectPicks;
-    const accuracy = totalPicks === 0 ? 0 : Math.round((correctPicks / totalPicks) * 100);
+    // Determine title based on final score instead of accuracy
+    const { score } = get();
     
-    if (accuracy >= 90) {
+    if (score >= 90) {
       return "Shape Master";
-    } else if (accuracy >= 80) {
+    } else if (score >= 80) {
       return "Shape Expert";
-    } else if (accuracy >= 70) {
+    } else if (score >= 70) {
       return "Shape Pro";
-    } else if (accuracy >= 60) {
+    } else if (score >= 60) {
       return "Shape Apprentice";
     } else {
       return "Shape Novice";
     }
   },
   
-  startTimer: () => {
-    set({
-      timerRunning: true,
-      timerStartTime: Date.now()
-    });
+  // Method to check if all correct cards are selected when the Check button is pressed
+  checkAnswer: () => {
+    const { problem } = get();
+    if (!problem) return;
     
-    // Use an interval to update the timer
-    const intervalId = setInterval(() => {
-      const { timerRunning } = get();
-      if (timerRunning) {
-        get().updateTimer();
+    // Get all cards that match the criteria
+    const matchingCards = problem.cards.filter(
+      card => card[problem.matchingCriteria] === problem.matchingValue
+    );
+    
+    // Get all cards that don't match the criteria
+    const nonMatchingCards = problem.cards.filter(
+      card => card[problem.matchingCriteria] !== problem.matchingValue
+    );
+    
+    // Check if all matching cards are selected and no non-matching cards are selected
+    const allMatchingSelected = matchingCards.every(card => card.isSelected);
+    const noNonMatchingSelected = nonMatchingCards.every(card => !card.isSelected);
+    
+    // The answer is correct if all matching cards are selected and no non-matching cards are selected
+    const isCorrect = allMatchingSelected && noNonMatchingSelected;
+    
+    if (isCorrect) {
+      // Award 10 points for completing the round
+      set(state => ({
+        score: state.score + 10,
+        roundsCompleted: state.roundsCompleted + 1
+      }));
+      
+      // If all 10 rounds are completed, end the game
+      const { roundsCompleted } = get();
+      if (roundsCompleted + 1 >= 10) {
+        // Calculate final score and save game result
+        const { correctPicks, incorrectPicks, score, timeSpent, gameHistory, currentGameId } = get();
+        
+        const title = get().getGameTitle(correctPicks, incorrectPicks);
+        
+        // Create game result
+        const gameResult: GameResult = {
+          id: currentGameId,
+          correctPicks,
+          incorrectPicks,
+          title,
+          score,
+          timeSpent
+        };
+        
+        // Add to game history (keep most recent 10)
+        const updatedHistory = [gameResult, ...gameHistory].slice(0, 10);
+        
+        // Update state with history and end game
+        set({
+          gamePhase: 'ended',
+          gameHistory: updatedHistory,
+          currentGameId: currentGameId + 1
+        });
       } else {
-        clearInterval(intervalId);
+        // Move to the next round
+        set(state => ({
+          currentRound: state.currentRound + 1
+        }));
+        
+        // Generate a new problem for the next round
+        get().generateNewProblem();
       }
-    }, 1000);
-  },
-  
-  stopTimer: () => {
-    set({ timerRunning: false });
-  },
-  
-  updateTimer: () => {
-    const { timerStartTime } = get();
-    const timeSpent = Math.floor((Date.now() - timerStartTime) / 1000);
-    set({ timeSpent });
+    } else {
+      // If the answer is wrong, reset all card selections and deduct 5 points (only once per problem)
+      const { incorrectPicks, problem } = get();
+      
+      // Track if the player has already been penalized for this problem
+      // The track is against the problem's specific ID to ensure we only penalize once per problem
+      const problemPenaltyKey = `penalty_${problem.homeCard.id}_${problem.matchingCriteria}`;
+      const hasPenalized = localStorage.getItem(problemPenaltyKey) === 'true';
+      
+      // Only deduct points if this is the first incorrect attempt for this problem
+      if (!hasPenalized) {
+        // Update incorrect picks count and deduct 5 points (minimum score is 0)
+        set(state => ({ 
+          incorrectPicks: state.incorrectPicks + 1,
+          score: Math.max(0, state.score - 5)
+        }));
+        
+        // Mark this problem as already penalized
+        localStorage.setItem(problemPenaltyKey, 'true');
+      }
+      
+      // Reset all card selections
+      const updatedCards = problem.cards.map(card => ({
+        ...card,
+        isSelected: false
+      }));
+      
+      set({
+        problem: {
+          ...problem,
+          cards: updatedCards
+        }
+      });
+    }
   }
 }));
