@@ -57,7 +57,9 @@ const shapeComponents: Record<string, React.FC<{color: string, className?: strin
   ),
   crescent: ({ color, className }) => (
     <svg viewBox="0 0 100 100" className={className}>
-      <path d="M30,15 A40,40 0 0,1 70,85 A30,30 0 0,0 30,15" fill={color} />
+      {/* Simplified crescent using two circles instead of complex path */}
+      <circle cx="50" cy="50" r="40" fill={color} />
+      <circle cx="65" cy="50" r="30" fill="white" />
     </svg>
   )
 };
