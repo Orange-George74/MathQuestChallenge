@@ -197,8 +197,10 @@ function App() {
               <GameOver onContinue={handleGameCompletion} />
             ) : activeGame === 'challengeMania' ? (
               <ChallengeManiaOver onContinue={handleGameCompletion} />
-            ) : (
+            ) : activeGame === 'measurementShowdown' ? (
               <MeasurementShowdownOver onContinue={handleGameCompletion} />
+            ) : (
+              <ShapeSnapOver onContinue={handleGameCompletion} />
             )
           ) : (
             <>
@@ -225,8 +227,10 @@ function App() {
                     <GameBoard />
                   ) : activeGame === 'challengeMania' ? (
                     <ChallengeManiaBoard />
-                  ) : (
+                  ) : activeGame === 'measurementShowdown' ? (
                     <MeasurementShowdownBoard />
+                  ) : (
+                    <ShapeSnapBoard />
                   )
                 )}
 
@@ -234,8 +238,10 @@ function App() {
                   <Scoreboard />
                 ) : activeGame === 'challengeMania' ? (
                   <ChallengeManiaScoreboard />
-                ) : (
+                ) : activeGame === 'measurementShowdown' ? (
                   <MeasurementShowdownScoreboard />
+                ) : (
+                  <ShapeSnapScoreboard />
                 )}
                 
                 {/* Make "How to Play" section more prominent */}
@@ -283,7 +289,7 @@ function App() {
                           </ul>
                         </div>
                       </>
-                    ) : (
+                    ) : activeGame === 'measurementShowdown' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
                           Test your knowledge of different measurement units! First, choose between
@@ -314,6 +320,66 @@ function App() {
                         <p className="text-sm sm:text-base font-semibold text-gray-700">
                           Game includes 10 rounds: 4 length problems, 3 weight problems, and 3 volume problems.
                         </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
+                          Learn about shapes and their attributes! In this game, you'll see a home card and 
+                          several shape cards. Your goal is to identify all the cards that match the home card 
+                          based on a specific attribute.
+                        </p>
+                        <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
+                          Click on cards that match the home card by sharing the same shape type, color, or dimension 
+                          (2D or 3D). The matching criteria will be shown at the top of the game board.
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+                          <div className="bg-blue-50 p-2 rounded">
+                            <h3 className="font-bold text-blue-700 text-sm mb-1">Shape Types</h3>
+                            <div className="flex flex-wrap gap-1 text-xs text-gray-700">
+                              <span className="px-1 bg-gray-100 rounded">triangle</span>
+                              <span className="px-1 bg-gray-100 rounded">square</span>
+                              <span className="px-1 bg-gray-100 rounded">circle</span>
+                              <span className="px-1 bg-gray-100 rounded">rectangle</span>
+                              <span className="px-1 bg-gray-100 rounded">oval</span>
+                              <span className="px-1 bg-gray-100 rounded">hexagon</span>
+                              <span className="px-1 bg-gray-100 rounded">cube</span>
+                              <span className="px-1 bg-gray-100 rounded">sphere</span>
+                              <span className="px-1 bg-gray-100 rounded">pyramid</span>
+                              <span className="px-1 bg-gray-100 rounded">cone</span>
+                            </div>
+                          </div>
+                          <div className="bg-purple-50 p-2 rounded">
+                            <h3 className="font-bold text-purple-700 text-sm mb-1">Colors & Dimensions</h3>
+                            <div className="grid grid-cols-2 gap-1">
+                              <div>
+                                <h4 className="text-xs font-semibold">Colors:</h4>
+                                <div className="flex flex-wrap gap-1 text-xs text-gray-700">
+                                  <span className="px-1 bg-red-100 rounded">red</span>
+                                  <span className="px-1 bg-blue-100 rounded">blue</span>
+                                  <span className="px-1 bg-green-100 rounded">green</span>
+                                  <span className="px-1 bg-yellow-100 rounded">yellow</span>
+                                  <span className="px-1 bg-purple-100 rounded">purple</span>
+                                  <span className="px-1 bg-orange-100 rounded">orange</span>
+                                </div>
+                              </div>
+                              <div>
+                                <h4 className="text-xs font-semibold">Dimensions:</h4>
+                                <div className="flex flex-wrap gap-1 text-xs text-gray-700">
+                                  <span className="px-1 bg-gray-100 rounded">2D</span>
+                                  <span className="px-1 bg-gray-100 rounded">3D</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-green-50 p-2 rounded mb-2">
+                          <h3 className="font-bold text-green-700 text-sm mb-1">Scoring:</h3>
+                          <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
+                            <li>10 points for completing each round (100 points total)</li>
+                            <li>-1 point penalty for each incorrect selection</li>
+                            <li>Complete all 10 rounds to finish the game</li>
+                          </ul>
+                        </div>
                       </>
                     )}
                   </div>
