@@ -36,9 +36,22 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
   
-  // Translation function
+  // Translation function with improved raw key detection
   const t = (key: string): string | string[] => {
-    return getTranslation(language, key);
+    const translation = getTranslation(language, key);
+    // Special handling for raw keys - check if the translation is the same as the key
+    // This happens when no translation is found and the key is returned as fallback
+    if (translation === key || (Array.isArray(translation) && translation.length === 1 && translation[0] === key)) {
+      console.warn(`Translation not found for key: ${key} in language: ${language}`);
+      // Try to get the English version as fallback
+      if (language !== 'en') {
+        const englishTranslation = getTranslation('en', key);
+        if (englishTranslation !== key) {
+          return englishTranslation;
+        }
+      }
+    }
+    return translation;
   };
   
   // Effect for HTML lang attribute
