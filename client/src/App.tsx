@@ -415,89 +415,78 @@ function App() {
                     {activeGame === 'colorfulChallenge' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Solve the math problem in the blue square by clicking on the correct answer.
-                          Find answers in the colored squares around the problem.
+                          {t('colorfulInstructions')}
                         </p>
                         <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm sm:text-base">
-                          <li>Problems 1-2: Addition</li>
-                          <li>Problems 3-4: Subtraction</li>
-                          <li>Problems 5-6: Multiplication</li>
-                          <li>Problems 7-8: Division</li>
-                          <li>Problems 9-10: Combined operations</li>
+                          {Array.isArray(t('colorfulProblems')) ? 
+                            t('colorfulProblems').map((problem, index) => (
+                              <li key={index}>{problem}</li>
+                            )) : 
+                            <li>{t('colorfulProblems')}</li>
+                          }
                         </ul>
                       </>
                     ) : activeGame === 'challengeMania' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          A deck of 20 number cards appears on the left side of the screen.
-                          On the right, you'll see two squares: the upper square displays a math operation 
-                          (+, -, ×, ÷), and the lower square shows a target result.
+                          {t('maniaInstructions1')}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Your goal is to select two numbers from the card deck that, when combined 
-                          using the operation in the upper square, equal the number in the lower square.
+                          {t('maniaInstructions2')}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Race against the timer to complete each round before time runs out!
+                          {t('maniaInstructions3')}
                         </p>
                         <div className="bg-blue-50 p-3 rounded-lg mb-2">
-                          <h3 className="font-bold text-blue-800 mb-2">Scoring:</h3>
+                          <h3 className="font-bold text-blue-800 mb-2">{t('maniaScoring')}</h3>
                           <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm">
-                            <li>Below 30 seconds: 100 points - Math Lightning Champ</li>
-                            <li>30 to 35 seconds: 90 points - Speedy Solver</li>
-                            <li>35 to 40 seconds: 80 points - Quick Thinker</li>
-                            <li>40 to 45 seconds: 60 points - Math Maverick</li>
-                            <li>45 to 50 seconds: 50 points - Problem Pro</li>
-                            <li>Over 50 seconds: 40 points - Little Math Whiz</li>
+                            {(t('maniaScoringDetails') as string[]).map((detail, index) => (
+                              <li key={index}>{detail}</li>
+                            ))}
                           </ul>
                         </div>
                       </>
                     ) : activeGame === 'measurementShowdown' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Test your knowledge of different measurement units! First, choose between
-                          the Metric or Imperial system. Then, convert values between different units.
+                          {t('measurementInstructions1')}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Each correct answer earns 10 points. Each incorrect answer costs 5 points.
-                          Try to get the highest score!
+                          {t('measurementInstructions2')}
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                           <div className="bg-blue-50 p-2 rounded">
-                            <h3 className="font-bold text-blue-700 text-sm mb-1">Metric System</h3>
+                            <h3 className="font-bold text-blue-700 text-sm mb-1">{t('metricSystem')}</h3>
                             <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
-                              <li>Length: km, m, cm, mm</li>
-                              <li>Weight: t, kg, g, mg</li>
-                              <li>Volume: L, dL, cL, mL</li>
+                              <li>{t('metricLength')}</li>
+                              <li>{t('metricWeight')}</li>
+                              <li>{t('metricVolume')}</li>
                             </ul>
                           </div>
                           <div className="bg-purple-50 p-2 rounded">
-                            <h3 className="font-bold text-purple-700 text-sm mb-1">Imperial System</h3>
+                            <h3 className="font-bold text-purple-700 text-sm mb-1">{t('imperialSystem')}</h3>
                             <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
-                              <li>Length: mi, yd, ft, in</li>
-                              <li>Weight: lb, oz</li>
-                              <li>Volume: gal, qt, pt, cup</li>
+                              <li>{t('imperialLength')}</li>
+                              <li>{t('imperialWeight')}</li>
+                              <li>{t('imperialVolume')}</li>
                             </ul>
                           </div>
                         </div>
                         <p className="text-sm sm:text-base font-semibold text-gray-700">
-                          Game includes 10 rounds: 4 length problems, 3 weight problems, and 3 volume problems.
+                          {t('measurementRounds')}
                         </p>
                       </>
                     ) : activeGame === 'shapeSnap' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Learn about shapes and their attributes! In this game, you'll see a home card and 
-                          several shape cards. Your goal is to identify all the cards that match the home card 
-                          based on a specific attribute.
+                          {t('shapeSnapInstructions1')}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Click on cards that match the home card by sharing the same shape type or color. 
-                          The matching criteria will be shown at the top of the game board.
+                          {t('shapeSnapInstructions2')}
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                           <div className="bg-blue-50 p-2 rounded">
-                            <h3 className="font-bold text-blue-700 text-sm mb-1">Shape Types</h3>
+                            <h3 className="font-bold text-blue-700 text-sm mb-1">{t('shapeTypes')}</h3>
                             <div className="flex flex-wrap gap-1 text-xs text-gray-700">
                               <span className="px-1 bg-gray-100 rounded">triangle</span>
                               <span className="px-1 bg-gray-100 rounded">square</span>
@@ -512,7 +501,7 @@ function App() {
                             </div>
                           </div>
                           <div className="bg-purple-50 p-2 rounded">
-                            <h3 className="font-bold text-purple-700 text-sm mb-1">Colors</h3>
+                            <h3 className="font-bold text-purple-700 text-sm mb-1">{t('colors')}</h3>
                             <div className="flex flex-wrap gap-1 text-xs text-gray-700">
                               <span className="px-1 bg-red-100 rounded">red</span>
                               <span className="px-1 bg-blue-100 rounded">blue</span>
@@ -524,12 +513,11 @@ function App() {
                           </div>
                         </div>
                         <div className="bg-green-50 p-2 rounded mb-2">
-                          <h3 className="font-bold text-green-700 text-sm mb-1">Scoring:</h3>
+                          <h3 className="font-bold text-green-700 text-sm mb-1">{t('shapeSnapScoring')}</h3>
                           <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
-                            <li>+10 points for each correct round</li>
-                            <li>-5 points penalty for incorrect answers (once per round)</li>
-                            <li>Use the Check Answer button when you've selected all matching cards</li>
-                            <li>Complete all 10 rounds to finish the game</li>
+                            {(t('shapeSnapScoringDetails') as string[]).map((detail, index) => (
+                              <li key={index}>{detail}</li>
+                            ))}
                           </ul>
                         </div>
                       </>
