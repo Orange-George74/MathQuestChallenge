@@ -150,12 +150,23 @@ function App() {
   const handlePlayAgain = () => {
     setShowFinalCelebration(false);
     setActiveGame('colorfulChallenge');
+    
+    // Reset all games
     resetColorful();
     resetMania();
     resetMeasurement();
     resetShapeSnap();
     resetMathQuest();
     setGameCycleCompleted(false);
+    
+    // Clear all game histories to reset the scores to 0
+    useMathGame.setState({ gameHistory: [] });
+    useChallengeMania.setState({ gameHistory: [] });
+    useMeasurementShowdown.setState({ gameHistory: [] });
+    useShapeSnap.setState({ gameHistory: [] });
+    useMathQuest.setState({ gameHistory: [] });
+    
+    console.log("Game restarted - all scores reset to 0");
   };
 
   // Function to handle game completion and transition to the next game
