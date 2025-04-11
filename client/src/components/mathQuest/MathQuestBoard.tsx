@@ -201,7 +201,11 @@ const MathQuestBoard: React.FC = () => {
             }
           />
           
-          <p className={`font-bold ${!showResult && !albertThinking ? 'text-red-600' : 'text-gray-800'} text-base`}>
+          <p className={`font-bold ${
+            !showResult && !albertThinking 
+              ? 'text-red-600 text-lg sm:text-xl' 
+              : 'text-gray-800 text-base'
+            }`}>
             {getResultMessage()}
           </p>
         </div>
