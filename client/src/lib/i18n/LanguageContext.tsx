@@ -100,50 +100,90 @@ export const LanguageMenu: React.FC<{ onSelect: () => void }> = ({ onSelect }) =
     return (
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Math symbols - Left side */}
-        <div className="absolute top-[8%] left-[15%] text-yellow-500/40 text-6xl rotate-12">+</div>
-        <div className="absolute top-[25%] left-[10%] text-green-500/40 text-5xl rotate-45">÷</div>
-        <div className="absolute top-[40%] left-[18%] text-red-500/40 text-7xl -rotate-12">×</div>
-        <div className="absolute top-[65%] left-[12%] text-blue-500/40 text-5xl rotate-180">−</div>
-        <div className="absolute top-[80%] left-[20%] text-purple-500/40 text-6xl -rotate-45">=</div>
+        <div className="absolute top-[8%] left-[15%] text-yellow-500/50 text-6xl rotate-12">+</div>
+        <div className="absolute top-[25%] left-[10%] text-green-500/50 text-5xl rotate-45">÷</div>
+        <div className="absolute top-[40%] left-[18%] text-red-500/50 text-7xl -rotate-12">×</div>
+        <div className="absolute top-[65%] left-[12%] text-blue-500/50 text-5xl rotate-180">−</div>
+        <div className="absolute top-[80%] left-[20%] text-purple-500/50 text-6xl -rotate-45">=</div>
+        <div className="absolute top-[55%] left-[7%] text-orange-500/50 text-5xl rotate-15">+</div>
+        <div className="absolute top-[35%] left-[3%] text-teal-500/50 text-7xl rotate-90">÷</div>
         
         {/* Math symbols - Right side */}
-        <div className="absolute top-[12%] right-[15%] text-pink-500/40 text-6xl rotate-12">+</div>
-        <div className="absolute top-[30%] right-[20%] text-blue-500/40 text-6xl rotate-45">÷</div>
-        <div className="absolute top-[48%] right-[12%] text-yellow-500/40 text-7xl -rotate-12">×</div>
-        <div className="absolute top-[70%] right-[25%] text-green-500/40 text-5xl rotate-180">−</div>
-        <div className="absolute top-[85%] right-[10%] text-red-500/40 text-6xl -rotate-45">=</div>
+        <div className="absolute top-[12%] right-[15%] text-pink-500/50 text-6xl rotate-12">+</div>
+        <div className="absolute top-[30%] right-[20%] text-blue-500/50 text-6xl rotate-45">÷</div>
+        <div className="absolute top-[48%] right-[12%] text-yellow-500/50 text-7xl -rotate-12">×</div>
+        <div className="absolute top-[70%] right-[25%] text-green-500/50 text-5xl rotate-180">−</div>
+        <div className="absolute top-[85%] right-[10%] text-red-500/50 text-6xl -rotate-45">=</div>
+        <div className="absolute top-[52%] right-[4%] text-indigo-500/50 text-5xl rotate-33">+</div>
+        <div className="absolute top-[22%] right-[8%] text-cyan-500/50 text-5xl -rotate-60">−</div>
         
-        {/* Numbers - Top */}
-        <div className="absolute top-[5%] left-[35%] text-blue-400/40 text-6xl">7</div>
-        <div className="absolute top-[10%] left-[55%] text-green-400/40 text-5xl">3</div>
-        <div className="absolute top-[15%] left-[75%] text-red-400/40 text-7xl">9</div>
-        <div className="absolute top-[8%] left-[90%] text-yellow-400/40 text-6xl">5</div>
-        <div className="absolute top-[18%] left-[25%] text-purple-400/40 text-5xl">1</div>
+        {/* Math symbols - Mid sections */}
+        <div className="absolute top-[30%] left-[45%] text-rose-500/40 text-7xl rotate-22">+</div>
+        <div className="absolute top-[75%] left-[60%] text-amber-500/40 text-6xl -rotate-15">÷</div>
+        <div className="absolute top-[92%] left-[45%] text-emerald-500/40 text-5xl rotate-5">×</div>
+        <div className="absolute top-[45%] right-[45%] text-fuchsia-500/40 text-6xl -rotate-25">−</div>
+        <div className="absolute top-[88%] right-[55%] text-violet-500/40 text-5xl rotate-30">=</div>
         
-        {/* Numbers - Bottom */}
-        <div className="absolute bottom-[15%] left-[30%] text-pink-400/40 text-6xl">4</div>
-        <div className="absolute bottom-[10%] left-[50%] text-blue-400/40 text-7xl">8</div>
-        <div className="absolute bottom-[5%] left-[70%] text-green-400/40 text-5xl">6</div>
-        <div className="absolute bottom-[15%] left-[85%] text-yellow-400/40 text-6xl">2</div>
-        <div className="absolute bottom-[8%] left-[10%] text-purple-400/40 text-5xl">0</div>
+        {/* Numbers - Top rows */}
+        <div className="absolute top-[5%] left-[35%] text-blue-400/50 text-6xl">7</div>
+        <div className="absolute top-[10%] left-[55%] text-green-400/50 text-5xl">3</div>
+        <div className="absolute top-[15%] left-[75%] text-red-400/50 text-7xl">9</div>
+        <div className="absolute top-[8%] left-[90%] text-yellow-400/50 text-6xl">5</div>
+        <div className="absolute top-[18%] left-[25%] text-purple-400/50 text-5xl">1</div>
+        <div className="absolute top-[3%] left-[12%] text-orange-400/50 text-6xl">6</div>
+        <div className="absolute top-[16%] left-[45%] text-teal-400/50 text-5xl">2</div>
+        <div className="absolute top-[25%] left-[65%] text-pink-400/50 text-6xl">8</div>
         
-        {/* Shapes - Top Left */}
-        <div className="absolute top-[20%] left-[5%] w-16 h-16 border-4 border-red-400/30 rounded-full"></div>
-        <div className="absolute top-[5%] left-[40%] w-20 h-20 border-4 border-blue-400/30 transform rotate-45"></div>
+        {/* Numbers - Mid sections */}
+        <div className="absolute top-[40%] left-[5%] text-sky-400/50 text-5xl">3</div>
+        <div className="absolute top-[45%] left-[80%] text-lime-400/50 text-6xl">9</div>
+        <div className="absolute top-[50%] left-[25%] text-amber-400/50 text-5xl">4</div>
+        <div className="absolute top-[58%] left-[75%] text-violet-400/50 text-6xl">7</div>
+        <div className="absolute top-[60%] left-[45%] text-fuchsia-400/50 text-5xl">1</div>
         
-        {/* Shapes - Top Right */}
-        <div className="absolute top-[15%] right-[35%] w-20 h-14 border-4 border-green-400/30 rounded-lg"></div>
-        <div className="absolute top-[8%] right-[5%] w-16 h-16 border-4 border-yellow-400/30 transform rotate-12 rounded-full"></div>
+        {/* Numbers - Bottom rows */}
+        <div className="absolute bottom-[15%] left-[30%] text-pink-400/50 text-6xl">4</div>
+        <div className="absolute bottom-[10%] left-[50%] text-blue-400/50 text-7xl">8</div>
+        <div className="absolute bottom-[5%] left-[70%] text-green-400/50 text-5xl">6</div>
+        <div className="absolute bottom-[15%] left-[85%] text-yellow-400/50 text-6xl">2</div>
+        <div className="absolute bottom-[8%] left-[10%] text-purple-400/50 text-5xl">0</div>
+        <div className="absolute bottom-[20%] left-[2%] text-indigo-400/50 text-6xl">5</div>
+        <div className="absolute bottom-[3%] left-[25%] text-red-400/50 text-5xl">3</div>
+        <div className="absolute bottom-[18%] right-[2%] text-emerald-400/50 text-6xl">7</div>
         
-        {/* Shapes - Bottom */}
-        <div className="absolute bottom-[20%] left-[15%] w-14 h-14 border-4 border-purple-400/30 rounded-lg"></div>
-        <div className="absolute bottom-[10%] left-[40%] w-16 h-14 border-4 border-pink-400/30 transform -rotate-15"></div>
-        <div className="absolute bottom-[25%] right-[15%] w-20 h-20 border-4 border-blue-400/30 rounded-full"></div>
-        <div className="absolute bottom-[5%] right-[25%] w-14 h-14 border-4 border-green-400/30 transform rotate-45"></div>
+        {/* Shapes - Top sections */}
+        <div className="absolute top-[20%] left-[5%] w-16 h-16 border-4 border-red-400/40 rounded-full"></div>
+        <div className="absolute top-[5%] left-[40%] w-20 h-20 border-4 border-blue-400/40 transform rotate-45"></div>
+        <div className="absolute top-[15%] right-[35%] w-20 h-14 border-4 border-green-400/40 rounded-lg"></div>
+        <div className="absolute top-[8%] right-[5%] w-16 h-16 border-4 border-yellow-400/40 transform rotate-12 rounded-full"></div>
+        <div className="absolute top-[12%] right-[50%] w-12 h-12 border-4 border-purple-400/40 rounded-full"></div>
+        <div className="absolute top-[28%] right-[28%] w-14 h-14 border-4 border-indigo-400/40 transform rotate-45"></div>
         
-        {/* Center area */}
-        <div className="absolute top-[40%] left-[60%] w-24 h-24 border-4 border-yellow-400/20 rounded-lg transform rotate-12"></div>
-        <div className="absolute top-[35%] left-[30%] w-12 h-12 border-4 border-purple-400/20 transform rotate-45"></div>
+        {/* Shapes - Mid sections */}
+        <div className="absolute top-[35%] left-[35%] w-16 h-10 border-4 border-cyan-400/40 rounded-lg"></div>
+        <div className="absolute top-[45%] right-[38%] w-14 h-14 border-4 border-amber-400/40 transform rotate-90"></div>
+        <div className="absolute top-[55%] left-[55%] w-16 h-16 border-4 border-pink-400/40 rounded-full"></div>
+        <div className="absolute top-[42%] right-[2%] w-12 h-16 border-4 border-lime-400/40 rounded-lg"></div>
+        <div className="absolute top-[62%] left-[28%] w-20 h-14 border-4 border-emerald-400/40 transform -rotate-15"></div>
+        
+        {/* Shapes - Bottom sections */}
+        <div className="absolute bottom-[20%] left-[15%] w-14 h-14 border-4 border-purple-400/40 rounded-lg"></div>
+        <div className="absolute bottom-[10%] left-[40%] w-16 h-14 border-4 border-pink-400/40 transform -rotate-15"></div>
+        <div className="absolute bottom-[25%] right-[15%] w-20 h-20 border-4 border-blue-400/40 rounded-full"></div>
+        <div className="absolute bottom-[5%] right-[25%] w-14 h-14 border-4 border-green-400/40 transform rotate-45"></div>
+        <div className="absolute bottom-[28%] left-[5%] w-10 h-10 border-4 border-orange-400/40 rounded-full"></div>
+        <div className="absolute bottom-[14%] right-[40%] w-16 h-10 border-4 border-teal-400/40 transform rotate-30"></div>
+        <div className="absolute bottom-[4%] right-[5%] w-14 h-14 border-4 border-violet-400/40 rounded-lg"></div>
+        
+        {/* Mathematical formulas and triangles */}
+        <div className="absolute top-[70%] left-[35%] text-sky-500/40 text-3xl">x²+y²</div>
+        <div className="absolute top-[25%] left-[80%] text-amber-500/40 text-3xl">a+b=c</div>
+        <div className="absolute top-[82%] right-[35%] text-rose-500/40 text-3xl">E=mc²</div>
+        
+        {/* Triangle shapes */}
+        <div className="absolute top-[62%] right-[18%] border-l-[20px] border-r-[20px] border-b-[30px] border-l-transparent border-r-transparent border-b-indigo-400/40"></div>
+        <div className="absolute top-[22%] left-[22%] border-l-[15px] border-r-[15px] border-b-[25px] border-l-transparent border-r-transparent border-b-pink-400/40 transform rotate-180"></div>
+        <div className="absolute bottom-[35%] right-[55%] border-l-[18px] border-r-[18px] border-b-[28px] border-l-transparent border-r-transparent border-b-green-400/40 transform rotate-45"></div>
       </div>
     );
   };
