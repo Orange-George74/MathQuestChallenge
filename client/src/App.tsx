@@ -418,12 +418,14 @@ function App() {
                           {t('colorfulInstructions')}
                         </p>
                         <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm sm:text-base">
-                          {Array.isArray(t('colorfulProblems')) ? 
-                            t('colorfulProblems').map((problem, index) => (
-                              <li key={index}>{problem}</li>
-                            )) : 
-                            <li>{t('colorfulProblems')}</li>
-                          }
+                          {(() => {
+                            const problems = t('colorfulProblems');
+                            return Array.isArray(problems) ? 
+                              problems.map((problem: string, index: number) => (
+                                <li key={index}>{problem}</li>
+                              )) : 
+                              <li>{problems as string}</li>
+                          })()}
                         </ul>
                       </>
                     ) : activeGame === 'challengeMania' ? (
@@ -440,9 +442,14 @@ function App() {
                         <div className="bg-blue-50 p-3 rounded-lg mb-2">
                           <h3 className="font-bold text-blue-800 mb-2">{t('maniaScoring')}</h3>
                           <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm">
-                            {(t('maniaScoringDetails') as string[]).map((detail, index) => (
-                              <li key={index}>{detail}</li>
-                            ))}
+                            {(() => {
+                              const details = t('maniaScoringDetails');
+                              return Array.isArray(details) ? 
+                                details.map((detail: string, index: number) => (
+                                  <li key={index}>{detail}</li>
+                                )) : 
+                                <li>{details as string}</li>
+                            })()}
                           </ul>
                         </div>
                       </>
@@ -515,33 +522,40 @@ function App() {
                         <div className="bg-green-50 p-2 rounded mb-2">
                           <h3 className="font-bold text-green-700 text-sm mb-1">{t('shapeSnapScoring')}</h3>
                           <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
-                            {(t('shapeSnapScoringDetails') as string[]).map((detail, index) => (
-                              <li key={index}>{detail}</li>
-                            ))}
+                            {(() => {
+                              const details = t('shapeSnapScoringDetails');
+                              return Array.isArray(details) ? 
+                                details.map((detail: string, index: number) => (
+                                  <li key={index}>{detail}</li>
+                                )) : 
+                                <li>{details as string}</li>
+                            })()}
                           </ul>
                         </div>
                       </>
                     ) : (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          "101 with Albert" is a fun math game where you compete against a friendly math student named Albert!
-                          You'll both answer a series of fun math and geometry questions, trying to earn the highest score!
+                          {t('albertInstructions1')}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          Each round presents a simple math problem with four possible answers. You'll select 
-                          your answer first, then Albert will make his choice. Watch his face change as he thinks!
-                          After both selections, you'll see who got it right.
+                          {t('albertInstructions2')}
                         </p>
                         <div className="bg-blue-50 p-3 rounded-lg mb-3">
-                          <h3 className="font-bold text-blue-800 mb-2">Scoring:</h3>
+                          <h3 className="font-bold text-blue-800 mb-2">{t('albertScoring')}</h3>
                           <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm">
-                            <li>+10 points for each correct answer</li>
-                            <li>+5 bonus points when both you and Albert get the same correct answer</li>
-                            <li>No points for incorrect answers</li>
+                            {(() => {
+                              const details = t('albertScoringDetails');
+                              return Array.isArray(details) ? 
+                                details.map((detail: string, index: number) => (
+                                  <li key={index}>{detail}</li>
+                                )) : 
+                                <li>{details as string}</li>
+                            })()}
                           </ul>
                         </div>
                         <p className="text-sm sm:text-base text-gray-700 font-semibold">
-                          Complete all 10 rounds to see if you can get to 101 points before Albert!
+                          {t('albertCompletion')}
                         </p>
                       </>
                     )}

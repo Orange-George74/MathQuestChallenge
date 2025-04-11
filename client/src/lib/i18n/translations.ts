@@ -135,6 +135,7 @@ export const translations: TranslationSet = {
     albert: "Albert",
     correct: "✓ Correct",
     nextQuestion: "Next Question",
+    albertCompletion: "Complete all 10 rounds to see if you can get to 101 points before Albert!",
     
     // Language selection
     selectLanguage: "Select Language",
@@ -266,6 +267,7 @@ export const translations: TranslationSet = {
     albert: "阿尔伯特",
     correct: "✓ 正确",
     nextQuestion: "下一个问题",
+    albertCompletion: "完成所有10轮，看看你是否能在阿尔伯特之前获得101分！",
     
     // Language selection
     selectLanguage: "选择语言",
