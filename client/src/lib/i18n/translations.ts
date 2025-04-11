@@ -123,6 +123,8 @@ export const translations: TranslationSet = {
     imperialLength: "Length: mi, yd, ft, in",
     imperialWeight: "Weight: lb, oz",
     imperialVolume: "Volume: gal, qt, pt, cup",
+    loadingMeasurement: "Loading your measurement challenge...",
+    helpUsed: "Help Used",
     measurementRounds: "Game includes 10 rounds: 4 length problems, 3 weight problems, and 3 volume problems.",
     
     // Game 4: Shape Snap
@@ -295,6 +297,8 @@ export const translations: TranslationSet = {
     imperialLength: "长度：英里，码，英尺，英寸",
     imperialWeight: "重量：磅，盎司",
     imperialVolume: "体积：加仑，夸脱，品脱，杯",
+    loadingMeasurement: "加载测量挑战中...",
+    helpUsed: "已使用帮助",
     measurementRounds: "游戏包括10轮：4个长度问题，3个重量问题和3个体积问题。",
     
     // Game 4: Shape Snap

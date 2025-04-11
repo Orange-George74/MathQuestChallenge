@@ -191,7 +191,7 @@ const MeasurementShowdownBoard: React.FC = () => {
             <div className="h-12 bg-gray-200 rounded"></div>
             <div className="h-12 bg-gray-200 rounded"></div>
           </div>
-          <div className="text-blue-600 font-medium">Loading your measurement challenge...</div>
+          <div className="text-blue-600 font-medium">{t('loadingMeasurement')}</div>
         </div>
       </div>
     );
@@ -222,7 +222,7 @@ const MeasurementShowdownBoard: React.FC = () => {
           <span role="img" aria-label="help" className="mr-1 text-lg">
             {helpUsed ? "🔍" : "✨"}
           </span>
-          {helpUsed ? "Help Used" : "Magic Help! (5 pts)"}
+          {helpUsed ? t('helpUsed') : t('magicHelp')}
         </Button>
       </div>
       
