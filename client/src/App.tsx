@@ -225,11 +225,11 @@ function App() {
     '5/5';
     
   const gameTitle = 
-    activeGame === 'colorfulChallenge' ? t('colorfulTitle') : 
-    activeGame === 'challengeMania' ? t('maniaTitle') : 
-    activeGame === 'measurementShowdown' ? t('measurementTitle') :
-    activeGame === 'shapeSnap' ? t('shapeSnapTitle') :
-    t('albertTitle');
+    activeGame === 'colorfulChallenge' ? (typeof t('colorfulTitle') === 'string' ? t('colorfulTitle') : 'Colorful Challenge') : 
+    activeGame === 'challengeMania' ? (typeof t('maniaTitle') === 'string' ? t('maniaTitle') : 'Challenge Mania') : 
+    activeGame === 'measurementShowdown' ? (typeof t('measurementTitle') === 'string' ? t('measurementTitle') : 'Measurement Showdown') :
+    activeGame === 'shapeSnap' ? (typeof t('shapeSnapTitle') === 'string' ? t('shapeSnapTitle') : 'Shape Snap') :
+    (typeof t('albertTitle') === 'string' ? t('albertTitle') : '101 with Albert');
     
   // Add buttons to quickly switch between games for testing
   const switchToGame = (game: GameType) => {
@@ -415,40 +415,46 @@ function App() {
                     {activeGame === 'colorfulChallenge' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('colorfulInstructions')}
+                          {typeof t('colorfulInstructions') === 'string' ? t('colorfulInstructions') : ''}
                         </p>
                         <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm sm:text-base">
                           {(() => {
                             const problems = t('colorfulProblems');
-                            return Array.isArray(problems) ? 
-                              problems.map((problem: string, index: number) => (
+                            if (Array.isArray(problems)) {
+                              return problems.map((problem: string, index: number) => (
                                 <li key={index}>{problem}</li>
-                              )) : 
-                              <li>{String(problems)}</li>
+                              ));
+                            } else {
+                              return <li>{typeof problems === 'string' ? problems : ''}</li>;
+                            }
                           })()}
                         </ul>
                       </>
                     ) : activeGame === 'challengeMania' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('maniaInstructions1')}
+                          {typeof t('maniaInstructions1') === 'string' ? t('maniaInstructions1') : ''}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('maniaInstructions2')}
+                          {typeof t('maniaInstructions2') === 'string' ? t('maniaInstructions2') : ''}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('maniaInstructions3')}
+                          {typeof t('maniaInstructions3') === 'string' ? t('maniaInstructions3') : ''}
                         </p>
                         <div className="bg-blue-50 p-3 rounded-lg mb-2">
-                          <h3 className="font-bold text-blue-800 mb-2">{t('maniaScoring')}</h3>
+                          <h3 className="font-bold text-blue-800 mb-2">
+                            {typeof t('maniaScoring') === 'string' ? t('maniaScoring') : ''}
+                          </h3>
                           <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm">
                             {(() => {
                               const details = t('maniaScoringDetails');
-                              return Array.isArray(details) ? 
-                                details.map((detail: string, index: number) => (
+                              if (Array.isArray(details)) {
+                                return details.map((detail: string, index: number) => (
                                   <li key={index}>{detail}</li>
-                                )) : 
-                                <li>{String(details)}</li>
+                                ));
+                              } else {
+                                return <li>{typeof details === 'string' ? details : ''}</li>;
+                              }
                             })()}
                           </ul>
                         </div>
@@ -456,44 +462,50 @@ function App() {
                     ) : activeGame === 'measurementShowdown' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('measurementInstructions1')}
+                          {typeof t('measurementInstructions1') === 'string' ? t('measurementInstructions1') : ''}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('measurementInstructions2')}
+                          {typeof t('measurementInstructions2') === 'string' ? t('measurementInstructions2') : ''}
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                           <div className="bg-blue-50 p-2 rounded">
-                            <h3 className="font-bold text-blue-700 text-sm mb-1">{t('metricSystem')}</h3>
+                            <h3 className="font-bold text-blue-700 text-sm mb-1">
+                              {typeof t('metricSystem') === 'string' ? t('metricSystem') : ''}
+                            </h3>
                             <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
-                              <li>{t('metricLength')}</li>
-                              <li>{t('metricWeight')}</li>
-                              <li>{t('metricVolume')}</li>
+                              <li>{typeof t('metricLength') === 'string' ? t('metricLength') : ''}</li>
+                              <li>{typeof t('metricWeight') === 'string' ? t('metricWeight') : ''}</li>
+                              <li>{typeof t('metricVolume') === 'string' ? t('metricVolume') : ''}</li>
                             </ul>
                           </div>
                           <div className="bg-purple-50 p-2 rounded">
-                            <h3 className="font-bold text-purple-700 text-sm mb-1">{t('imperialSystem')}</h3>
+                            <h3 className="font-bold text-purple-700 text-sm mb-1">
+                              {typeof t('imperialSystem') === 'string' ? t('imperialSystem') : ''}
+                            </h3>
                             <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
-                              <li>{t('imperialLength')}</li>
-                              <li>{t('imperialWeight')}</li>
-                              <li>{t('imperialVolume')}</li>
+                              <li>{typeof t('imperialLength') === 'string' ? t('imperialLength') : ''}</li>
+                              <li>{typeof t('imperialWeight') === 'string' ? t('imperialWeight') : ''}</li>
+                              <li>{typeof t('imperialVolume') === 'string' ? t('imperialVolume') : ''}</li>
                             </ul>
                           </div>
                         </div>
                         <p className="text-sm sm:text-base font-semibold text-gray-700">
-                          {t('measurementRounds')}
+                          {typeof t('measurementRounds') === 'string' ? t('measurementRounds') : ''}
                         </p>
                       </>
                     ) : activeGame === 'shapeSnap' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('shapeSnapInstructions1')}
+                          {typeof t('shapeSnapInstructions1') === 'string' ? t('shapeSnapInstructions1') : ''}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('shapeSnapInstructions2')}
+                          {typeof t('shapeSnapInstructions2') === 'string' ? t('shapeSnapInstructions2') : ''}
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                           <div className="bg-blue-50 p-2 rounded">
-                            <h3 className="font-bold text-blue-700 text-sm mb-1">{t('shapeTypes')}</h3>
+                            <h3 className="font-bold text-blue-700 text-sm mb-1">
+                              {typeof t('shapeTypes') === 'string' ? t('shapeTypes') : ''}
+                            </h3>
                             <div className="flex flex-wrap gap-1 text-xs text-gray-700">
                               <span className="px-1 bg-gray-100 rounded">triangle</span>
                               <span className="px-1 bg-gray-100 rounded">square</span>
@@ -508,7 +520,9 @@ function App() {
                             </div>
                           </div>
                           <div className="bg-purple-50 p-2 rounded">
-                            <h3 className="font-bold text-purple-700 text-sm mb-1">{t('colors')}</h3>
+                            <h3 className="font-bold text-purple-700 text-sm mb-1">
+                              {typeof t('colors') === 'string' ? t('colors') : ''}
+                            </h3>
                             <div className="flex flex-wrap gap-1 text-xs text-gray-700">
                               <span className="px-1 bg-red-100 rounded">red</span>
                               <span className="px-1 bg-blue-100 rounded">blue</span>
@@ -520,15 +534,19 @@ function App() {
                           </div>
                         </div>
                         <div className="bg-green-50 p-2 rounded mb-2">
-                          <h3 className="font-bold text-green-700 text-sm mb-1">{t('shapeSnapScoring')}</h3>
+                          <h3 className="font-bold text-green-700 text-sm mb-1">
+                            {typeof t('shapeSnapScoring') === 'string' ? t('shapeSnapScoring') : ''}
+                          </h3>
                           <ul className="list-disc pl-4 text-gray-700 text-xs space-y-1">
                             {(() => {
                               const details = t('shapeSnapScoringDetails');
-                              return Array.isArray(details) ? 
-                                details.map((detail: string, index: number) => (
+                              if (Array.isArray(details)) {
+                                return details.map((detail: string, index: number) => (
                                   <li key={index}>{detail}</li>
-                                )) : 
-                                <li>{details as string}</li>
+                                ));
+                              } else {
+                                return <li>{typeof details === 'string' ? details : ''}</li>;
+                              }
                             })()}
                           </ul>
                         </div>
@@ -536,26 +554,30 @@ function App() {
                     ) : (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('albertInstructions1')}
+                          {typeof t('albertInstructions1') === 'string' ? t('albertInstructions1') : ''}
                         </p>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {t('albertInstructions2')}
+                          {typeof t('albertInstructions2') === 'string' ? t('albertInstructions2') : ''}
                         </p>
                         <div className="bg-blue-50 p-3 rounded-lg mb-3">
-                          <h3 className="font-bold text-blue-800 mb-2">{t('albertScoring')}</h3>
+                          <h3 className="font-bold text-blue-800 mb-2">
+                            {typeof t('albertScoring') === 'string' ? t('albertScoring') : ''}
+                          </h3>
                           <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm">
                             {(() => {
                               const details = t('albertScoringDetails');
-                              return Array.isArray(details) ? 
-                                details.map((detail: string, index: number) => (
+                              if (Array.isArray(details)) {
+                                return details.map((detail: string, index: number) => (
                                   <li key={index}>{detail}</li>
-                                )) : 
-                                <li>{details as string}</li>
+                                ));
+                              } else {
+                                return <li>{typeof details === 'string' ? details : ''}</li>;
+                              }
                             })()}
                           </ul>
                         </div>
                         <p className="text-sm sm:text-base text-gray-700 font-semibold">
-                          {t('albertCompletion')}
+                          {typeof t('albertCompletion') === 'string' ? t('albertCompletion') : ''}
                         </p>
                       </>
                     )}
