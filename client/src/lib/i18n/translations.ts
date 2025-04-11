@@ -354,13 +354,30 @@ export const translations: TranslationSet = {
   }
 };
 
-// Function to get translation with improved fallback handling
+// Function to get translation with improved fallback handling and dot notation support
 export function getTranslation(lang: LanguageCode, key: string): string | string[] {
   try {
     // Check if the language exists in translations
     if (!translations[lang]) {
       console.warn(`Language ${lang} not found in translations`);
       return lang === 'en' ? key : getTranslation('en', key);
+    }
+    
+    // Check if this is a dot notation key (e.g. "colorfulProblems.0")
+    if (key.includes('.')) {
+      const [arrayKey, indexStr] = key.split('.');
+      const index = parseInt(indexStr, 10);
+      
+      // @ts-ignore: Index signature for type is needed
+      const arrayTranslation = translations[lang][arrayKey];
+      
+      // If the array exists and index is valid
+      if (Array.isArray(arrayTranslation) && !isNaN(index) && index >= 0 && index < arrayTranslation.length) {
+        return arrayTranslation[index];
+      } else {
+        console.warn(`Translation not found for key: ${key} in language: ${lang}`);
+        return lang === 'en' ? key : getTranslation('en', key);
+      }
     }
     
     // Try to get the translation for the specified key
