@@ -6,6 +6,7 @@ import { useMeasurementShowdown } from "./lib/stores/useMeasurementShowdown";
 import { useShapeSnap } from "./lib/stores/useShapeSnap";
 import { useMathQuest } from "./lib/stores/useMathQuest";
 import { useGameSelector, GameType } from "./lib/stores/useGameSelector";
+import FinalCelebration from "./components/game/FinalCelebration";
 
 // Colorful Challenge components
 import GameBoard from "./components/game/GameBoard";
@@ -37,8 +38,12 @@ import GameHistory from "./components/game/GameHistory";
 
 function App() {
   const { activeGame, setActiveGame } = useGameSelector();
-  // Track the game cycle (when all 3 games have been completed)
+  // Track the game cycle (when all games have been completed)
   const [gameCycleCompleted, setGameCycleCompleted] = useState(false);
+  // Track whether to show the final celebration
+  const [showFinalCelebration, setShowFinalCelebration] = useState(false);
+  // Store final score for celebration
+  const [finalTotalScore, setFinalTotalScore] = useState(0);
   
   // Colorful Challenge state
   const { 
