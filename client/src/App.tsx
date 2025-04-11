@@ -126,6 +126,38 @@ function App() {
   console.log("Current game phase:", gamePhase);
   if (isMuted !== undefined) console.log("Audio muted:", isMuted);
   
+  // Helper function to calculate total score
+  const calculateTotalScore = () => {
+    // Get scores from each game's history
+    const colorfulHistory = useMathGame.getState().gameHistory;
+    const maniaHistory = useChallengeMania.getState().gameHistory;
+    const measurementHistory = useMeasurementShowdown.getState().gameHistory;
+    const shapeSnapHistory = useShapeSnap.getState().gameHistory;
+    const mathQuestHistory = useMathQuest.getState().gameHistory;
+    
+    // Calculate individual game scores
+    const colorfulScore = colorfulHistory.length > 0 ? colorfulHistory[0].score : 0;
+    const maniaScore = maniaHistory.length > 0 ? maniaHistory[0].score : 0;
+    const measurementScore = measurementHistory.length > 0 ? measurementHistory[0].score : 0;
+    const shapeSnapScore = shapeSnapHistory.length > 0 ? shapeSnapHistory[0].score : 0;
+    const mathQuestScore = mathQuestHistory.length > 0 ? mathQuestHistory[0].score : 0;
+    
+    // Sum all scores
+    return colorfulScore + maniaScore + measurementScore + shapeSnapScore + mathQuestScore;
+  };
+  
+  // Handle the play again button from final celebration
+  const handlePlayAgain = () => {
+    setShowFinalCelebration(false);
+    setActiveGame('colorfulChallenge');
+    resetColorful();
+    resetMania();
+    resetMeasurement();
+    resetShapeSnap();
+    resetMathQuest();
+    setGameCycleCompleted(false);
+  };
+
   // Function to handle game completion and transition to the next game
   const handleGameCompletion = () => {
     if (activeGame === 'colorfulChallenge') {
@@ -149,21 +181,22 @@ function App() {
       resetShapeSnap();
       setGameCycleCompleted(false);
     } else {
-      // Fifth game complete, back to first - full cycle completed
-      setActiveGame('colorfulChallenge');
-      resetMathQuest();
+      // Fifth game complete - all games have been completed!
       
-      // This indicates we've completed all 5 games
+      // Calculate the total score from all games
+      const totalScore = calculateTotalScore();
+      setFinalTotalScore(totalScore);
+      
+      // Show the final celebration screen
+      setShowFinalCelebration(true);
+      
+      // Also set the game cycle completed flag for other tracking purposes
       setGameCycleCompleted(true);
       
-      // Clear all game histories when a complete cycle is done
-      useMathGame.setState({ gameHistory: [] });
-      useChallengeMania.setState({ gameHistory: [] });
-      useMeasurementShowdown.setState({ gameHistory: [] });
-      useShapeSnap.setState({ gameHistory: [] });
-      useMathQuest.setState({ gameHistory: [] });
+      // Reset all games and prepare for a new cycle
+      resetMathQuest();
       
-      console.log("Game cycle completed - all histories cleared");
+      console.log("All games completed! Total score:", totalScore);
     }
   };
   
@@ -234,6 +267,13 @@ function App() {
       backgroundColor: '#aa7c59', 
       backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")',
     }}>
+      {/* Show the final celebration when all games are completed */}
+      {showFinalCelebration && (
+        <FinalCelebration 
+          totalScore={finalTotalScore} 
+          onPlayAgain={handlePlayAgain} 
+        />
+      )}
       <div className="flex-1 p-3 sm:p-4 pb-8 sm:pb-12">
         <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
           <div className="text-center sm:text-left">
