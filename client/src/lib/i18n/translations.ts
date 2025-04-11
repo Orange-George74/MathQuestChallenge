@@ -152,6 +152,18 @@ export const translations: TranslationSet = {
     howToPlay: "如何游戏",
     totalScore: "系列总分：",
     classroom: "橙色网络3课堂",
+    scoreboard: "计分板",
+    round: "回合",
+    timeElapsed: "已用时间",
+    currentScore: "当前分数",
+    roundProgress: "回合进度",
+    selectedCards: "已选牌",
+    noCardsSelected: "尚未选择牌",
+    correct: "正确",
+    incorrect: "错误",
+    points: "分数",
+    game: "游戏",
+    yourScoreText: "你的得分",
     
     // Game over and celebrations
     continue: "继续",
@@ -265,7 +277,7 @@ export const translations: TranslationSet = {
     albertScore: "阿尔伯特的分数",
     you: "你",
     albert: "阿尔伯特",
-    correct: "✓ 正确",
+    correctMark: "✓ 正确",
     nextQuestion: "下一个问题",
     albertCompletion: "完成所有10轮，看看你是否能在阿尔伯特之前获得101分！",
     
