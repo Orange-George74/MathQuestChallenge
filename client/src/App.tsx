@@ -462,9 +462,24 @@ function App() {
                               return problems.map((problem: string, index: number) => (
                                 <li key={index}>{problem}</li>
                               ));
-                            } else {
-                              return <li>{typeof problems === 'string' ? problems : ''}</li>;
+                            } else if (typeof problems === 'string') {
+                              // If we got a string, it might be the raw key which means translation failed
+                              if (problems === 'colorfulProblems') {
+                                // Try to use English as fallback for array translations
+                                const englishProblems = [
+                                  "Problems 1-2: Addition",
+                                  "Problems 3-4: Subtraction",
+                                  "Problems 5-6: Multiplication",
+                                  "Problems 7-8: Division",
+                                  "Problems 9-10: Combined operations"
+                                ];
+                                return englishProblems.map((problem: string, index: number) => (
+                                  <li key={index}>{problem}</li>
+                                ));
+                              }
+                              return <li>{problems}</li>;
                             }
+                            return null;
                           })()}
                         </ul>
                       </>
@@ -490,9 +505,23 @@ function App() {
                                 return details.map((detail: string, index: number) => (
                                   <li key={index}>{detail}</li>
                                 ));
-                              } else {
-                                return <li>{typeof details === 'string' ? details : ''}</li>;
+                              } else if (typeof details === 'string') {
+                                // If we got a string, it might be the raw key which means translation failed
+                                if (details === 'maniaScoringDetails') {
+                                  // Try to use English as fallback for array translations
+                                  const englishDetails = [
+                                    "Correct matches: +10 points",
+                                    "Quick matches (within 3 seconds): +5 bonus points",
+                                    "Incorrect matches: -5 points",
+                                    "Time bonus: Up to +10 points for time remaining"
+                                  ];
+                                  return englishDetails.map((detail: string, index: number) => (
+                                    <li key={index}>{detail}</li>
+                                  ));
+                                }
+                                return <li>{details}</li>;
                               }
+                              return null;
                             })()}
                           </ul>
                         </div>
@@ -582,9 +611,24 @@ function App() {
                                 return details.map((detail: string, index: number) => (
                                   <li key={index}>{detail}</li>
                                 ));
-                              } else {
-                                return <li>{typeof details === 'string' ? details : ''}</li>;
+                              } else if (typeof details === 'string') {
+                                // If we got a string, it might be the raw key which means translation failed
+                                if (details === 'shapeSnapScoringDetails') {
+                                  // Try to use English as fallback for array translations
+                                  const englishDetails = [
+                                    "Correct match: +10 points",
+                                    "Match by color: +5 points",
+                                    "Match by shape: +5 points",
+                                    "No match: 0 points",
+                                    "Complete all rounds for bonus points!"
+                                  ];
+                                  return englishDetails.map((detail: string, index: number) => (
+                                    <li key={index}>{detail}</li>
+                                  ));
+                                }
+                                return <li>{details}</li>;
                               }
+                              return null;
                             })()}
                           </ul>
                         </div>
@@ -608,9 +652,23 @@ function App() {
                                 return details.map((detail: string, index: number) => (
                                   <li key={index}>{detail}</li>
                                 ));
-                              } else {
-                                return <li>{typeof details === 'string' ? details : ''}</li>;
+                              } else if (typeof details === 'string') {
+                                // If we got a string, it might be the raw key which means translation failed
+                                if (details === 'albertScoringDetails') {
+                                  // Try to use English as fallback for array translations
+                                  const englishDetails = [
+                                    "Correct answer: +10 points",
+                                    "Answer before Albert: +5 bonus points",
+                                    "First to reach 101 points wins the game!",
+                                    "Win the game for a big bonus to your series score!"
+                                  ];
+                                  return englishDetails.map((detail: string, index: number) => (
+                                    <li key={index}>{detail}</li>
+                                  ));
+                                }
+                                return <li>{details}</li>;
                               }
+                              return null;
                             })()}
                           </ul>
                         </div>

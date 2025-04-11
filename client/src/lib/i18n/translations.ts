@@ -276,15 +276,23 @@ export const translations: TranslationSet = {
   }
 };
 
-// Function to get translation
+// Function to get translation with improved fallback handling
 export function getTranslation(lang: LanguageCode, key: string): string | string[] {
   try {
+    // Check if the language exists in translations
+    if (!translations[lang]) {
+      console.warn(`Language ${lang} not found in translations`);
+      return lang === 'en' ? key : getTranslation('en', key);
+    }
+    
+    // Try to get the translation for the specified key
     // @ts-ignore: Index signature for type is needed
     const translation = translations[lang][key];
     
-    // If translation is undefined or null, return the key as fallback
+    // If translation is undefined or null, try fallback to English or return key
     if (translation === undefined || translation === null) {
-      return key;
+      console.warn(`Translation not found for key: ${key} in language: ${lang}`);
+      return lang === 'en' ? key : getTranslation('en', key);
     }
     
     // Handle different types of translations
@@ -293,11 +301,13 @@ export function getTranslation(lang: LanguageCode, key: string): string | string
     } else if (Array.isArray(translation)) {
       return translation;
     } else {
-      // Convert object to string as fallback
-      return key;
+      // For object type translations, which we don't expect but handle anyway
+      console.warn(`Unexpected translation type for key: ${key}`, translation);
+      return lang === 'en' ? key : getTranslation('en', key);
     }
   } catch (error) {
     console.warn(`Translation error for key: ${key}`, error);
-    return key;
+    // Attempt to get English translation as fallback
+    return lang === 'en' ? key : getTranslation('en', key);
   }
 }
