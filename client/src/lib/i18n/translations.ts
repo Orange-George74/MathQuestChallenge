@@ -1,0 +1,208 @@
+// Translations for the MathQuest games
+export type LanguageCode = 'en' | 'zh';
+
+export const translations = {
+  en: {
+    // Common UI elements
+    title: "MathQuest",
+    startGame: "START GAME",
+    ready: "Ready to start your math adventure?",
+    pressStart: "Press the START GAME button below to begin!",
+    howToPlay: "How to Play",
+    totalScore: "Total Series Score:",
+    classroom: "Orange Web3 Classroom",
+    
+    // Game over and celebrations
+    continue: "Continue",
+    gameOver: "Game Over!",
+    yourScore: "Your Score",
+    congratulations: "Congratulations!",
+    completedGames: "You've completed all five math games!",
+    playAgain: "Play Again",
+    
+    // Final Celebration
+    finalCongrats: "Congratulations! 🎓",
+    finishedGames: "You've finished all five math games!",
+    yourFinalScore: "Your Final Score",
+    dedication: "You've demonstrated amazing math skills! Keep practicing and studying mathematics - it's the key to unlocking many exciting opportunities in life.",
+    reminder: "Remember, every great mathematician started just like you - one problem at a time!",
+    
+    // Game 1: Colorful Challenge
+    colorfulTitle: "MathQuest: The Colorful Challenge",
+    colorfulInstructions: "Solve the math problem in the blue square by clicking on the correct answer. Find answers in the colored squares around the problem.",
+    colorfulProblems: [
+      "Problems 1-2: Addition",
+      "Problems 3-4: Subtraction",
+      "Problems 5-6: Multiplication",
+      "Problems 7-8: Division",
+      "Problems 9-10: Combined operations"
+    ],
+    
+    // Game 2: Challenge Mania
+    maniaTitle: "MathQuest: Challenge Mania",
+    maniaInstructions1: "A deck of 20 number cards appears on the left side of the screen. On the right, you'll see two squares: the upper square displays a math operation (+, -, ×, ÷), and the lower square shows a target result.",
+    maniaInstructions2: "Your goal is to select two numbers from the card deck that, when combined using the operation in the upper square, equal the number in the lower square.",
+    maniaInstructions3: "Race against the timer to complete each round before time runs out!",
+    maniaScoring: "Scoring:",
+    maniaScoringDetails: [
+      "Below 30 seconds: 100 points - Math Lightning Champ",
+      "30 to 35 seconds: 90 points - Speedy Solver",
+      "35 to 40 seconds: 80 points - Quick Thinker", 
+      "40 to 45 seconds: 60 points - Math Maverick",
+      "45 to 50 seconds: 50 points - Problem Pro",
+      "Over 50 seconds: 40 points - Little Math Whiz"
+    ],
+    
+    // Game 3: Measurement Showdown
+    measurementTitle: "MathQuest: Measurement Showdown",
+    measurementInstructions1: "Test your knowledge of different measurement units! First, choose between the Metric or Imperial system. Then, convert values between different units.",
+    measurementInstructions2: "Each correct answer earns 10 points. Each incorrect answer costs 5 points. Try to get the highest score!",
+    metricSystem: "Metric System",
+    imperialSystem: "Imperial System",
+    length: "Length",
+    weight: "Weight",
+    volume: "Volume",
+    metricLength: "Length: km, m, cm, mm",
+    metricWeight: "Weight: t, kg, g, mg",
+    metricVolume: "Volume: L, dL, cL, mL",
+    imperialLength: "Length: mi, yd, ft, in",
+    imperialWeight: "Weight: lb, oz",
+    imperialVolume: "Volume: gal, qt, pt, cup",
+    measurementRounds: "Game includes 10 rounds: 4 length problems, 3 weight problems, and 3 volume problems.",
+    
+    // Game 4: Shape Snap
+    shapeSnapTitle: "MathQuest: Shape Snap",
+    shapeSnapInstructions1: "Learn about shapes and their attributes! In this game, you'll see a home card and several shape cards. Your goal is to identify all the cards that match the home card based on a specific attribute.",
+    shapeSnapInstructions2: "Click on cards that match the home card by sharing the same shape type or color. The matching criteria will be shown at the top of the game board.",
+    shapeTypes: "Shape Types",
+    colors: "Colors",
+    shapeSnapScoring: "Scoring:",
+    shapeSnapScoringDetails: [
+      "+10 points for each correct round",
+      "-5 points penalty for incorrect answers (once per round)",
+      "Use the Check Answer button when you've selected all matching cards",
+      "Complete all 10 rounds to finish the game"
+    ],
+    
+    // Game 5: 101 with Albert
+    albertTitle: "MathQuest: 101 with Albert",
+    albertInstructions1: "\"101 with Albert\" is a fun math game where you compete against a friendly math student named Albert! You'll both answer a series of fun math and geometry questions, trying to earn the highest score!",
+    albertInstructions2: "Each round presents a simple math problem with four possible answers. You'll select your answer first, then Albert will make his choice. Watch his face change as he thinks! After both selections, you'll see who got it right.",
+    albertScoring: "Scoring:",
+    albertScoringDetails: [
+      "+10 points for each correct answer",
+      "+5 bonus points when both you and Albert get the same correct answer",
+      "No points for incorrect answers"
+    ],
+    
+    // Language selection
+    selectLanguage: "Select Language",
+    english: "English",
+    chinese: "中文 (Chinese)"
+  },
+  
+  zh: {
+    // Common UI elements
+    title: "数学任务",
+    startGame: "开始游戏",
+    ready: "准备好开始你的数学冒险了吗？",
+    pressStart: "点击下方的开始游戏按钮开始！",
+    howToPlay: "如何游戏",
+    totalScore: "系列总分：",
+    classroom: "橙色网络3课堂",
+    
+    // Game over and celebrations
+    continue: "继续",
+    gameOver: "游戏结束！",
+    yourScore: "你的分数",
+    congratulations: "恭喜！",
+    completedGames: "你已完成所有五个数学游戏！",
+    playAgain: "再玩一次",
+    
+    // Final Celebration
+    finalCongrats: "恭喜！🎓",
+    finishedGames: "你已经完成了所有五个数学游戏！",
+    yourFinalScore: "你的最终分数",
+    dedication: "你展示了惊人的数学技能！继续练习和学习数学 - 这是打开生活中许多令人兴奋机会的关键。",
+    reminder: "记住，每位伟大的数学家都像你一样开始 - 一次解决一个问题！",
+    
+    // Game 1: Colorful Challenge
+    colorfulTitle: "数学任务：多彩挑战",
+    colorfulInstructions: "解决蓝色方块中的数学问题，点击正确答案。在周围的彩色方块中寻找答案。",
+    colorfulProblems: [
+      "问题1-2：加法",
+      "问题3-4：减法",
+      "问题5-6：乘法",
+      "问题7-8：除法",
+      "问题9-10：混合运算"
+    ],
+    
+    // Game 2: Challenge Mania
+    maniaTitle: "数学任务：挑战狂热",
+    maniaInstructions1: "屏幕左侧会出现20张数字卡片。在右侧，你会看到两个方块：上方显示数学运算符（+, -, ×, ÷），下方显示目标结果。",
+    maniaInstructions2: "你的目标是从卡片中选择两个数字，当使用上方的运算符进行计算时，等于下方的结果。",
+    maniaInstructions3: "与计时器赛跑，在时间结束前完成每一轮！",
+    maniaScoring: "评分：",
+    maniaScoringDetails: [
+      "30秒以下：100分 - 数学闪电冠军",
+      "30至35秒：90分 - 快速解题者",
+      "35至40秒：80分 - 快速思考者", 
+      "40至45秒：60分 - 数学专家",
+      "45至50秒：50分 - 问题能手",
+      "超过50秒：40分 - 小数学天才"
+    ],
+    
+    // Game 3: Measurement Showdown
+    measurementTitle: "数学任务：测量对决",
+    measurementInstructions1: "测试你对不同计量单位的了解！首先，选择公制或英制系统。然后，在不同单位之间进行转换。",
+    measurementInstructions2: "每个正确答案获得10分。每个错误答案扣5分。尽量获得最高分！",
+    metricSystem: "公制系统",
+    imperialSystem: "英制系统",
+    length: "长度",
+    weight: "重量",
+    volume: "体积",
+    metricLength: "长度：千米，米，厘米，毫米",
+    metricWeight: "重量：吨，千克，克，毫克",
+    metricVolume: "体积：升，分升，厘升，毫升",
+    imperialLength: "长度：英里，码，英尺，英寸",
+    imperialWeight: "重量：磅，盎司",
+    imperialVolume: "体积：加仑，夸脱，品脱，杯",
+    measurementRounds: "游戏包括10轮：4个长度问题，3个重量问题和3个体积问题。",
+    
+    // Game 4: Shape Snap
+    shapeSnapTitle: "数学任务：形状匹配",
+    shapeSnapInstructions1: "了解形状及其属性！在这个游戏中，你会看到一张主卡片和几张形状卡片。你的目标是找出所有与主卡片基于特定属性匹配的卡片。",
+    shapeSnapInstructions2: "点击与主卡片共享相同形状类型或颜色的卡片。匹配标准将显示在游戏板顶部。",
+    shapeTypes: "形状类型",
+    colors: "颜色",
+    shapeSnapScoring: "评分：",
+    shapeSnapScoringDetails: [
+      "每轮正确+10分",
+      "错误答案-5分惩罚（每轮一次）",
+      "选择所有匹配卡片后使用检查答案按钮",
+      "完成所有10轮以完成游戏"
+    ],
+    
+    // Game 5: 101 with Albert
+    albertTitle: "数学任务：与阿尔伯特一起101",
+    albertInstructions1: "与阿尔伯特一起101是一个有趣的数学游戏，你将与友好的数学学生阿尔伯特竞争！你们都将回答一系列有趣的数学和几何问题，努力获得最高分！",
+    albertInstructions2: "每轮呈现一个简单的数学问题，有四个可能的答案。你先选择你的答案，然后阿尔伯特会做出他的选择。看着他的表情随着思考而变化！在双方选择后，你会看到谁答对了。",
+    albertScoring: "评分：",
+    albertScoringDetails: [
+      "每个正确答案+10分",
+      "当你和阿尔伯特都得到相同的正确答案时+5分奖励",
+      "错误答案不得分"
+    ],
+    
+    // Language selection
+    selectLanguage: "选择语言",
+    english: "English",
+    chinese: "中文 (Chinese)"
+  }
+};
+
+// Function to get translation
+export function getTranslation(lang: LanguageCode, key: string): string {
+  // @ts-ignore: Index signature for type is needed
+  return translations[lang][key] || key;
+}
