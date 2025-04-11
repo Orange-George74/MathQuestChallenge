@@ -39,7 +39,7 @@ import GameHistory from "./components/game/GameHistory";
 
 function App() {
   const { activeGame, setActiveGame } = useGameSelector();
-  const { t } = useLanguage();
+  const { t, setLanguage } = useLanguage();
   
   // For language selection menu
   const [showLanguageMenu, setShowLanguageMenu] = useState(true);
@@ -275,30 +275,17 @@ function App() {
     }}>
       {/* Show language selection menu at start */}
       {showLanguageMenu && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-gradient-to-b from-blue-600 to-blue-800">
-          <div className="bg-white rounded-xl shadow-2xl p-6 max-w-md mx-4 transform transition-all">
+        <div className="fixed inset-0 flex items-center justify-center z-50" style={{ 
+          backgroundColor: '#aa7c59', 
+          backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")',
+        }}>
+          <div className="bg-white/95 rounded-xl shadow-2xl p-6 max-w-md mx-4 transform transition-all border-4 border-yellow-600">
             <h1 className="text-3xl font-bold text-center text-blue-800 mb-6">{t('title')}</h1>
             
-            <h2 className="text-xl font-bold text-center text-blue-700 mb-4">{t('selectLanguage')}</h2>
+            <h2 className="text-2xl font-bold text-center text-blue-700 mb-6">{t('selectLanguage')}</h2>
             
-            <div className="flex flex-col gap-4 mb-6">
-              <button
-                onClick={() => setShowLanguageMenu(false)}
-                className="px-6 py-4 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold text-lg hover:shadow-lg transition"
-              >
-                {t('english')}
-              </button>
-              
-              <button
-                onClick={() => {
-                  const { setLanguage } = useLanguage();
-                  setLanguage('zh');
-                  setShowLanguageMenu(false);
-                }}
-                className="px-6 py-4 rounded-lg bg-gradient-to-r from-red-500 to-red-600 text-white font-bold text-lg hover:shadow-lg transition"
-              >
-                {t('chinese')}
-              </button>
+            <div className="flex flex-col gap-6 mb-6">
+              <LanguageMenu onSelect={() => setShowLanguageMenu(false)} />
             </div>
           </div>
         </div>
