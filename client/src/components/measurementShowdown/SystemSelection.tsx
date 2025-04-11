@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
 import { MeasurementSystem, useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 const SystemSelection: React.FC = () => {
   const { selectSystem } = useMeasurementShowdown();
   const { playHitSound, initializeAudio } = useAudioStore();
+  const { t } = useLanguage();
   
   // Initialize audio when component mounts
   useEffect(() => {
@@ -46,7 +48,7 @@ const SystemSelection: React.FC = () => {
   return (
     <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mb-4">
       <h2 className="text-xl sm:text-2xl font-bold text-blue-800 mb-4 text-center">
-        Choose Your Measurement System
+        {t('metricSystemChoice')}
       </h2>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -54,33 +56,32 @@ const SystemSelection: React.FC = () => {
           onClick={() => handleSystemSelect('metric')}
           className="bg-gradient-to-r from-green-500 to-blue-500 text-white p-6 rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
         >
-          <h3 className="text-xl font-bold mb-2">Metric System</h3>
+          <h3 className="text-xl font-bold mb-2">{t('metricSystem')}</h3>
           <div className="flex flex-col space-y-2 text-sm mb-3">
-            <div>Length: km, m, cm</div>
-            <div>Weight: t, kg, g</div>
-            <div>Volume: L, dL</div>
+            <div>{t('metricLength')}</div>
+            <div>{t('metricWeight')}</div>
+            <div>{t('metricVolume')}</div>
           </div>
-          <p className="text-green-100 text-xs">Used in most countries worldwide</p>
+          <p className="text-green-100 text-xs">{t('metricUsage')}</p>
         </button>
         
         <button
           onClick={() => handleSystemSelect('imperial')}
           className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white p-6 rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
         >
-          <h3 className="text-xl font-bold mb-2">Imperial System</h3>
+          <h3 className="text-xl font-bold mb-2">{t('imperialSystem')}</h3>
           <div className="flex flex-col space-y-2 text-sm mb-3">
-            <div>Length: yd, ft, in</div>
-            <div>Weight: lb, oz</div>
-            <div>Volume: gal, qt</div>
+            <div>{t('imperialLength')}</div>
+            <div>{t('imperialWeight')}</div>
+            <div>{t('imperialVolume')}</div>
           </div>
-          <p className="text-purple-100 text-xs">Used in the United States</p>
+          <p className="text-purple-100 text-xs">{t('imperialUsage')}</p>
         </button>
       </div>
       
       <div className="text-center text-gray-600 text-sm">
         <p>
-          Each game consists of 10 rounds of measurement conversions:<br />
-          5 length problems, 3 weight problems, and 2 volume problems
+          {t('measurementRounds')}
         </p>
       </div>
     </div>
