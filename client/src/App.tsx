@@ -279,14 +279,8 @@ function App() {
           backgroundColor: '#aa7c59', 
           backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")',
         }}>
-          <div className="bg-white/95 rounded-xl shadow-2xl p-6 max-w-md mx-4 transform transition-all border-4 border-yellow-600">
-            <h1 className="text-3xl font-bold text-center text-blue-800 mb-6">{t('title')}</h1>
-            
-            <h2 className="text-2xl font-bold text-center text-blue-700 mb-6">{t('selectLanguage')}</h2>
-            
-            <div className="flex flex-col gap-6 mb-6">
-              <LanguageMenu onSelect={() => setShowLanguageMenu(false)} />
-            </div>
+          <div className="w-full max-w-6xl">
+            <LanguageMenu onSelect={() => setShowLanguageMenu(false)} />
           </div>
         </div>
       )}
