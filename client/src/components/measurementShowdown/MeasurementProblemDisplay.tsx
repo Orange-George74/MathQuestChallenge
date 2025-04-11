@@ -1,13 +1,11 @@
 import React from 'react';
 import { MeasurementProblem, MeasurementType } from '@/lib/stores/useMeasurementShowdown';
-import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 interface MeasurementProblemDisplayProps {
   problem: MeasurementProblem;
 }
 
 const MeasurementProblemDisplay: React.FC<MeasurementProblemDisplayProps> = ({ problem }) => {
-  const { t } = useLanguage();
   // Get the appropriate icon based on the measurement type and visual
   const getVisualIcon = () => {
     try {
@@ -48,7 +46,7 @@ const MeasurementProblemDisplay: React.FC<MeasurementProblemDisplayProps> = ({ p
   
   // Safety checks for the problem object
   if (!problem) {
-    return <div>{t('loadingMeasurement')}</div>;
+    return <div>Loading problem...</div>;
   }
   
   // Safe access to properties with fallbacks
@@ -63,14 +61,14 @@ const MeasurementProblemDisplay: React.FC<MeasurementProblemDisplayProps> = ({ p
       </div>
       
       <div className="text-xl sm:text-2xl font-bold text-blue-800 text-center mb-3">
-        {t('convert')}:
+        Convert:
       </div>
       
       <div className="flex items-center justify-center gap-2 text-lg sm:text-2xl font-bold">
         <span className="bg-blue-100 text-blue-800 px-3 py-2 rounded-lg">
           {fromValue} {fromUnit}
         </span>
-        <span className="px-2">{t('to')}</span>
+        <span className="px-2">to</span>
         <span className="bg-green-100 text-green-800 px-3 py-2 rounded-lg">
           ? {toUnit}
         </span>

@@ -3,17 +3,15 @@ import { useChallengeMania } from '@/lib/stores/useChallengeMania';
 import CardDeck from './CardDeck';
 import OperationDisplay from './OperationDisplay';
 import Timer from './Timer';
-import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 const ChallengeManiaBoardv: React.FC = () => {
   const { currentRound } = useChallengeMania();
-  const { t } = useLanguage();
   
   return (
     <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl sm:text-2xl font-bold text-blue-800">
-          {t('round')} {currentRound} {t('of')} 10
+          Round {currentRound} of 10
         </h2>
         <Timer />
       </div>
@@ -31,7 +29,7 @@ const ChallengeManiaBoardv: React.FC = () => {
       </div>
       
       <div className="mt-4 text-center text-gray-700">
-        <p>{t('selectTwoCards')}</p>
+        <p>Select two cards that will produce the target result when combined with the given operation.</p>
       </div>
     </div>
   );

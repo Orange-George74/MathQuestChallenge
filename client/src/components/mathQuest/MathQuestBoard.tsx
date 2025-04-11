@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useMathQuest } from '../../lib/stores/useMathQuest';
-import { useLanguage } from '../../lib/i18n/LanguageContext';
 import { Button } from '../ui/button';
 import { cn } from '../../lib/utils';
 import AlbertCharacter from './AlbertCharacter';
@@ -89,7 +88,6 @@ const MathQuestBoard: React.FC = () => {
     selectAnswer,
     goToNextQuestion
   } = useMathQuest();
-  const { t } = useLanguage();
   
   const [showResult, setShowResult] = useState(false);
   const [albertThinking, setAlbertThinking] = useState(false);
@@ -121,16 +119,16 @@ const MathQuestBoard: React.FC = () => {
   
   // Function to get the result message
   const getResultMessage = () => {
-    if (albertThinking) return t('albertThinking');
-    if (!showResult) return t('albertWaiting');
+    if (albertThinking) return 'Albert is thinking...';
+    if (!showResult) return 'Albert is waiting for your answer';
     
     const playerCorrect = playerAnswer === correctAnswer;
     const albertCorrect = albertAnswer === correctAnswer;
     
-    if (playerCorrect && albertCorrect) return t('bothCorrect');
-    if (playerCorrect && !albertCorrect) return t('userCorrect');
-    if (!playerCorrect && albertCorrect) return t('albertCorrect');
-    return t('bothWrong');
+    if (playerCorrect && albertCorrect) return 'You both got it right!';
+    if (playerCorrect && !albertCorrect) return 'You got it right! Albert made a mistake.';
+    if (!playerCorrect && albertCorrect) return 'Albert got it right! Try again next time.';
+    return 'Neither of you got it right this time.';
   };
   
   // Determine if we should show a shape for this question
@@ -181,7 +179,7 @@ const MathQuestBoard: React.FC = () => {
   if (!currentQuestion) {
     return (
       <div className="flex items-center justify-center h-60 bg-white/90 rounded-xl p-4 shadow-lg">
-        <p className="text-xl text-gray-600">{t('loadingQuestions')}</p>
+        <p className="text-xl text-gray-600">Loading questions...</p>
       </div>
     );
   }
@@ -201,11 +199,7 @@ const MathQuestBoard: React.FC = () => {
             }
           />
           
-          <p className={`font-bold ${
-            !showResult && !albertThinking 
-              ? 'text-red-600 text-lg sm:text-xl' 
-              : 'text-gray-800 text-base'
-            }`}>
+          <p className={`font-bold ${!showResult && !albertThinking ? 'text-red-600' : 'text-gray-800'} text-base`}>
             {getResultMessage()}
           </p>
         </div>
@@ -224,11 +218,11 @@ const MathQuestBoard: React.FC = () => {
       {/* Score display */}
       <div className="w-full grid grid-cols-2 gap-3 mb-4">
         <div className="bg-blue-50 p-2 rounded-lg text-center">
-          <p className="text-sm text-blue-700 font-medium">{t('playerScore')}</p>
+          <p className="text-sm text-blue-700 font-medium">Your Score</p>
           <p className="text-2xl font-bold text-blue-700">{playerScore}</p>
         </div>
         <div className="bg-green-50 p-2 rounded-lg text-center">
-          <p className="text-sm text-green-700 font-medium">{t('albertScore')}</p>
+          <p className="text-sm text-green-700 font-medium">Albert's Score</p>
           <p className="text-2xl font-bold text-green-700">{albertScore}</p>
         </div>
       </div>
@@ -257,13 +251,13 @@ const MathQuestBoard: React.FC = () => {
             {showResult && (
               <div className="mt-2 flex justify-center gap-2">
                 {playerAnswer === index && (
-                  <span className="bg-green-200 text-green-800 font-medium px-2 py-1 rounded text-xs">{t('you')}</span>
+                  <span className="bg-green-200 text-green-800 font-medium px-2 py-1 rounded text-xs">You</span>
                 )}
                 {albertAnswer === index && (
-                  <span className="bg-blue-200 text-blue-800 font-medium px-2 py-1 rounded text-xs">{t('albert')}</span>
+                  <span className="bg-blue-200 text-blue-800 font-medium px-2 py-1 rounded text-xs">Albert</span>
                 )}
                 {index === correctAnswer && (
-                  <span className="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">{t('correct')}</span>
+                  <span className="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">✓ Correct</span>
                 )}
               </div>
             )}
@@ -278,7 +272,7 @@ const MathQuestBoard: React.FC = () => {
             onClick={handleNextQuestion}
             className="px-6 py-3 bg-gradient-to-r from-blue-500 to-green-500 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
           >
-            {t('nextQuestion')}
+            Next Question
           </Button>
         )}
       </div>
