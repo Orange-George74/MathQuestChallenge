@@ -3,6 +3,7 @@ import { Shape, useShapeSnap, ShapeType, ShapeColor, ShapeDimension } from '../.
 import ShapeCard from './ShapeCard';
 import GuaranteedShapeCard from './GuaranteedShapeCard';
 import { Button } from '../ui/button';
+import { useLanguage } from '../../lib/i18n/LanguageContext';
 
 // Valid shape types for verification
 const validShapeTypes = ['triangle', 'square', 'circle', 'rectangle', 'oval', 'hexagon', 'star', 'diamond', 'heart', 'crescent'];
@@ -61,6 +62,7 @@ const ShapeSnapBoard: React.FC = () => {
     generateNewProblem,
     checkAnswer
   } = useShapeSnap();
+  const { t } = useLanguage();
 
   // Generate a new problem if none exists
   useEffect(() => {
@@ -72,7 +74,7 @@ const ShapeSnapBoard: React.FC = () => {
   if (!problem) {
     return (
       <div className="flex items-center justify-center h-60 bg-white/90 rounded-xl p-4 shadow-lg">
-        <p className="text-xl text-gray-600">Loading shapes...</p>
+        <p className="text-xl text-gray-600">{t('loadingShapes')}</p>
       </div>
     );
   }
@@ -131,15 +133,15 @@ const ShapeSnapBoard: React.FC = () => {
   return (
     <div className="bg-white/90 rounded-xl p-4 shadow-lg">
       <h2 className="text-xl font-bold text-blue-800 text-center mb-4 bg-yellow-100 py-2 px-4 rounded-lg shadow-sm inline-block mx-auto">
-        Round {currentRound}: Find {formatCriteria(problem.matchingCriteria, problem.matchingValue)}
+        {t('round')} {currentRound}: {t('findMatching')} {formatCriteria(problem.matchingCriteria, problem.matchingValue)}
       </h2>
       
       <div className="flex justify-between items-center mb-6">
         {/* Left side info */}
         <div className="bg-blue-50 p-3 rounded-lg text-center w-1/4">
-          <p className="text-sm text-gray-600">Round</p>
+          <p className="text-sm text-gray-600">{t('round')}</p>
           <p className="text-xl font-bold text-blue-800">{currentRound}/10</p>
-          <p className="text-sm text-gray-600 mt-2">Score</p>
+          <p className="text-sm text-gray-600 mt-2">{t('score')}</p>
           <p className="text-xl font-bold text-green-600">{score}</p>
         </div>
         
@@ -155,15 +157,15 @@ const ShapeSnapBoard: React.FC = () => {
         {/* Right side info with check button */}
         <div className="flex flex-col items-center w-1/4 gap-2">
           <div className="bg-purple-200 p-2 rounded-lg text-center w-full border-2 border-purple-400 shadow-md">
-            <p className="text-xs font-semibold text-purple-700">Find</p>
+            <p className="text-xs font-semibold text-purple-700">{t('findMatching')}</p>
             <p className="text-2xl font-bold text-purple-800">{matchingCardsCount}</p>
-            <p className="text-xs font-semibold text-purple-700">matching cards</p>
+            <p className="text-xs font-semibold text-purple-700">{t('matchingCards')}</p>
           </div>
           <Button
             onClick={checkAnswer}
             className="w-full py-3 px-4 bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
           >
-            Check Answer
+            {t('checkAnswer')}
           </Button>
         </div>
       </div>

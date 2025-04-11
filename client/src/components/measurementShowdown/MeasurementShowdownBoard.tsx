@@ -7,6 +7,7 @@ import CorrectFeedback from '../ui/CorrectFeedback';
 import IncorrectFeedback from '../ui/IncorrectFeedback';
 import SystemSelection from './SystemSelection';
 import { Button } from '../ui/button';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 const MeasurementShowdownBoard: React.FC = () => {
   const { 
@@ -19,6 +20,7 @@ const MeasurementShowdownBoard: React.FC = () => {
   } = useMeasurementShowdown();
   
   const { playHitSound, playSuccessSound, initializeAudio } = useAudioStore();
+  const { t } = useLanguage();
   
   // Initialize audio when component mounts
   useEffect(() => {

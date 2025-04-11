@@ -131,6 +131,7 @@ export const translations: TranslationSet = {
     shapeSnapInstructions2: "Click on cards that match the home card by sharing the same shape type or color. The matching criteria will be shown at the top of the game board.",
     shapeTypes: "Shape Types",
     colors: "Colors",
+    loadingShapes: "Loading shapes...",
     shapeSnapScoring: "Scoring:",
     shapeSnapScoringDetails: [
       "+10 points for each correct round",
@@ -302,6 +303,7 @@ export const translations: TranslationSet = {
     shapeSnapInstructions2: "点击与主卡片共享相同形状类型或颜色的卡片。匹配标准将显示在游戏板顶部。",
     shapeTypes: "形状类型",
     colors: "颜色",
+    loadingShapes: "加载形状中...",
     shapeSnapScoring: "评分：",
     shapeSnapScoringDetails: [
       "每轮正确+10分",
