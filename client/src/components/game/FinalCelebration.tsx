@@ -14,6 +14,7 @@ interface FinalCelebrationProps {
 
 const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayAgain }) => {
   const [animate, setAnimate] = useState(false);
+  const { t } = useLanguage();
   
   // Trigger animations when component mounts
   useEffect(() => {
@@ -60,10 +61,10 @@ const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayA
       <div className={`bg-white rounded-xl shadow-2xl p-6 max-w-2xl mx-4 transform transition-all duration-700 ${animate ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}>
         <div className="text-center mb-6">
           <h1 className="text-3xl sm:text-4xl font-bold text-blue-800 mb-2">
-            Congratulations! 🎓
+            {t('finalCongrats')}
           </h1>
           <p className="text-xl text-blue-600 font-semibold">
-            You've finished all five math games!
+            {t('finishedGames')}
           </p>
         </div>
         
@@ -113,7 +114,7 @@ const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayA
         </div>
         
         <div className={`bg-blue-50 rounded-lg p-4 mb-6 text-center transition-all duration-1000 delay-500 ${animate ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-          <div className="text-lg text-blue-700 font-bold mb-2">Your Final Score</div>
+          <div className="text-lg text-blue-700 font-bold mb-2">{t('yourFinalScore')}</div>
           <div className="text-4xl font-bold text-blue-800 mb-3">{totalScore} <span className="text-blue-500 text-2xl">/ 500</span></div>
           
           {/* Star rating */}
@@ -142,17 +143,17 @@ const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayA
         
         <div className={`text-center mb-6 transition-all duration-1000 delay-700 ${animate ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
           <p className="text-gray-700 mb-3">
-            You've demonstrated amazing math skills! Keep practicing and studying mathematics - it's the key to unlocking many exciting opportunities in life.
+            {t('dedication')}
           </p>
           <p className="text-gray-700 mb-6">
-            Remember, every great mathematician started just like you - one problem at a time!
+            {t('reminder')}
           </p>
           
           <button
             onClick={onPlayAgain}
             className="px-8 py-3 bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transform transition-all hover:scale-105"
           >
-            Play Again
+            {t('playAgain')}
           </button>
         </div>
       </div>
