@@ -30,7 +30,20 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
     console.log("Initializing audio system");
     
     // First, stop any existing audio from playing to prevent multiple tracks
-    const { backgroundMusic: existingMusic, isMuted } = get();
+    const { backgroundMusic: existingMusic, isMuted, isLoaded } = get();
+    
+    // If already loaded, don't re-initialize
+    if (isLoaded && existingMusic) {
+      console.log("Audio already initialized, starting playback");
+      // Just try to play the existing music
+      if (!isMuted && existingMusic.paused) {
+        existingMusic.play()
+          .then(() => console.log("Restarted existing background music"))
+          .catch(e => console.log("Couldn't restart background music:", e));
+      }
+      return;
+    }
+    
     if (existingMusic) {
       try {
         existingMusic.pause();
@@ -68,11 +81,34 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
     hitSound.muted = get().isMuted;
     successSound.muted = get().isMuted;
     
-    // Try to play immediately if not muted
+    // Use a global click listener that starts on page load
+    const setupGlobalAudioTrigger = () => {
+      const handleFirstUserInteraction = () => {
+        if (!get().isMuted) {
+          const { backgroundMusic } = get();
+          if (backgroundMusic && backgroundMusic.paused) {
+            backgroundMusic.play()
+              .then(() => console.log("Background music started on user interaction"))
+              .catch(e => console.log("Failed to play background music:", e));
+          }
+        }
+        // Remove the listener after first interaction
+        document.removeEventListener('click', handleFirstUserInteraction);
+        document.removeEventListener('touchstart', handleFirstUserInteraction);
+      };
+      
+      // Add listeners for both click and touch events
+      document.addEventListener('click', handleFirstUserInteraction);
+      document.addEventListener('touchstart', handleFirstUserInteraction);
+    };
+    
+    // Set up the global trigger
+    setupGlobalAudioTrigger();
+    
+    // Try to play immediately if not muted (this may fail due to autoplay restrictions)
     if (!get().isMuted) {
       try {
         const playPromise = backgroundMusic.play();
-        
         if (playPromise !== undefined) {
           playPromise
             .then(() => {
@@ -80,18 +116,7 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
             })
             .catch(error => {
               console.log("Background music play prevented:", error);
-              
-              // Retry on user interaction (first click)
-              document.addEventListener('click', function playOnClick() {
-                if (!get().isMuted) {
-                  backgroundMusic.play()
-                    .then(() => {
-                      console.log("Background music playing after user interaction");
-                      document.removeEventListener('click', playOnClick);
-                    })
-                    .catch(e => console.log("Still can't play background music:", e));
-                }
-              }, { once: true });
+              // We'll rely on the global click listener in this case
             });
         }
       } catch (error) {
@@ -157,7 +182,12 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
         return;
       }
       
-      // Force play regardless of current state
+      // If already playing, don't restart
+      if (!backgroundMusic.paused) {
+        console.log("Background music already playing");
+        return;
+      }
+      
       // Reset to beginning to ensure consistent experience
       backgroundMusic.currentTime = 0;
       
@@ -170,17 +200,24 @@ export const useAudioStore = create<AudioStore>((set, get) => ({
         }).catch(error => {
           console.log("Background music play prevented:", error);
           
-          // Try to play again on user interaction (to overcome autoplay restrictions)
-          document.addEventListener('click', function playOnClick() {
+          // Set up a one-time global event listener for user interaction
+          const handleUserInteraction = () => {
             if (!get().isMuted) {
-              backgroundMusic.play()
-                .then(() => {
-                  console.log("Background music playing after user interaction");
-                  document.removeEventListener('click', playOnClick);
-                })
-                .catch(e => console.log("Still can't play background music:", e));
+              const { backgroundMusic } = get();
+              if (backgroundMusic && backgroundMusic.paused) {
+                backgroundMusic.play()
+                  .then(() => console.log("Background music playing after user interaction"))
+                  .catch(e => console.log("Still can't play background music:", e));
+              }
             }
-          }, { once: true });
+            // Clean up listeners
+            document.removeEventListener('click', handleUserInteraction);
+            document.removeEventListener('touchstart', handleUserInteraction);
+          };
+          
+          // Add listeners for both click and touch events
+          document.addEventListener('click', handleUserInteraction, { once: true });
+          document.addEventListener('touchstart', handleUserInteraction, { once: true });
         });
       }
     } else {

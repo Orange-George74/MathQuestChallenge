@@ -91,16 +91,39 @@ function App() {
   // Initialize audio when component mounts, but only once
   useEffect(() => {
     // Check if audio is already loaded to prevent duplicate initialization
-    const { isLoaded } = useAudioStore.getState();
+    const { isLoaded, playBackgroundMusic } = useAudioStore.getState();
     if (!isLoaded) {
       console.log("Initializing audio system");
       initializeAudio();
     } else {
       console.log("Audio system already initialized");
+      // Try to play background music if already initialized
+      playBackgroundMusic();
     }
+    
+    // Set up a backup initialization system for audio
+    const handleUserInteraction = () => {
+      const { backgroundMusic, isMuted } = useAudioStore.getState();
+      if (backgroundMusic && !isMuted && backgroundMusic.paused) {
+        backgroundMusic.play()
+          .then(() => console.log("Background music started after user interaction"))
+          .catch(e => console.log("Failed to play background music after interaction:", e));
+      }
+      
+      // Only need this once
+      document.removeEventListener('click', handleUserInteraction);
+      document.removeEventListener('touchstart', handleUserInteraction);
+    };
+    
+    // Add user interaction listeners to help with autoplay restrictions
+    document.addEventListener('click', handleUserInteraction);
+    document.addEventListener('touchstart', handleUserInteraction);
     
     // Clean up function to prevent memory leaks
     return () => {
+      document.removeEventListener('click', handleUserInteraction);
+      document.removeEventListener('touchstart', handleUserInteraction);
+      
       const { backgroundMusic } = useAudioStore.getState();
       if (backgroundMusic) {
         try {
