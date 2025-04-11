@@ -9,11 +9,11 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 // Define the 5 games in the series - names will be translated
 const GAME_TYPES = [
-  { id: 'colorful', nameKey: 'colorfulChallenge', completed: true },
-  { id: 'mania', nameKey: 'challengeMania', completed: true },
-  { id: 'measurement', nameKey: 'measurementShowdown', completed: false },
-  { id: 'shape', nameKey: 'shapeSnap', completed: false },
-  { id: 'mathQuest', nameKey: 'mathQuest', completed: false }
+  { id: 'colorful', nameKey: 'colorfulTitle', completed: true },
+  { id: 'mania', nameKey: 'maniaTitle', completed: true },
+  { id: 'measurement', nameKey: 'measurementTitle', completed: false },
+  { id: 'shape', nameKey: 'shapeSnapTitle', completed: false },
+  { id: 'mathQuest', nameKey: 'albertTitle', completed: false }
 ];
 
 const GameHistory: React.FC = () => {
