@@ -240,12 +240,23 @@ function App() {
     activeGame === 'shapeSnap' ? '4/5' :
     '5/5';
     
+  // Helper function to get title safely
+  const getTitleSafely = (key: string, fallback: string): string => {
+    const translated = t(key);
+    // Check if translated value is the same as key (indicating translation failed)
+    // This happens when the translation system returns the key because it couldn't find a translation
+    if (translated === key) {
+      return fallback;
+    }
+    return typeof translated === 'string' ? translated : fallback;
+  };
+  
   const gameTitle = 
-    activeGame === 'colorfulChallenge' ? (typeof t('colorfulTitle') === 'string' ? t('colorfulTitle') : 'Colorful Challenge') : 
-    activeGame === 'challengeMania' ? (typeof t('maniaTitle') === 'string' ? t('maniaTitle') : 'Challenge Mania') : 
-    activeGame === 'measurementShowdown' ? (typeof t('measurementTitle') === 'string' ? t('measurementTitle') : 'Measurement Showdown') :
-    activeGame === 'shapeSnap' ? (typeof t('shapeSnapTitle') === 'string' ? t('shapeSnapTitle') : 'Shape Snap') :
-    (typeof t('albertTitle') === 'string' ? t('albertTitle') : '101 with Albert');
+    activeGame === 'colorfulChallenge' ? getTitleSafely('colorfulTitle', 'Colorful Challenge') : 
+    activeGame === 'challengeMania' ? getTitleSafely('maniaTitle', 'Challenge Mania') : 
+    activeGame === 'measurementShowdown' ? getTitleSafely('measurementTitle', 'Measurement Showdown') :
+    activeGame === 'shapeSnap' ? getTitleSafely('shapeSnapTitle', 'Shape Snap') :
+    getTitleSafely('albertTitle', '101 with Albert');
     
   // Add buttons to quickly switch between games for testing
   const switchToGame = (game: GameType) => {
@@ -323,7 +334,7 @@ function App() {
         <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
           <div className="text-center sm:text-left">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-800 font-nunito">
-              {typeof gameTitle === 'string' ? gameTitle : 'MathQuest'} <span className="text-orange-500 text-lg sm:text-2xl">{gameNumber}</span>
+              {gameTitle} <span className="text-orange-500 text-lg sm:text-2xl">{gameNumber}</span>
             </h1>
             <p className="text-orange-500 font-bold text-lg sm:text-xl">{t('classroom')}</p>
           </div>
