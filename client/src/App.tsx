@@ -6,6 +6,7 @@ import { useMeasurementShowdown } from "./lib/stores/useMeasurementShowdown";
 import { useShapeSnap } from "./lib/stores/useShapeSnap";
 import { useMathQuest } from "./lib/stores/useMathQuest";
 import { useGameSelector, GameType } from "./lib/stores/useGameSelector";
+import { useLanguage, LanguageMenu, LanguageSelector } from "./lib/i18n/LanguageContext";
 import FinalCelebration from "./components/game/FinalCelebration";
 
 // Colorful Challenge components
@@ -38,6 +39,11 @@ import GameHistory from "./components/game/GameHistory";
 
 function App() {
   const { activeGame, setActiveGame } = useGameSelector();
+  const { t } = useLanguage();
+  
+  // For language selection menu
+  const [showLanguageMenu, setShowLanguageMenu] = useState(true);
+  
   // Track the game cycle (when all games have been completed)
   const [gameCycleCompleted, setGameCycleCompleted] = useState(false);
   // Track whether to show the final celebration
@@ -219,11 +225,11 @@ function App() {
     '5/5';
     
   const gameTitle = 
-    activeGame === 'colorfulChallenge' ? 'MathQuest: The Colorful Challenge' : 
-    activeGame === 'challengeMania' ? 'MathQuest: Challenge Mania' : 
-    activeGame === 'measurementShowdown' ? 'MathQuest: Measurement Showdown' :
-    activeGame === 'shapeSnap' ? 'MathQuest: Shape Snap' :
-    'MathQuest: 101 with Albert';
+    activeGame === 'colorfulChallenge' ? t('colorfulTitle') : 
+    activeGame === 'challengeMania' ? t('maniaTitle') : 
+    activeGame === 'measurementShowdown' ? t('measurementTitle') :
+    activeGame === 'shapeSnap' ? t('shapeSnapTitle') :
+    t('albertTitle');
     
   // Add buttons to quickly switch between games for testing
   const switchToGame = (game: GameType) => {
@@ -267,6 +273,37 @@ function App() {
       backgroundColor: '#aa7c59', 
       backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")',
     }}>
+      {/* Show language selection menu at start */}
+      {showLanguageMenu && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-gradient-to-b from-blue-600 to-blue-800">
+          <div className="bg-white rounded-xl shadow-2xl p-6 max-w-md mx-4 transform transition-all">
+            <h1 className="text-3xl font-bold text-center text-blue-800 mb-6">{t('title')}</h1>
+            
+            <h2 className="text-xl font-bold text-center text-blue-700 mb-4">{t('selectLanguage')}</h2>
+            
+            <div className="flex flex-col gap-4 mb-6">
+              <button
+                onClick={() => setShowLanguageMenu(false)}
+                className="px-6 py-4 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold text-lg hover:shadow-lg transition"
+              >
+                {t('english')}
+              </button>
+              
+              <button
+                onClick={() => {
+                  const { setLanguage } = useLanguage();
+                  setLanguage('zh');
+                  setShowLanguageMenu(false);
+                }}
+                className="px-6 py-4 rounded-lg bg-gradient-to-r from-red-500 to-red-600 text-white font-bold text-lg hover:shadow-lg transition"
+              >
+                {t('chinese')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      
       {/* Show the final celebration when all games are completed */}
       {showFinalCelebration && (
         <FinalCelebration 
@@ -280,29 +317,44 @@ function App() {
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-800 font-nunito">
               {gameTitle} <span className="text-orange-500 text-lg sm:text-2xl">{gameNumber}</span>
             </h1>
-            <p className="text-orange-500 font-bold text-lg sm:text-xl">Orange Web3 Classroom</p>
+            <p className="text-orange-500 font-bold text-lg sm:text-xl">{t('classroom')}</p>
           </div>
-          <button
-            onClick={() => {
-              // Simply toggle mute state - our improved toggle function handles the rest
-              toggleMute();
-            }}
-            className="p-2 sm:p-3 rounded-full bg-purple-200/90 hover:bg-purple-300/90 transition-colors shadow-md"
-            aria-label={isMuted ? "Unmute" : "Mute"}
-          >
-            {isMuted ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-                <line x1="23" y1="9" x2="17" y2="15"></line>
-                <line x1="17" y1="9" x2="23" y2="15"></line>
+          <div className="flex gap-2">
+            {/* Language selector button */}
+            <button 
+              onClick={() => setShowLanguageMenu(true)}
+              className="p-2 sm:p-3 rounded-full bg-blue-200/90 hover:bg-blue-300/90 transition-colors shadow-md flex items-center justify-center"
+              aria-label="Change Language"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-800">
+                <path d="M2 5h12M2 10h6M2 15h8M14 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0z"></path>
+                <path d="M18 16v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"></path>
               </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              </svg>
-            )}
-          </button>
+            </button>
+            
+            {/* Mute button */}
+            <button
+              onClick={() => {
+                // Simply toggle mute state - our improved toggle function handles the rest
+                toggleMute();
+              }}
+              className="p-2 sm:p-3 rounded-full bg-purple-200/90 hover:bg-purple-300/90 transition-colors shadow-md"
+              aria-label={isMuted ? "Unmute" : "Mute"}
+            >
+              {isMuted ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
 
         <main className="flex flex-col lg:flex-row gap-4 items-start">
@@ -324,10 +376,10 @@ function App() {
                 {gamePhase === 'ready' ? (
                   <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mb-4">
                     <h2 className="text-xl sm:text-2xl font-bold text-blue-800 mb-3 sm:mb-4 text-center">
-                      Ready to start your math adventure?
+                      {t('ready')}
                     </h2>
                     <p className="text-base sm:text-lg text-gray-700 mb-4 sm:mb-6 text-center">
-                      Press the START GAME button below to begin!
+                      {t('pressStart')}
                     </p>
                     <button
                       onClick={() => {
@@ -340,7 +392,7 @@ function App() {
                       }}
                       className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-lg sm:text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
                     >
-                      START GAME
+                      {t('startGame')}
                     </button>
 
                   </div>
@@ -377,7 +429,7 @@ function App() {
                 {/* Make "How to Play" section more prominent */}
                 {gamePhase === 'ready' && (
                   <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mt-4 border-2 border-blue-300">
-                    <h2 className="text-lg sm:text-xl font-bold text-blue-800 mb-3 sm:mb-4 text-center">How to Play</h2>
+                    <h2 className="text-lg sm:text-xl font-bold text-blue-800 mb-3 sm:mb-4 text-center">{t('howToPlay')}</h2>
                     
                     {activeGame === 'colorfulChallenge' ? (
                       <>

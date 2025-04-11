@@ -4,6 +4,7 @@ import { useChallengeMania } from '@/lib/stores/useChallengeMania';
 import { useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
 import { useShapeSnap } from '@/lib/stores/useShapeSnap';
 import { useMathQuest } from '@/lib/stores/useMathQuest';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 import confetti from 'canvas-confetti';
 
 interface FinalCelebrationProps {

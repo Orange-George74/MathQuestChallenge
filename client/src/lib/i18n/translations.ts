@@ -1,7 +1,16 @@
 // Translations for the MathQuest games
 export type LanguageCode = 'en' | 'zh';
 
-export const translations = {
+// Fix for TypeScript typing issues with nested objects
+export interface TranslationDictionary {
+  [key: string]: string | string[] | { [key: string]: string };
+}
+
+export interface TranslationSet {
+  [language: string]: TranslationDictionary;
+}
+
+export const translations: TranslationSet = {
   en: {
     // Common UI elements
     title: "MathQuest",
