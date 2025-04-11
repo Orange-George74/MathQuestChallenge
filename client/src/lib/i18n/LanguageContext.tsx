@@ -36,22 +36,84 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
   
-  // Translation function with improved raw key detection
+  // Translation function with improved raw key detection and debugging
   const t = (key: string): string | string[] => {
-    const translation = getTranslation(language, key);
-    // Special handling for raw keys - check if the translation is the same as the key
-    // This happens when no translation is found and the key is returned as fallback
-    if (translation === key || (Array.isArray(translation) && translation.length === 1 && translation[0] === key)) {
-      console.warn(`Translation not found for key: ${key} in language: ${language}`);
-      // Try to get the English version as fallback
-      if (language !== 'en') {
-        const englishTranslation = getTranslation('en', key);
-        if (englishTranslation !== key) {
-          return englishTranslation;
+    try {
+      if (!key) {
+        console.error('Empty translation key provided');
+        return '';
+      }
+      
+      // Get the translation
+      const translation = getTranslation(language, key);
+      
+      // Special handling for array index access (e.g., 'colorfulProblems.0')
+      const arrayMatch = key.match(/^(.+)\.(\d+)$/);
+      if (arrayMatch) {
+        const [, arrayKey, indexStr] = arrayMatch;
+        const index = parseInt(indexStr, 10);
+        const arrayTranslation = getTranslation(language, arrayKey);
+        
+        if (Array.isArray(arrayTranslation) && index < arrayTranslation.length) {
+          return arrayTranslation[index];
         }
       }
+      
+      // Check if the translation is the same as the key (indicating no translation found)
+      if (translation === key || (Array.isArray(translation) && translation.length === 1 && translation[0] === key)) {
+        console.warn(`Translation not found for key: "${key}" in language: ${language}`);
+        
+        // Try to get English version as fallback
+        if (language !== 'en') {
+          const englishTranslation = getTranslation('en', key);
+          if (englishTranslation !== key) {
+            return englishTranslation;
+          }
+        }
+        
+        // For common UI elements, provide hard-coded fallbacks
+        const fallbacks: Record<string, string> = {
+          // Common UI elements
+          'ready': 'Ready',
+          'pressStart': 'Press Start Button to Begin!',
+          'startGame': 'Start Game',
+          'scoreboard': 'Scoreboard',
+          'correct': 'Correct',
+          'incorrect': 'Incorrect',
+          'howToPlay': 'How to Play',
+          'colorfulInstructions': 'Solve the math problem in the blue square and click on the correct answer.',
+          'yourScore': 'Your Score',
+          'yourScoreText': 'Your Score',
+          'game': 'Game',
+          'points': 'Points',
+          'totalScore': 'Total Score',
+          'classroom': 'Orange Web 3 Classroom',
+          
+          // Game titles
+          'colorfulTitle': 'Colorful Challenge',
+          'maniaTitle': 'Challenge Mania',
+          'measurementTitle': 'Measurement Showdown',
+          'shapeSnapTitle': 'Shape Snap',
+          'albertTitle': '101 with Albert',
+          
+          // Problem types in instructions list
+          'colorfulProblems.0': 'Problems 1-2: Addition',
+          'colorfulProblems.1': 'Problems 3-4: Subtraction',
+          'colorfulProblems.2': 'Problems 5-6: Multiplication',
+          'colorfulProblems.3': 'Problems 7-8: Division',
+          'colorfulProblems.4': 'Problems 9-10: Combined operations'
+        };
+        
+        if (fallbacks[key]) {
+          return fallbacks[key];
+        }
+      }
+      
+      return translation;
+    } catch (error) {
+      console.error(`Error in translation function for key: ${key}`, error);
+      return key; // Return the key as last resort
     }
-    return translation;
   };
   
   // Effect for HTML lang attribute
