@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useMathQuest } from '../../lib/stores/useMathQuest';
+import { useLanguage } from '../../lib/i18n/LanguageContext';
 import { Button } from '../ui/button';
 import { cn } from '../../lib/utils';
 import AlbertCharacter from './AlbertCharacter';
@@ -88,6 +89,7 @@ const MathQuestBoard: React.FC = () => {
     selectAnswer,
     goToNextQuestion
   } = useMathQuest();
+  const { t } = useLanguage();
   
   const [showResult, setShowResult] = useState(false);
   const [albertThinking, setAlbertThinking] = useState(false);
@@ -119,16 +121,16 @@ const MathQuestBoard: React.FC = () => {
   
   // Function to get the result message
   const getResultMessage = () => {
-    if (albertThinking) return 'Albert is thinking...';
-    if (!showResult) return 'Albert is waiting for your answer';
+    if (albertThinking) return t('albertThinking');
+    if (!showResult) return t('albertWaiting');
     
     const playerCorrect = playerAnswer === correctAnswer;
     const albertCorrect = albertAnswer === correctAnswer;
     
-    if (playerCorrect && albertCorrect) return 'You both got it right!';
-    if (playerCorrect && !albertCorrect) return 'You got it right! Albert made a mistake.';
-    if (!playerCorrect && albertCorrect) return 'Albert got it right! Try again next time.';
-    return 'Neither of you got it right this time.';
+    if (playerCorrect && albertCorrect) return t('bothCorrect');
+    if (playerCorrect && !albertCorrect) return t('userCorrect');
+    if (!playerCorrect && albertCorrect) return t('albertCorrect');
+    return t('bothWrong');
   };
   
   // Determine if we should show a shape for this question

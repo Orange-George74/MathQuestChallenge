@@ -24,10 +24,27 @@ export const translations: TranslationSet = {
     // Game over and celebrations
     continue: "Continue",
     gameOver: "Game Over!",
+    gameComplete: "Game Complete!",
     yourScore: "Your Score",
+    correctAnswers: "Correct Answers",
+    nextGame: "Next Game",
     congratulations: "Congratulations!",
     completedGames: "You've completed all five math games!",
     playAgain: "Play Again",
+    
+    // Game levels
+    levelChampion: "Math Champion",
+    levelMaster: "Math Master",
+    levelExplorer: "Math Explorer",
+    levelApprentice: "Math Apprentice",
+    levelAnt: "Little Math Ant",
+    
+    // Level descriptions
+    descriptionChampion: "Outstanding! You have a brilliant math mind!",
+    descriptionMaster: "Excellent work! You have great math skills!",
+    descriptionExplorer: "Good job! You're making progress on your math journey!",
+    descriptionApprentice: "Keep practicing! You're on your way to becoming a math master!",
+    descriptionAnt: "Everyone starts somewhere! Keep trying and you'll improve!",
     
     // Final Celebration
     finalCongrats: "Congratulations! 🎓",
@@ -104,6 +121,21 @@ export const translations: TranslationSet = {
       "No points for incorrect answers"
     ],
     
+    // MathQuest UI elements
+    albertThinking: "Albert is thinking...",
+    albertWaiting: "Albert is waiting for your answer",
+    bothCorrect: "You both got it right!",
+    userCorrect: "You got it right! Albert made a mistake.",
+    albertCorrect: "Albert got it right! Try again next time.",
+    bothWrong: "Neither of you got it right this time.",
+    loadingQuestions: "Loading questions...",
+    playerScore: "Your Score",
+    albertScore: "Albert's Score",
+    you: "You",
+    albert: "Albert",
+    correct: "✓ Correct",
+    nextQuestion: "Next Question",
+    
     // Language selection
     selectLanguage: "Select Language",
     english: "English",
@@ -123,10 +155,27 @@ export const translations: TranslationSet = {
     // Game over and celebrations
     continue: "继续",
     gameOver: "游戏结束！",
+    gameComplete: "游戏完成！",
     yourScore: "你的分数",
+    correctAnswers: "正确答案",
+    nextGame: "下一个游戏",
     congratulations: "恭喜！",
     completedGames: "你已完成所有五个数学游戏！",
     playAgain: "再玩一次",
+    
+    // Game levels
+    levelChampion: "数学冠军",
+    levelMaster: "数学大师",
+    levelExplorer: "数学探索者",
+    levelApprentice: "数学学徒",
+    levelAnt: "数学小蚂蚁",
+    
+    // Level descriptions
+    descriptionChampion: "太棒了！你有一个聪明的数学头脑！",
+    descriptionMaster: "出色的工作！你有很好的数学技能！",
+    descriptionExplorer: "做得好！你在数学之旅中取得了进步！",
+    descriptionApprentice: "继续练习！你正在成为数学大师的路上！",
+    descriptionAnt: "每个人都是从某处开始的！继续尝试，你会进步的！",
     
     // Final Celebration
     finalCongrats: "恭喜！🎓",
@@ -202,6 +251,21 @@ export const translations: TranslationSet = {
       "当你和阿尔伯特都得到相同的正确答案时+5分奖励",
       "错误答案不得分"
     ],
+    
+    // MathQuest UI elements
+    albertThinking: "阿尔伯特正在思考...",
+    albertWaiting: "阿尔伯特正在等待你的答案",
+    bothCorrect: "你们都答对了！",
+    userCorrect: "你答对了！阿尔伯特犯了错误。",
+    albertCorrect: "阿尔伯特答对了！下次再接再厉。",
+    bothWrong: "这次你们都答错了。",
+    loadingQuestions: "加载问题中...",
+    playerScore: "你的分数",
+    albertScore: "阿尔伯特的分数",
+    you: "你",
+    albert: "阿尔伯特",
+    correct: "✓ 正确",
+    nextQuestion: "下一个问题",
     
     // Language selection
     selectLanguage: "选择语言",
