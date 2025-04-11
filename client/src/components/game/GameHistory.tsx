@@ -19,6 +19,13 @@ const GameHistory: React.FC = () => {
   // Get current active game
   const { activeGame } = useGameSelector();
   
+  // Get phase from current game to detect game state
+  const { gamePhase: colorfulPhase } = useMathGame();
+  const { gamePhase: maniaPhase } = useChallengeMania();
+  const { gamePhase: measurementPhase } = useMeasurementShowdown();
+  const { gamePhase: shapeSnapPhase } = useShapeSnap();
+  const { gamePhase: mathQuestPhase } = useMathQuest();
+  
   // Get history from all games
   const { gameHistory: colorfulHistory } = useMathGame();
   const { gameHistory: maniaHistory } = useChallengeMania();
@@ -122,13 +129,14 @@ const GameHistory: React.FC = () => {
         </div>
         
         {/* Show congratulatory message when all games are completed but hide during ready phase */}
-        {allGamesCompleted && !(
-          (activeGame === 'colorfulChallenge' && useMathGame.getState().gamePhase === 'ready') ||
-          (activeGame === 'challengeMania' && useChallengeMania.getState().gamePhase === 'ready') ||
-          (activeGame === 'measurementShowdown' && useMeasurementShowdown.getState().gamePhase === 'ready') ||
-          (activeGame === 'shapeSnap' && useShapeSnap.getState().gamePhase === 'ready') ||
-          (activeGame === 'mathQuest' && useMathQuest.getState().gamePhase === 'ready')
-        ) && (
+        {allGamesCompleted && 
+         // Only show when no game is in ready phase
+         colorfulPhase !== 'ready' &&
+         maniaPhase !== 'ready' &&
+         measurementPhase !== 'ready' &&
+         shapeSnapPhase !== 'ready' &&
+         mathQuestPhase !== 'ready' &&
+         (
           <div className="mt-4 text-center">
             <div className="bg-yellow-100 border-2 border-yellow-300 rounded-lg p-3">
               <h3 className="font-bold text-xl text-yellow-800 mb-2">Congratulations!</h3>

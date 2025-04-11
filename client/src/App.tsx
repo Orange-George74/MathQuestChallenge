@@ -161,6 +161,14 @@ function App() {
     resetMeasurement();
     resetShapeSnap();
     resetMathQuest();
+    
+    // Clear all game histories to ensure a fresh start
+    useMathGame.setState({ gameHistory: [] });
+    useChallengeMania.setState({ gameHistory: [] });
+    useMeasurementShowdown.setState({ gameHistory: [] });
+    useShapeSnap.setState({ gameHistory: [] });
+    useMathQuest.setState({ gameHistory: [] });
+    
     setGameCycleCompleted(false);
   };
 
@@ -170,21 +178,29 @@ function App() {
       // First game complete, move to second
       setActiveGame('challengeMania');
       resetColorful();
+      // Clear challenges history before starting
+      useChallengeMania.setState({ gameHistory: [] });
       setGameCycleCompleted(false);
     } else if (activeGame === 'challengeMania') {
       // Second game complete, move to third
       setActiveGame('measurementShowdown');
       resetMania();
+      // Clear measurement history before starting
+      useMeasurementShowdown.setState({ gameHistory: [] });
       setGameCycleCompleted(false);
     } else if (activeGame === 'measurementShowdown') {
       // Third game complete, move to fourth
       setActiveGame('shapeSnap');
       resetMeasurement();
+      // Clear shape snap history before starting
+      useShapeSnap.setState({ gameHistory: [] });
       setGameCycleCompleted(false);
     } else if (activeGame === 'shapeSnap') {
       // Fourth game complete, move to fifth
       setActiveGame('mathQuest');
       resetShapeSnap();
+      // Clear math quest history before starting
+      useMathQuest.setState({ gameHistory: [] });
       setGameCycleCompleted(false);
     } else {
       // Fifth game complete - all games have been completed!
@@ -234,12 +250,23 @@ function App() {
   // Add buttons to quickly switch between games for testing
   const switchToGame = (game: GameType) => {
     setActiveGame(game);
+    
     // Reset all games when switching
     resetColorful();
     resetMania();
     resetMeasurement();
     resetShapeSnap();
     resetMathQuest();
+    
+    // Also clear all game histories to ensure a fresh start
+    useMathGame.setState({ gameHistory: [] });
+    useChallengeMania.setState({ gameHistory: [] });
+    useMeasurementShowdown.setState({ gameHistory: [] });
+    useShapeSnap.setState({ gameHistory: [] });
+    useMathQuest.setState({ gameHistory: [] });
+    
+    // Set gameCycleCompleted to false when switching to a new game
+    setGameCycleCompleted(false);
   };
   
   // Function to handle starting the current game
