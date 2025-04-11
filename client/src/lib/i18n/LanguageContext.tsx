@@ -101,7 +101,27 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           'colorfulProblems.1': 'Problems 3-4: Subtraction',
           'colorfulProblems.2': 'Problems 5-6: Multiplication',
           'colorfulProblems.3': 'Problems 7-8: Division',
-          'colorfulProblems.4': 'Problems 9-10: Combined operations'
+          'colorfulProblems.4': 'Problems 9-10: Combined operations',
+          
+          // Albert scoring
+          'albertScoringDetails.0': '+10 points for each correct answer',
+          'albertScoringDetails.1': '+5 bonus points when you answer before Albert',
+          'albertScoringDetails.2': 'First to reach 101 points wins the game!',
+          'albertScoringDetails.3': 'Win the game for a big bonus to your series score!',
+          
+          // Mania scoring
+          'maniaScoringDetails.0': 'Below 30 seconds: 100 points - Math Lightning Champ',
+          'maniaScoringDetails.1': '30 to 35 seconds: 90 points - Speedy Solver',
+          'maniaScoringDetails.2': '35 to 40 seconds: 80 points - Quick Thinker',
+          'maniaScoringDetails.3': '40 to 45 seconds: 60 points - Math Maverick',
+          'maniaScoringDetails.4': '45 to 50 seconds: 50 points - Problem Pro',
+          'maniaScoringDetails.5': 'Over 50 seconds: 40 points - Little Math Whiz',
+          
+          // Shape snap scoring
+          'shapeSnapScoringDetails.0': '+10 points for each correct round',
+          'shapeSnapScoringDetails.1': '-5 points penalty for incorrect answers (once per round)',
+          'shapeSnapScoringDetails.2': 'Use the Check Answer button when you\'ve selected all matching cards',
+          'shapeSnapScoringDetails.3': 'Complete all 10 rounds to finish the game'
         };
         
         if (fallbacks[key]) {
@@ -129,7 +149,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 };
 
 // Custom hook to use the language context
-export const useLanguage = () => useContext(LanguageContext);
+export function useLanguage() {
+  return useContext(LanguageContext);
+}
 
 // Language selector component
 export const LanguageSelector: React.FC = () => {

@@ -151,8 +151,9 @@ export const translations: TranslationSet = {
     albertScoring: "Scoring:",
     albertScoringDetails: [
       "+10 points for each correct answer",
-      "+5 bonus points when both you and Albert get the same correct answer",
-      "No points for incorrect answers"
+      "+5 bonus points when you answer before Albert",
+      "First to reach 101 points wins the game!",
+      "Win the game for a big bonus to your series score!"
     ],
     
     // MathQuest UI elements
@@ -327,8 +328,9 @@ export const translations: TranslationSet = {
     albertScoring: "评分：",
     albertScoringDetails: [
       "每个正确答案+10分",
-      "当你和阿尔伯特都得到相同的正确答案时+5分奖励",
-      "错误答案不得分"
+      "比阿尔伯特更快回答得到+5分奖励",
+      "第一个达到101分的人获胜！",
+      "赢得游戏可以获得系列总分的巨大奖励！"
     ],
     
     // MathQuest UI elements
