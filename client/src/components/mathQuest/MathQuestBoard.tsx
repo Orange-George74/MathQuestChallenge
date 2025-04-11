@@ -181,7 +181,7 @@ const MathQuestBoard: React.FC = () => {
   if (!currentQuestion) {
     return (
       <div className="flex items-center justify-center h-60 bg-white/90 rounded-xl p-4 shadow-lg">
-        <p className="text-xl text-gray-600">Loading questions...</p>
+        <p className="text-xl text-gray-600">{t('loadingQuestions')}</p>
       </div>
     );
   }
@@ -220,11 +220,11 @@ const MathQuestBoard: React.FC = () => {
       {/* Score display */}
       <div className="w-full grid grid-cols-2 gap-3 mb-4">
         <div className="bg-blue-50 p-2 rounded-lg text-center">
-          <p className="text-sm text-blue-700 font-medium">Your Score</p>
+          <p className="text-sm text-blue-700 font-medium">{t('playerScore')}</p>
           <p className="text-2xl font-bold text-blue-700">{playerScore}</p>
         </div>
         <div className="bg-green-50 p-2 rounded-lg text-center">
-          <p className="text-sm text-green-700 font-medium">Albert's Score</p>
+          <p className="text-sm text-green-700 font-medium">{t('albertScore')}</p>
           <p className="text-2xl font-bold text-green-700">{albertScore}</p>
         </div>
       </div>
@@ -253,13 +253,13 @@ const MathQuestBoard: React.FC = () => {
             {showResult && (
               <div className="mt-2 flex justify-center gap-2">
                 {playerAnswer === index && (
-                  <span className="bg-green-200 text-green-800 font-medium px-2 py-1 rounded text-xs">You</span>
+                  <span className="bg-green-200 text-green-800 font-medium px-2 py-1 rounded text-xs">{t('you')}</span>
                 )}
                 {albertAnswer === index && (
-                  <span className="bg-blue-200 text-blue-800 font-medium px-2 py-1 rounded text-xs">Albert</span>
+                  <span className="bg-blue-200 text-blue-800 font-medium px-2 py-1 rounded text-xs">{t('albert')}</span>
                 )}
                 {index === correctAnswer && (
-                  <span className="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">✓ Correct</span>
+                  <span className="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">{t('correct')}</span>
                 )}
               </div>
             )}
@@ -274,7 +274,7 @@ const MathQuestBoard: React.FC = () => {
             onClick={handleNextQuestion}
             className="px-6 py-3 bg-gradient-to-r from-blue-500 to-green-500 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
           >
-            Next Question
+            {t('nextQuestion')}
           </Button>
         )}
       </div>
