@@ -4,7 +4,7 @@ import { LanguageCode, getTranslation } from './translations';
 interface LanguageContextType {
   language: LanguageCode;
   setLanguage: (lang: LanguageCode) => void;
-  t: (key: string) => string;
+  t: (key: string) => string | string[];
 }
 
 // Create a context with default values
@@ -37,7 +37,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
   
   // Translation function
-  const t = (key: string): string => {
+  const t = (key: string): string | string[] => {
     return getTranslation(language, key);
   };
   

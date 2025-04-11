@@ -296,7 +296,7 @@ function App() {
         <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
           <div className="text-center sm:text-left">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-800 font-nunito">
-              {gameTitle} <span className="text-orange-500 text-lg sm:text-2xl">{gameNumber}</span>
+              {typeof gameTitle === 'string' ? gameTitle : 'MathQuest'} <span className="text-orange-500 text-lg sm:text-2xl">{gameNumber}</span>
             </h1>
             <p className="text-orange-500 font-bold text-lg sm:text-xl">{t('classroom')}</p>
           </div>
@@ -424,7 +424,7 @@ function App() {
                               problems.map((problem: string, index: number) => (
                                 <li key={index}>{problem}</li>
                               )) : 
-                              <li>{problems as string}</li>
+                              <li>{String(problems)}</li>
                           })()}
                         </ul>
                       </>
@@ -448,7 +448,7 @@ function App() {
                                 details.map((detail: string, index: number) => (
                                   <li key={index}>{detail}</li>
                                 )) : 
-                                <li>{details as string}</li>
+                                <li>{String(details)}</li>
                             })()}
                           </ul>
                         </div>

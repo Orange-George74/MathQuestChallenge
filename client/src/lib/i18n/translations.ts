@@ -3,7 +3,7 @@ export type LanguageCode = 'en' | 'zh';
 
 // Fix for TypeScript typing issues with nested objects
 export interface TranslationDictionary {
-  [key: string]: string | string[] | { [key: string]: string };
+  [key: string]: string | string[] | Record<string, string>;
 }
 
 export interface TranslationSet {
@@ -277,7 +277,27 @@ export const translations: TranslationSet = {
 };
 
 // Function to get translation
-export function getTranslation(lang: LanguageCode, key: string): string {
-  // @ts-ignore: Index signature for type is needed
-  return translations[lang][key] || key;
+export function getTranslation(lang: LanguageCode, key: string): string | string[] {
+  try {
+    // @ts-ignore: Index signature for type is needed
+    const translation = translations[lang][key];
+    
+    // If translation is undefined or null, return the key as fallback
+    if (translation === undefined || translation === null) {
+      return key;
+    }
+    
+    // Handle different types of translations
+    if (typeof translation === 'string') {
+      return translation;
+    } else if (Array.isArray(translation)) {
+      return translation;
+    } else {
+      // Convert object to string as fallback
+      return key;
+    }
+  } catch (error) {
+    console.warn(`Translation error for key: ${key}`, error);
+    return key;
+  }
 }
