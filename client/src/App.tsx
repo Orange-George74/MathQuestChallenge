@@ -39,7 +39,7 @@ import GameHistory from "./components/game/GameHistory";
 
 function App() {
   const { activeGame, setActiveGame } = useGameSelector();
-  const { t, setLanguage } = useLanguage();
+  const { t, setLanguage, language } = useLanguage();
   
   // For language selection menu
   const [showLanguageMenu, setShowLanguageMenu] = useState(true);
@@ -476,15 +476,28 @@ function App() {
                     {activeGame === 'colorfulChallenge' ? (
                       <>
                         <p className="text-sm sm:text-base text-gray-700 mb-3 sm:mb-4">
-                          {typeof t('colorfulInstructions') === 'string' ? t('colorfulInstructions') : ''}
+                          {language === 'zh' 
+                            ? "解决蓝色方块中的数学问题，点击正确答案。在周围的彩色方块中寻找答案。" 
+                            : "Solve the math problem in the blue square by clicking on the correct answer. Find answers in the colored squares around the problem."}
                         </p>
                         <ul className="list-disc pl-5 text-gray-700 space-y-1 text-sm sm:text-base">
-                          {/* Access individual array items directly with indexed keys */}
-                          <li>{t('colorfulProblems.0')}</li>
-                          <li>{t('colorfulProblems.1')}</li>
-                          <li>{t('colorfulProblems.2')}</li>
-                          <li>{t('colorfulProblems.3')}</li>
-                          <li>{t('colorfulProblems.4')}</li>
+                          {language === 'zh' ? (
+                            <>
+                              <li>问题1-2：加法</li>
+                              <li>问题3-4：减法</li>
+                              <li>问题5-6：乘法</li>
+                              <li>问题7-8：除法</li>
+                              <li>问题9-10：混合运算</li>
+                            </>
+                          ) : (
+                            <>
+                              <li>Problems 1-2: Addition</li>
+                              <li>Problems 3-4: Subtraction</li>
+                              <li>Problems 5-6: Multiplication</li>
+                              <li>Problems 7-8: Division</li>
+                              <li>Problems 9-10: Combined operations</li>
+                            </>
+                          )}
                         </ul>
                       </>
                     ) : activeGame === 'challengeMania' ? (
