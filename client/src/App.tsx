@@ -276,11 +276,22 @@ function App() {
     }
   };
   
+  // Function to handle when the player enters their name and continues from the welcome screen
+  const handleWelcomeContinue = () => {
+    // No additional logic needed here since setting hasEnteredName is handled in the WelcomeScreen component
+    console.log("Welcome screen completed, continuing to games");
+  };
+
   return (
     <div className="min-h-screen w-full bg-[#aa7c59] overflow-y-auto overflow-x-hidden flex flex-col" style={{ 
       backgroundColor: '#aa7c59', 
       backgroundImage: 'url("https://www.transparenttextures.com/patterns/wood-pattern.png")',
     }}>
+      {/* Show the welcome screen if the player hasn't entered their name yet */}
+      {!hasEnteredName && (
+        <WelcomeScreen onContinue={handleWelcomeContinue} />
+      )}
+      
       {/* Show the final celebration when all games are completed */}
       {showFinalCelebration && (
         <FinalCelebration 
@@ -288,7 +299,10 @@ function App() {
           onPlayAgain={handlePlayAgain} 
         />
       )}
-      <div className="flex-1 p-3 sm:p-4 pb-8 sm:pb-12">
+      
+      {/* Only show the main game interface if the player has entered their name or final celebration is active */}
+      {hasEnteredName && !showFinalCelebration && (
+        <div className="flex-1 p-3 sm:p-4 pb-8 sm:pb-12">
         <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
           <div className="text-center sm:text-left">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-800 font-nunito">
@@ -549,6 +563,7 @@ function App() {
           )}
         </main>
       </div>
+      )}
     </div>
   );
 }
