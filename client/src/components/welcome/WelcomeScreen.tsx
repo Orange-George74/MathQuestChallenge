@@ -84,7 +84,9 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
         </form>
         
         <div className="mt-6 text-center text-xs text-gray-500">
-          <p>Parents & Teachers: See how Replit can help create custom educational content for your children.</p>
+          <p className="cursor-pointer hover:text-blue-600 transition-colors" onClick={() => window.open("https://vibecoding.com", "_blank")}>
+            Parents & Teachers: See how Vibecoding can help create custom educational content for your children and students of all ages!
+          </p>
         </div>
       </div>
     </div>

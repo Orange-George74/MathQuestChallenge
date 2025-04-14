@@ -169,11 +169,23 @@ function App() {
     useShapeSnap.setState({ gameHistory: [] });
     useMathQuest.setState({ gameHistory: [] });
     
+    // Reset player name to prompt welcome screen again
+    usePlayerName.setState({ 
+      name: '', 
+      hasEnteredName: false 
+    });
+    
     console.log("Game restarted - all scores reset to 0");
   };
 
   // Function to handle game completion and transition to the next game
   const handleGameCompletion = () => {
+    // Reset player name to prompt welcome screen again for a new player
+    usePlayerName.setState({ 
+      name: '', 
+      hasEnteredName: false 
+    });
+
     if (activeGame === 'colorfulChallenge') {
       // First game complete, move to second
       setActiveGame('challengeMania');
