@@ -6,7 +6,9 @@ import { useMeasurementShowdown } from "./lib/stores/useMeasurementShowdown";
 import { useShapeSnap } from "./lib/stores/useShapeSnap";
 import { useMathQuest } from "./lib/stores/useMathQuest";
 import { useGameSelector, GameType } from "./lib/stores/useGameSelector";
+import { usePlayerName } from "./lib/stores/usePlayerName";
 import FinalCelebration from "./components/game/FinalCelebration";
+import WelcomeScreen from "./components/welcome/WelcomeScreen";
 
 // Colorful Challenge components
 import GameBoard from "./components/game/GameBoard";
@@ -38,6 +40,7 @@ import GameHistory from "./components/game/GameHistory";
 
 function App() {
   const { activeGame, setActiveGame } = useGameSelector();
+  const { hasEnteredName } = usePlayerName();
   // Track the game cycle (when all games have been completed)
   const [gameCycleCompleted, setGameCycleCompleted] = useState(false);
   // Track whether to show the final celebration
