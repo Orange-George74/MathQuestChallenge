@@ -5,6 +5,7 @@ import { useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
 import { useShapeSnap } from '@/lib/stores/useShapeSnap';
 import { useMathQuest } from '@/lib/stores/useMathQuest';
 import { useGameSelector } from '@/lib/stores/useGameSelector';
+import { usePlayerName } from '@/lib/stores/usePlayerName';
 
 // Define the 5 games in the series
 const GAME_TYPES = [
@@ -18,6 +19,8 @@ const GAME_TYPES = [
 const GameHistory: React.FC = () => {
   // Get current active game
   const { activeGame } = useGameSelector();
+  // Get the player name
+  const { name } = usePlayerName();
   
   // Get history from all games
   const { gameHistory: colorfulHistory } = useMathGame();
@@ -55,7 +58,7 @@ const GameHistory: React.FC = () => {
   return (
     <div className="bg-white rounded-lg shadow-lg p-3 sm:p-6">
       <h2 className="text-xl sm:text-2xl font-bold text-center text-blue-800 mb-3 sm:mb-4">
-        Your Score
+        {name ? `${name}'s Score` : "Your Score"}
       </h2>
       
       <div className="border-b-2 border-gray-200 pb-2 mb-2">
@@ -125,7 +128,9 @@ const GameHistory: React.FC = () => {
         {allGamesCompleted && (
           <div className="mt-4 text-center">
             <div className="bg-yellow-100 border-2 border-yellow-300 rounded-lg p-3">
-              <h3 className="font-bold text-xl text-yellow-800 mb-2">Congratulations!</h3>
+              <h3 className="font-bold text-xl text-yellow-800 mb-2">
+                Congratulations{name ? `, ${name}` : ''}!
+              </h3>
               <p className="text-gray-700">
                 You've completed all 5 math games! Your dedication to learning is outstanding!
               </p>
