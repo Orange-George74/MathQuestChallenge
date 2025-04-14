@@ -161,7 +161,7 @@ const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayA
         {/* Message for parents and teachers */}
         <div className={`border-t border-gray-200 pt-4 mt-2 text-center transition-all duration-1000 delay-800 ${animate ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
           <h3 className="text-sm font-semibold text-blue-800 mb-2">For Parents & Teachers</h3>
-          <p className="text-xs text-gray-600 cursor-pointer hover:text-blue-600 transition-colors" onClick={() => setIsModalOpen(true)}>
+          <p className="text-xs sm:text-sm md:px-4 lg:px-8 text-gray-600 cursor-pointer hover:text-blue-600 transition-colors break-words" onClick={() => setIsModalOpen(true)}>
             Parents & Teachers: See how Vibecoding can help create custom educational content for your children and students of all ages!
           </p>
         </div>

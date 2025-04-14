@@ -86,7 +86,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
         </form>
         
         <div className="mt-6 text-center text-xs text-gray-500">
-          <p className="cursor-pointer hover:text-blue-600 transition-colors" onClick={() => setIsModalOpen(true)}>
+          <p className="cursor-pointer hover:text-blue-600 transition-colors px-2 sm:px-4 break-words" onClick={() => setIsModalOpen(true)}>
             Parents & Teachers: See how Vibecoding can help create custom educational content for your children and students of all ages!
           </p>
         </div>
