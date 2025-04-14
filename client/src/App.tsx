@@ -320,7 +320,7 @@ function App() {
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-800 font-nunito">
               {gameTitle} <span className="text-orange-500 text-lg sm:text-2xl">{gameNumber}</span>
             </h1>
-            <p className="text-orange-500 font-bold text-lg sm:text-xl">Orange Web3 Classroom</p>
+            <p className="text-black font-bold text-lg sm:text-xl">CustomMade Learning</p>
           </div>
           <button
             onClick={() => {
