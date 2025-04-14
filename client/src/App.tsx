@@ -351,9 +351,12 @@ function App() {
               <div className="flex-grow flex flex-col gap-4 w-full max-w-2xl mx-auto">
                 {gamePhase === 'ready' ? (
                   <div className="bg-white/90 rounded-xl p-4 sm:p-6 shadow-lg mb-4">
-                    <h2 className="text-xl sm:text-2xl font-bold text-blue-800 mb-3 sm:mb-4 text-center">
+                    <h2 className="text-xl sm:text-2xl font-bold text-blue-800 mb-2 sm:mb-3 text-center">
                       Ready to start your math adventure?
                     </h2>
+                    <h3 className="text-lg sm:text-xl font-semibold text-green-600 mb-3 sm:mb-4 text-center">
+                      {usePlayerName.getState().name ? `Let's go, ${usePlayerName.getState().name}!` : 'Let\'s go!'}
+                    </h3>
                     <p className="text-base sm:text-lg text-gray-700 mb-4 sm:mb-6 text-center">
                       Press the START GAME button below to begin!
                     </p>

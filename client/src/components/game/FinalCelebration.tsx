@@ -4,6 +4,7 @@ import { useChallengeMania } from '@/lib/stores/useChallengeMania';
 import { useMeasurementShowdown } from '@/lib/stores/useMeasurementShowdown';
 import { useShapeSnap } from '@/lib/stores/useShapeSnap';
 import { useMathQuest } from '@/lib/stores/useMathQuest';
+import { usePlayerName } from '@/lib/stores/usePlayerName';
 import confetti from 'canvas-confetti';
 
 interface FinalCelebrationProps {
@@ -59,7 +60,7 @@ const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayA
       <div className={`bg-white rounded-xl shadow-2xl p-6 max-w-2xl mx-4 transform transition-all duration-700 ${animate ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}>
         <div className="text-center mb-6">
           <h1 className="text-3xl sm:text-4xl font-bold text-blue-800 mb-2">
-            Congratulations! 🎓
+            Congratulations {usePlayerName.getState().name ? usePlayerName.getState().name : ""}! 🎓
           </h1>
           <p className="text-xl text-blue-600 font-semibold">
             You've finished all five math games!
@@ -153,6 +154,16 @@ const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayA
           >
             Play Again
           </button>
+        </div>
+        
+        {/* Message for parents and teachers */}
+        <div className={`border-t border-gray-200 pt-4 mt-2 text-center transition-all duration-1000 delay-800 ${animate ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+          <h3 className="text-sm font-semibold text-blue-800 mb-2">For Parents & Teachers</h3>
+          <p className="text-xs text-gray-600">
+            Want to create custom educational games like this for your children or students?
+            Replit makes it easy to build interactive learning experiences tailored to specific needs.
+            Visit <a href="https://replit.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">replit.com</a> to get started with your own educational projects.
+          </p>
         </div>
       </div>
     </div>
