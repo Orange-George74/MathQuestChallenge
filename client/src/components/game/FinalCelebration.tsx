@@ -6,6 +6,7 @@ import { useShapeSnap } from '@/lib/stores/useShapeSnap';
 import { useMathQuest } from '@/lib/stores/useMathQuest';
 import { usePlayerName } from '@/lib/stores/usePlayerName';
 import confetti from 'canvas-confetti';
+import ParentTeacherModal from '@/components/ui/ParentTeacherModal';
 
 interface FinalCelebrationProps {
   totalScore: number;
@@ -14,6 +15,7 @@ interface FinalCelebrationProps {
 
 const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayAgain }) => {
   const [animate, setAnimate] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   
   // Trigger animations when component mounts
   useEffect(() => {
@@ -159,11 +161,17 @@ const FinalCelebration: React.FC<FinalCelebrationProps> = ({ totalScore, onPlayA
         {/* Message for parents and teachers */}
         <div className={`border-t border-gray-200 pt-4 mt-2 text-center transition-all duration-1000 delay-800 ${animate ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
           <h3 className="text-sm font-semibold text-blue-800 mb-2">For Parents & Teachers</h3>
-          <p className="text-xs text-gray-600 cursor-pointer hover:text-blue-600 transition-colors" onClick={() => window.open("https://vibecoding.com", "_blank")}>
+          <p className="text-xs text-gray-600 cursor-pointer hover:text-blue-600 transition-colors" onClick={() => setIsModalOpen(true)}>
             Parents & Teachers: See how Vibecoding can help create custom educational content for your children and students of all ages!
           </p>
         </div>
       </div>
+      
+      {/* Parent/Teacher Information Modal */}
+      <ParentTeacherModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
     </div>
   );
 };

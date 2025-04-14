@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { usePlayerName } from '@/lib/stores/usePlayerName';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
+import ParentTeacherModal from '@/components/ui/ParentTeacherModal';
 
 interface WelcomeScreenProps {
   onContinue: () => void;
@@ -10,6 +11,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
   const { setName, setHasEnteredName } = usePlayerName();
   const [inputName, setInputName] = useState('');
   const [error, setError] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,11 +86,17 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
         </form>
         
         <div className="mt-6 text-center text-xs text-gray-500">
-          <p className="cursor-pointer hover:text-blue-600 transition-colors" onClick={() => window.open("https://vibecoding.com", "_blank")}>
+          <p className="cursor-pointer hover:text-blue-600 transition-colors" onClick={() => setIsModalOpen(true)}>
             Parents & Teachers: See how Vibecoding can help create custom educational content for your children and students of all ages!
           </p>
         </div>
       </div>
+      
+      {/* Parent/Teacher Information Modal */}
+      <ParentTeacherModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
     </div>
   );
 };
