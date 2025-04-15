@@ -15,7 +15,7 @@ createRoot(document.getElementById("root")!).render(
       <BedrockPassportProvider
         baseUrl="https://api.bedrockpassport.com"
         authCallbackUrl={window.location.origin + '/auth/callback'} // Dynamically set to current origin
-        tenantId={import.meta.env.VITE_ORANGE_TENANT_ID || "orange-test"} // Use the Orange tenant ID from environment variables
+        tenantId="orange-wyj4sgfnop" // The Orange tenant ID
       >
         <Router />
       </BedrockPassportProvider>
