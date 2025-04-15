@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { usePlayerName } from '@/lib/stores/usePlayerName';
 import { useAudioStore } from '@/lib/stores/useAudioStore';
 import ParentTeacherModal from '@/components/ui/ParentTeacherModal';
+import { LoginPanel, useBedrockPassport } from '@bedrock_org/passport';
+import '@bedrock_org/passport/dist/style.css';
 
 interface WelcomeScreenProps {
   onContinue: () => void;
@@ -12,6 +14,32 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
   const [inputName, setInputName] = useState('');
   const [error, setError] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [showLoginPanel, setShowLoginPanel] = useState(false);
+  
+  // Get authentication state from Bedrock Passport
+  const bedrockAuth = useBedrockPassport();
+  const isLoggedIn = bedrockAuth?.isLoggedIn || false;
+  const user = bedrockAuth?.user;
+  
+  // Check if user is already logged in via Bedrock Passport
+  useEffect(() => {
+    if (isLoggedIn && user) {
+      // User is authenticated, use their name from Bedrock
+      const userName = user.name || '';
+      
+      if (userName) {
+        setName(userName);
+        setHasEnteredName(true);
+        
+        // Start the background music
+        const { playBackgroundMusic } = useAudioStore.getState();
+        playBackgroundMusic();
+        
+        // Continue to the main app
+        onContinue();
+      }
+    }
+  }, [isLoggedIn, user, setName, setHasEnteredName, onContinue]);
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,6 +60,10 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
     
     // Continue to the main app
     onContinue();
+  };
+
+  const toggleLoginPanel = () => {
+    setShowLoginPanel(!showLoginPanel);
   };
   
   return (
@@ -54,36 +86,87 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
           <p className="text-gray-700 text-lg">Get ready for an exciting math adventure!</p>
         </div>
         
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {showLoginPanel ? (
+          // Bedrock Passport Login Panel
           <div>
-            <label htmlFor="playerName" className="block text-lg font-medium text-gray-700 mb-2">
-              What's your name?
-            </label>
-            <input
-              type="text"
-              id="playerName"
-              value={inputName}
-              onChange={(e) => {
-                setInputName(e.target.value);
-                setError(''); // Clear error when typing
+            <LoginPanel
+              title="Sign in to MathQuest"
+              logo="https://i.imgur.com/YP3RFCW.png" // Replace with your actual logo URL
+              logoAlt="MathQuest"
+              walletButtonText="Connect Wallet"
+              showConnectWallet={false}
+              separatorText="OR"
+
+              features={{
+                enableWalletConnect: false,
+                enableAppleLogin: true,
+                enableGoogleLogin: true,
+                enableEmailLogin: true,
               }}
-              className="w-full px-4 py-3 border-2 border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg"
-              placeholder="Enter your name"
-              maxLength={20}
-              autoFocus
+
+              titleClass="text-xl font-bold text-blue-800"
+              logoClass="ml-2 md:h-8 h-6"
+              panelClass="container p-2 md:p-4 rounded-xl max-w-[480px]"
+              buttonClass="hover:border-blue-500 font-semibold bg-white hover:bg-blue-50"
+              separatorTextClass="bg-white text-gray-500"
+              separatorClass="bg-gray-200"
+              linkRowClass="justify-center space-y-2"
+              headerClass="justify-center mb-4"
             />
-            {error && (
-              <p className="mt-2 text-red-600">{error}</p>
-            )}
+            
+            <div className="mt-4 text-center">
+              <button 
+                onClick={toggleLoginPanel}
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                Back to guest login
+              </button>
+            </div>
           </div>
-          
-          <button
-            type="submit"
-            className="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-xl shadow-lg hover:shadow-xl transform transition hover:scale-105"
-          >
-            Start My Adventure!
-          </button>
-        </form>
+        ) : (
+          // Regular guest login form
+          <>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label htmlFor="playerName" className="block text-lg font-medium text-gray-700 mb-2">
+                  What's your name?
+                </label>
+                <input
+                  type="text"
+                  id="playerName"
+                  value={inputName}
+                  onChange={(e) => {
+                    setInputName(e.target.value);
+                    setError(''); // Clear error when typing
+                  }}
+                  className="w-full px-4 py-3 border-2 border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg"
+                  placeholder="Enter your name"
+                  maxLength={20}
+                  autoFocus
+                />
+                {error && (
+                  <p className="mt-2 text-red-600">{error}</p>
+                )}
+              </div>
+              
+              <button
+                type="submit"
+                className="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold text-xl shadow-lg hover:shadow-xl transform transition hover:scale-105"
+              >
+                Start My Adventure!
+              </button>
+            </form>
+            
+            <div className="mt-4 text-center">
+              <button 
+                onClick={toggleLoginPanel}
+                className="text-blue-600 hover:text-blue-800"
+              >
+                Sign in with Orange ID
+              </button>
+            </div>
+          </>
+        )}
         
         <div className="mt-6 text-center text-xs text-gray-500">
           <p className="cursor-pointer hover:text-blue-600 transition-colors px-2 sm:px-4 break-words" onClick={() => setIsModalOpen(true)}>
